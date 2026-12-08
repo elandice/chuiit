@@ -1,0 +1,168 @@
+# Each decision opens one tuning window. Players only.
+vt_tuner_category = {
+
+	vt_open_production = {
+		icon = generic_factory
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 0 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_industry = {
+		icon = generic_construction
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 1 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_resources = {
+		icon = oil
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 2 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_research = {
+		icon = generic_research
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 3 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_mio = {
+		icon = generic_industry
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 4 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_army = {
+		icon = generic_army_support
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 5 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_ops = {
+		icon = generic_tank
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 6 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_navy = {
+		icon = generic_naval
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 7 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_air = {
+		icon = generic_air
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 8 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_command = {
+		icon = generic_military
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 9 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_costs = {
+		icon = generic_civil_support
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 10 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_politics = {
+		icon = generic_political_discourse
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 11 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_subjects = {
+		icon = generic_form_nation
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 12 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_occupation = {
+		icon = generic_scorched_earth
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 13 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	vt_open_intel = {
+		icon = generic_intelligence_operation
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = vt_open_tt
+			hidden_effect = { set_variable = { vt_tab = 14 } vt_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

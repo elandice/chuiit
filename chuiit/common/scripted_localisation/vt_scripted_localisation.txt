@@ -1,0 +1,207 @@
+# Name of the value being typed into.
+defined_text = {
+	name = GetVtSelName
+	text = { trigger = { check_variable = { vt_sel = 0 } } localization_key = vt_name_industrial_capacity_factory }
+	text = { trigger = { check_variable = { vt_sel = 1 } } localization_key = vt_name_industrial_capacity_dockyard }
+	text = { trigger = { check_variable = { vt_sel = 2 } } localization_key = vt_name_production_factory_start_efficiency_factor }
+	text = { trigger = { check_variable = { vt_sel = 3 } } localization_key = vt_name_production_factory_efficiency_gain_factor }
+	text = { trigger = { check_variable = { vt_sel = 4 } } localization_key = vt_name_production_factory_max_efficiency_factor }
+	text = { trigger = { check_variable = { vt_sel = 5 } } localization_key = vt_name_line_change_production_efficiency_factor }
+	text = { trigger = { check_variable = { vt_sel = 6 } } localization_key = vt_name_production_lack_of_resource_penalty_factor }
+	text = { trigger = { check_variable = { vt_sel = 7 } } localization_key = vt_name_equipment_conversion_speed }
+	text = { trigger = { check_variable = { vt_sel = 8 } } localization_key = vt_name_consumer_goods_factor }
+	text = { trigger = { check_variable = { vt_sel = 9 } } localization_key = vt_name_production_speed_buildings_factor }
+	text = { trigger = { check_variable = { vt_sel = 10 } } localization_key = vt_name_global_building_slots }
+	text = { trigger = { check_variable = { vt_sel = 11 } } localization_key = vt_name_global_building_slots_factor }
+	text = { trigger = { check_variable = { vt_sel = 12 } } localization_key = vt_name_industry_repair_factor }
+	text = { trigger = { check_variable = { vt_sel = 13 } } localization_key = vt_name_conversion_cost_civ_to_mil_factor }
+	text = { trigger = { check_variable = { vt_sel = 14 } } localization_key = vt_name_local_resources_factor }
+	text = { trigger = { check_variable = { vt_sel = 15 } } localization_key = vt_name_fuel_gain_factor }
+	text = { trigger = { check_variable = { vt_sel = 16 } } localization_key = vt_name_max_fuel_factor }
+	text = { trigger = { check_variable = { vt_sel = 17 } } localization_key = vt_name_factory_energy_consumption }
+	text = { trigger = { check_variable = { vt_sel = 18 } } localization_key = vt_name_research_speed_factor }
+	text = { trigger = { check_variable = { vt_sel = 19 } } localization_key = vt_name_special_project_speed_factor }
+	text = { trigger = { check_variable = { vt_sel = 20 } } localization_key = vt_name_land_doctrine_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 21 } } localization_key = vt_name_naval_doctrine_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 22 } } localization_key = vt_name_air_doctrine_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 23 } } localization_key = vt_name_military_industrial_organization_funds_gain }
+	text = { trigger = { check_variable = { vt_sel = 24 } } localization_key = vt_name_military_industrial_organization_research_bonus }
+	text = { trigger = { check_variable = { vt_sel = 25 } } localization_key = vt_name_military_industrial_organization_size_up_requirement }
+	text = { trigger = { check_variable = { vt_sel = 26 } } localization_key = vt_name_military_industrial_organization_design_team_assign_cost }
+	text = { trigger = { check_variable = { vt_sel = 27 } } localization_key = vt_name_military_industrial_organization_industrial_manufacturer_assign_cost }
+	text = { trigger = { check_variable = { vt_sel = 28 } } localization_key = vt_name_military_industrial_organization_policy_cost }
+	text = { trigger = { check_variable = { vt_sel = 29 } } localization_key = vt_name_army_attack_factor }
+	text = { trigger = { check_variable = { vt_sel = 30 } } localization_key = vt_name_army_defence_factor }
+	text = { trigger = { check_variable = { vt_sel = 31 } } localization_key = vt_name_army_org }
+	text = { trigger = { check_variable = { vt_sel = 32 } } localization_key = vt_name_army_org_factor }
+	text = { trigger = { check_variable = { vt_sel = 33 } } localization_key = vt_name_army_morale }
+	text = { trigger = { check_variable = { vt_sel = 34 } } localization_key = vt_name_army_morale_factor }
+	text = { trigger = { check_variable = { vt_sel = 35 } } localization_key = vt_name_army_speed_factor }
+	text = { trigger = { check_variable = { vt_sel = 36 } } localization_key = vt_name_supply_consumption_factor }
+	text = { trigger = { check_variable = { vt_sel = 37 } } localization_key = vt_name_conscription }
+	text = { trigger = { check_variable = { vt_sel = 38 } } localization_key = vt_name_conscription_factor }
+	text = { trigger = { check_variable = { vt_sel = 39 } } localization_key = vt_name_weekly_manpower }
+	text = { trigger = { check_variable = { vt_sel = 40 } } localization_key = vt_name_training_time_army_factor }
+	text = { trigger = { check_variable = { vt_sel = 41 } } localization_key = vt_name_experience_gain_army }
+	text = { trigger = { check_variable = { vt_sel = 42 } } localization_key = vt_name_experience_gain_army_factor }
+	text = { trigger = { check_variable = { vt_sel = 43 } } localization_key = vt_name_army_core_attack_factor }
+	text = { trigger = { check_variable = { vt_sel = 44 } } localization_key = vt_name_army_core_defence_factor }
+	text = { trigger = { check_variable = { vt_sel = 45 } } localization_key = vt_name_breakthrough_factor }
+	text = { trigger = { check_variable = { vt_sel = 46 } } localization_key = vt_name_planning_speed }
+	text = { trigger = { check_variable = { vt_sel = 47 } } localization_key = vt_name_max_planning }
+	text = { trigger = { check_variable = { vt_sel = 48 } } localization_key = vt_name_dig_in_speed_factor }
+	text = { trigger = { check_variable = { vt_sel = 49 } } localization_key = vt_name_max_dig_in_factor }
+	text = { trigger = { check_variable = { vt_sel = 50 } } localization_key = vt_name_land_reinforce_rate }
+	text = { trigger = { check_variable = { vt_sel = 51 } } localization_key = vt_name_attrition }
+	text = { trigger = { check_variable = { vt_sel = 52 } } localization_key = vt_name_out_of_supply_factor }
+	text = { trigger = { check_variable = { vt_sel = 53 } } localization_key = vt_name_supply_node_range }
+	text = { trigger = { check_variable = { vt_sel = 54 } } localization_key = vt_name_special_forces_cap }
+	text = { trigger = { check_variable = { vt_sel = 55 } } localization_key = vt_name_equipment_capture_factor }
+	text = { trigger = { check_variable = { vt_sel = 56 } } localization_key = vt_name_naval_damage_factor }
+	text = { trigger = { check_variable = { vt_sel = 57 } } localization_key = vt_name_naval_defense_factor }
+	text = { trigger = { check_variable = { vt_sel = 58 } } localization_key = vt_name_naval_speed_factor }
+	text = { trigger = { check_variable = { vt_sel = 59 } } localization_key = vt_name_navy_org }
+	text = { trigger = { check_variable = { vt_sel = 60 } } localization_key = vt_name_navy_org_factor }
+	text = { trigger = { check_variable = { vt_sel = 61 } } localization_key = vt_name_naval_morale_factor }
+	text = { trigger = { check_variable = { vt_sel = 62 } } localization_key = vt_name_naval_coordination }
+	text = { trigger = { check_variable = { vt_sel = 63 } } localization_key = vt_name_naval_detection }
+	text = { trigger = { check_variable = { vt_sel = 64 } } localization_key = vt_name_navy_carrier_air_targetting_factor }
+	text = { trigger = { check_variable = { vt_sel = 65 } } localization_key = vt_name_repair_speed_factor }
+	text = { trigger = { check_variable = { vt_sel = 66 } } localization_key = vt_name_navy_fuel_consumption_factor }
+	text = { trigger = { check_variable = { vt_sel = 67 } } localization_key = vt_name_experience_gain_navy }
+	text = { trigger = { check_variable = { vt_sel = 68 } } localization_key = vt_name_experience_gain_navy_factor }
+	text = { trigger = { check_variable = { vt_sel = 69 } } localization_key = vt_name_air_attack_factor }
+	text = { trigger = { check_variable = { vt_sel = 70 } } localization_key = vt_name_air_defence_factor }
+	text = { trigger = { check_variable = { vt_sel = 71 } } localization_key = vt_name_air_agility_factor }
+	text = { trigger = { check_variable = { vt_sel = 72 } } localization_key = vt_name_air_range_factor }
+	text = { trigger = { check_variable = { vt_sel = 73 } } localization_key = vt_name_air_mission_efficiency }
+	text = { trigger = { check_variable = { vt_sel = 74 } } localization_key = vt_name_air_accidents_factor }
+	text = { trigger = { check_variable = { vt_sel = 75 } } localization_key = vt_name_air_bombing_targetting }
+	text = { trigger = { check_variable = { vt_sel = 76 } } localization_key = vt_name_naval_strike_targetting_factor }
+	text = { trigger = { check_variable = { vt_sel = 77 } } localization_key = vt_name_ace_effectiveness_factor }
+	text = { trigger = { check_variable = { vt_sel = 78 } } localization_key = vt_name_air_ace_generation_chance_factor }
+	text = { trigger = { check_variable = { vt_sel = 79 } } localization_key = vt_name_air_ace_bonuses_factor }
+	text = { trigger = { check_variable = { vt_sel = 80 } } localization_key = vt_name_experience_gain_air }
+	text = { trigger = { check_variable = { vt_sel = 81 } } localization_key = vt_name_experience_gain_air_factor }
+	text = { trigger = { check_variable = { vt_sel = 82 } } localization_key = vt_name_command_power_gain }
+	text = { trigger = { check_variable = { vt_sel = 83 } } localization_key = vt_name_command_power_gain_mult }
+	text = { trigger = { check_variable = { vt_sel = 84 } } localization_key = vt_name_max_command_power }
+	text = { trigger = { check_variable = { vt_sel = 85 } } localization_key = vt_name_max_command_power_mult }
+	text = { trigger = { check_variable = { vt_sel = 86 } } localization_key = vt_name_experience_gain_factor }
+	text = { trigger = { check_variable = { vt_sel = 87 } } localization_key = vt_name_army_leader_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 88 } } localization_key = vt_name_navy_leader_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 89 } } localization_key = vt_name_command_abilities_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 90 } } localization_key = vt_name_political_advisor_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 91 } } localization_key = vt_name_industrial_concern_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 92 } } localization_key = vt_name_army_chief_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 93 } } localization_key = vt_name_navy_chief_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 94 } } localization_key = vt_name_air_chief_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 95 } } localization_key = vt_name_high_command_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 96 } } localization_key = vt_name_theorist_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 97 } } localization_key = vt_name_army_advisor_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 98 } } localization_key = vt_name_navy_advisor_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 99 } } localization_key = vt_name_air_advisor_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 100 } } localization_key = vt_name_political_power_gain }
+	text = { trigger = { check_variable = { vt_sel = 101 } } localization_key = vt_name_political_power_factor }
+	text = { trigger = { check_variable = { vt_sel = 102 } } localization_key = vt_name_stability_factor }
+	text = { trigger = { check_variable = { vt_sel = 103 } } localization_key = vt_name_stability_weekly }
+	text = { trigger = { check_variable = { vt_sel = 104 } } localization_key = vt_name_war_support_factor }
+	text = { trigger = { check_variable = { vt_sel = 105 } } localization_key = vt_name_war_support_weekly }
+	text = { trigger = { check_variable = { vt_sel = 106 } } localization_key = vt_name_economy_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 107 } } localization_key = vt_name_mobilization_laws_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 108 } } localization_key = vt_name_trade_laws_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 109 } } localization_key = vt_name_justify_war_goal_time }
+	text = { trigger = { check_variable = { vt_sel = 110 } } localization_key = vt_name_surrender_limit }
+	text = { trigger = { check_variable = { vt_sel = 111 } } localization_key = vt_name_subjects_autonomy_gain }
+	text = { trigger = { check_variable = { vt_sel = 112 } } localization_key = vt_name_autonomy_gain }
+	text = { trigger = { check_variable = { vt_sel = 113 } } localization_key = vt_name_autonomy_gain_global_factor }
+	text = { trigger = { check_variable = { vt_sel = 114 } } localization_key = vt_name_autonomy_manpower_share }
+	text = { trigger = { check_variable = { vt_sel = 115 } } localization_key = vt_name_cic_to_overlord_factor }
+	text = { trigger = { check_variable = { vt_sel = 116 } } localization_key = vt_name_mic_to_overlord_factor }
+	text = { trigger = { check_variable = { vt_sel = 117 } } localization_key = vt_name_extra_trade_to_overlord_factor }
+	text = { trigger = { check_variable = { vt_sel = 118 } } localization_key = vt_name_master_ideology_drift }
+	text = { trigger = { check_variable = { vt_sel = 119 } } localization_key = vt_name_annex_subject_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 120 } } localization_key = vt_name_puppet_cost_factor }
+	text = { trigger = { check_variable = { vt_sel = 121 } } localization_key = vt_name_resistance_target }
+	text = { trigger = { check_variable = { vt_sel = 122 } } localization_key = vt_name_resistance_growth }
+	text = { trigger = { check_variable = { vt_sel = 123 } } localization_key = vt_name_resistance_decay }
+	text = { trigger = { check_variable = { vt_sel = 124 } } localization_key = vt_name_resistance_activity }
+	text = { trigger = { check_variable = { vt_sel = 125 } } localization_key = vt_name_resistance_damage_to_garrison }
+	text = { trigger = { check_variable = { vt_sel = 126 } } localization_key = vt_name_required_garrison_factor }
+	text = { trigger = { check_variable = { vt_sel = 127 } } localization_key = vt_name_compliance_gain }
+	text = { trigger = { check_variable = { vt_sel = 128 } } localization_key = vt_name_compliance_growth }
+	text = { trigger = { check_variable = { vt_sel = 129 } } localization_key = vt_name_operative_slot }
+	text = { trigger = { check_variable = { vt_sel = 130 } } localization_key = vt_name_intel_network_gain }
+	text = { trigger = { check_variable = { vt_sel = 131 } } localization_key = vt_name_intel_network_gain_factor }
+	text = { trigger = { check_variable = { vt_sel = 132 } } localization_key = vt_name_operation_cost }
+	text = { trigger = { check_variable = { vt_sel = 133 } } localization_key = vt_name_operation_outcome }
+	text = { trigger = { check_variable = { vt_sel = 134 } } localization_key = vt_name_intelligence_agency_defense }
+	text = { trigger = { check_variable = { vt_sel = 135 } } localization_key = vt_name_decryption }
+	text = { trigger = { check_variable = { vt_sel = 136 } } localization_key = vt_name_decryption_factor }
+	text = { trigger = { check_variable = { vt_sel = 137 } } localization_key = vt_name_encryption }
+	text = { trigger = { check_variable = { vt_sel = 138 } } localization_key = vt_name_encryption_factor }
+	text = { trigger = { check_variable = { vt_sel = 139 } } localization_key = vt_name_civilian_intel_factor }
+	text = { trigger = { check_variable = { vt_sel = 140 } } localization_key = vt_name_army_intel_factor }
+	text = { trigger = { check_variable = { vt_sel = 141 } } localization_key = vt_name_navy_intel_factor }
+	text = { trigger = { check_variable = { vt_sel = 142 } } localization_key = vt_name_airforce_intel_factor }
+}
+
+defined_text = {
+	name = GetVtBreakthrough_land
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_land value = 10 } } localization_key = vt_num_10 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_land value = 9 } } localization_key = vt_num_9 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_land value = 8 } } localization_key = vt_num_8 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_land value = 7 } } localization_key = vt_num_7 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_land value = 6 } } localization_key = vt_num_6 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_land value = 5 } } localization_key = vt_num_5 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_land value = 4 } } localization_key = vt_num_4 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_land value = 3 } } localization_key = vt_num_3 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_land value = 2 } } localization_key = vt_num_2 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_land value = 1 } } localization_key = vt_num_1 }
+	text = { localization_key = vt_num_0 }
+}
+
+defined_text = {
+	name = GetVtBreakthrough_naval
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_naval value = 10 } } localization_key = vt_num_10 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_naval value = 9 } } localization_key = vt_num_9 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_naval value = 8 } } localization_key = vt_num_8 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_naval value = 7 } } localization_key = vt_num_7 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_naval value = 6 } } localization_key = vt_num_6 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_naval value = 5 } } localization_key = vt_num_5 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_naval value = 4 } } localization_key = vt_num_4 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_naval value = 3 } } localization_key = vt_num_3 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_naval value = 2 } } localization_key = vt_num_2 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_naval value = 1 } } localization_key = vt_num_1 }
+	text = { localization_key = vt_num_0 }
+}
+
+defined_text = {
+	name = GetVtBreakthrough_air
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_air value = 10 } } localization_key = vt_num_10 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_air value = 9 } } localization_key = vt_num_9 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_air value = 8 } } localization_key = vt_num_8 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_air value = 7 } } localization_key = vt_num_7 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_air value = 6 } } localization_key = vt_num_6 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_air value = 5 } } localization_key = vt_num_5 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_air value = 4 } } localization_key = vt_num_4 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_air value = 3 } } localization_key = vt_num_3 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_air value = 2 } } localization_key = vt_num_2 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_air value = 1 } } localization_key = vt_num_1 }
+	text = { localization_key = vt_num_0 }
+}
+
+defined_text = {
+	name = GetVtBreakthrough_nuclear
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_nuclear value = 10 } } localization_key = vt_num_10 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_nuclear value = 9 } } localization_key = vt_num_9 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_nuclear value = 8 } } localization_key = vt_num_8 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_nuclear value = 7 } } localization_key = vt_num_7 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_nuclear value = 6 } } localization_key = vt_num_6 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_nuclear value = 5 } } localization_key = vt_num_5 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_nuclear value = 4 } } localization_key = vt_num_4 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_nuclear value = 3 } } localization_key = vt_num_3 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_nuclear value = 2 } } localization_key = vt_num_2 }
+	text = { trigger = { has_breakthrough_points = { specialization = specialization_nuclear value = 1 } } localization_key = vt_num_1 }
+	text = { localization_key = vt_num_0 }
+}
