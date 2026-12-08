@@ -263,13 +263,15 @@ TEXT = {
     "vt_key_cancel": ("Cancel", "취소"),
 }
 
-# (button suffix, keyboard shortcut, button text). Key names are the engine's own.
-DIGITS = [(str(d), str(d), str(d)) for d in (1, 2, 3, 4, 5, 6, 7, 8, 9, 0)]
+# (button suffix, keyboard shortcuts, button text, effect). Key names are the engine's own; verify.py checks them.
+# A button takes one shortcut, so every extra key is one more copy of the button in the same spot.
+# The engine's key table has no names for the numpad digits (only KP_RETURN, KP_PLUS, KP_MINUS), so those cannot be bound.
+DIGITS = [(str(d), (str(d),), str(d), f"set_variable = {{ vt_d = {d} }} vt_type_digit = yes") for d in (1, 2, 3, 4, 5, 6, 7, 8, 9, 0)]
 WIDE_KEYS = [
-    ("sign", "KP_MINUS", "vt_key_sign"),
-    ("back", "BACKSPACE", "vt_key_back"),
-    ("ok", "RETURN", "vt_key_ok"),
-    ("cancel", "ESCAPE", "vt_key_cancel"),
+    ("sign", ("-", "KP_MINUS"), "vt_key_sign", "vt_type_sign = yes"),
+    ("back", ("BACKSPACE",), "vt_key_back", "vt_type_back = yes"),
+    ("ok", ("RETURN", "KP_RETURN"), "vt_key_ok", "vt_apply_typed = yes"),
+    ("cancel", ("ESCAPE",), "vt_key_cancel", "vt_stop_edit = yes"),
 ]
 
 # kind -> how the value is printed, and the step for click, shift+click, ctrl+click
@@ -416,17 +418,13 @@ def build():
         typing = f"has_country_flag = vt_editing check_variable = {{ vt_tab = {tab} }}"
         triggers = ["vt_in_edit_visible = { has_country_flag = vt_editing }", "vt_in_idle_visible = { NOT = { has_country_flag = vt_editing } }"]
         for keys, key_y, sprite, font, step in ((DIGITS, digit_y, SQUARE_KEY, BODY, 48), (WIDE_KEYS, wide_y, WIDE_KEY, SMALL, 98)):
-            for n, (suffix, shortcut, label) in enumerate(keys):
-                gui.append(button(f"vt_key_{suffix}", MARGIN + n * step, key_y, sprite,
-                                  f' buttonFont = "{font}" buttonText = "{label}" shortcut = "{shortcut}"'))
-                triggers += [f"vt_key_{suffix}_visible = {{ {typing} }}", f"vt_key_{suffix}_click_enabled = {{ {typing} }}"]
-        clicks += [f"vt_key_{d}_click = {{ set_variable = {{ vt_d = {d} }} vt_type_digit = yes }}" for d in range(10)]
-        clicks += [
-            "vt_key_sign_click = { vt_type_sign = yes }",
-            "vt_key_back_click = { vt_type_back = yes }",
-            "vt_key_ok_click = { vt_apply_typed = yes }",
-            "vt_key_cancel_click = { vt_stop_edit = yes }",
-        ]
+            for n, (suffix, shortcuts, label, effect) in enumerate(keys):
+                for copy, shortcut in enumerate(shortcuts):
+                    name = f"vt_key_{suffix}" + (f"_{copy}" if copy else "")
+                    gui.append(button(name, MARGIN + n * step, key_y, sprite,
+                                      f' buttonFont = "{font}" buttonText = "{label}" shortcut = "{shortcut}"'))
+                    triggers += [f"{name}_visible = {{ {typing} }}", f"{name}_click_enabled = {{ {typing} }}"]
+                    clicks.append(f"{name}_click = {{ {effect} }}")
         gui += [
             text("vt_hint", MARGIN, wide_y + 46, SMALL, "vt_hint", 320, 22),
             button("vt_reset", WIDTH - MARGIN - 148, wide_y + 40, "GFX_button_148x34",

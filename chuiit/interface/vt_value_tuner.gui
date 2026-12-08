@@ -70,9 +70,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 414 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 414 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 414 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 512 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 506 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -128,9 +130,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 286 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 286 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 286 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 338 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 338 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 338 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 338 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 338 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 338 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 338 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 384 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 378 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -181,9 +185,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 254 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 254 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 254 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 306 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 306 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 306 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 306 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 306 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 306 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 306 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 352 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 346 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -259,9 +265,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 414 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 414 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 414 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 466 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 512 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 506 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -322,9 +330,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 318 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 318 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 318 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 370 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 370 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 370 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 370 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 370 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 370 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 370 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 416 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 410 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -425,9 +435,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 574 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 574 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 574 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 672 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 666 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -523,9 +535,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 542 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 542 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 542 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 640 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 634 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -621,9 +635,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 542 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 542 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 542 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 640 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 634 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -719,9 +735,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 542 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 542 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 542 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 594 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 640 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 634 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -792,9 +810,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 382 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 382 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 382 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 480 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 474 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -875,9 +895,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 446 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 446 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 446 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 544 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 538 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -963,9 +985,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 478 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 478 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 478 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 530 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 530 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 530 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 530 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 530 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 530 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 530 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 576 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 570 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -1046,9 +1070,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 446 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 446 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 446 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 498 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 544 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 538 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -1119,9 +1145,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 382 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 382 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 382 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 434 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 480 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 474 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }
@@ -1222,9 +1250,11 @@ guiTypes = {
 		buttonType = { name = "vt_key_8" position = { x = 356 y = 574 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "8" shortcut = "8" clicksound = click_default }
 		buttonType = { name = "vt_key_9" position = { x = 404 y = 574 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "9" shortcut = "9" clicksound = click_default }
 		buttonType = { name = "vt_key_0" position = { x = 452 y = 574 } quadTextureSprite = "GFX_generic_square_button" buttonFont = "hoi_20bs" buttonText = "0" shortcut = "0" clicksound = click_default }
-		buttonType = { name = "vt_key_sign" position = { x = 20 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
+		buttonType = { name = "vt_key_sign" position = { x = 20 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "-" clicksound = click_default }
+		buttonType = { name = "vt_key_sign_1" position = { x = 20 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_sign" shortcut = "KP_MINUS" clicksound = click_default }
 		buttonType = { name = "vt_key_back" position = { x = 118 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_back" shortcut = "BACKSPACE" clicksound = click_default }
 		buttonType = { name = "vt_key_ok" position = { x = 216 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "RETURN" clicksound = click_default }
+		buttonType = { name = "vt_key_ok_1" position = { x = 216 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_ok" shortcut = "KP_RETURN" clicksound = click_default }
 		buttonType = { name = "vt_key_cancel" position = { x = 314 y = 626 } quadTextureSprite = "GFX_button_94x31" buttonFont = "hoi_18mbs" buttonText = "vt_key_cancel" shortcut = "ESCAPE" clicksound = click_default }
 		instantTextBoxType = { name = "vt_hint" position = { x = 20 y = 672 } font = "hoi_18mbs" text = "vt_hint" format = left maxWidth = 320 maxHeight = 22 }
 		buttonType = { name = "vt_reset" position = { x = 356 y = 666 } quadTextureSprite = "GFX_button_148x34" buttonFont = "hoi_18mbs" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt" clicksound = click_default }

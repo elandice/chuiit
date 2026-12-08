@@ -73,7 +73,6 @@ scripted_gui = {
 			vt_inc_8_shift_click = { set_variable = { vt_d = 0.5 } vt_add_8 = yes }
 			vt_inc_8_control_click = { set_variable = { vt_d = 0.01 } vt_add_8 = yes }
 			vt_edit_8_click = { set_variable = { vt_sel = 8 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 100 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -83,9 +82,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -113,10 +115,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 0 } }
 		}
@@ -168,7 +174,6 @@ scripted_gui = {
 			vt_inc_13_shift_click = { set_variable = { vt_d = 0.5 } vt_add_13 = yes }
 			vt_inc_13_control_click = { set_variable = { vt_d = 0.01 } vt_add_13 = yes }
 			vt_edit_13_click = { set_variable = { vt_sel = 13 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -178,9 +183,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -208,10 +216,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 1 } }
 		}
@@ -256,7 +268,6 @@ scripted_gui = {
 			vt_inc_17_shift_click = { set_variable = { vt_d = 0.5 } vt_add_17 = yes }
 			vt_inc_17_control_click = { set_variable = { vt_d = 0.01 } vt_add_17 = yes }
 			vt_edit_17_click = { set_variable = { vt_sel = 17 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -266,9 +277,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -296,10 +310,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 2 } }
 		}
@@ -359,7 +377,6 @@ scripted_gui = {
 			vt_bt_inc_air_click = { add_breakthrough_points = { specialization = specialization_air value = 1 } }
 			vt_bt_dec_nuclear_click = { add_breakthrough_points = { specialization = specialization_nuclear value = -1 } }
 			vt_bt_inc_nuclear_click = { add_breakthrough_points = { specialization = specialization_nuclear value = 1 } }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -369,9 +386,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -399,10 +419,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 3 } }
 		}
@@ -461,7 +485,6 @@ scripted_gui = {
 			vt_inc_28_shift_click = { set_variable = { vt_d = 0.5 } vt_add_28 = yes }
 			vt_inc_28_control_click = { set_variable = { vt_d = 0.01 } vt_add_28 = yes }
 			vt_edit_28_click = { set_variable = { vt_sel = 28 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -471,9 +494,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -501,10 +527,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 4 } }
 		}
@@ -619,7 +649,6 @@ scripted_gui = {
 			vt_inc_42_shift_click = { set_variable = { vt_d = 0.5 } vt_add_42 = yes }
 			vt_inc_42_control_click = { set_variable = { vt_d = 0.01 } vt_add_42 = yes }
 			vt_edit_42_click = { set_variable = { vt_sel = 42 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -629,9 +658,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -659,10 +691,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 5 } }
 		}
@@ -770,7 +806,6 @@ scripted_gui = {
 			vt_inc_55_shift_click = { set_variable = { vt_d = 0.5 } vt_add_55 = yes }
 			vt_inc_55_control_click = { set_variable = { vt_d = 0.01 } vt_add_55 = yes }
 			vt_edit_55_click = { set_variable = { vt_sel = 55 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -780,9 +815,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -810,10 +848,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 6 } }
 		}
@@ -921,7 +963,6 @@ scripted_gui = {
 			vt_inc_68_shift_click = { set_variable = { vt_d = 0.5 } vt_add_68 = yes }
 			vt_inc_68_control_click = { set_variable = { vt_d = 0.01 } vt_add_68 = yes }
 			vt_edit_68_click = { set_variable = { vt_sel = 68 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -931,9 +972,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -961,10 +1005,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 7 } }
 		}
@@ -1072,7 +1120,6 @@ scripted_gui = {
 			vt_inc_81_shift_click = { set_variable = { vt_d = 0.5 } vt_add_81 = yes }
 			vt_inc_81_control_click = { set_variable = { vt_d = 0.01 } vt_add_81 = yes }
 			vt_edit_81_click = { set_variable = { vt_sel = 81 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -1082,9 +1129,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -1112,10 +1162,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 8 } }
 		}
@@ -1188,7 +1242,6 @@ scripted_gui = {
 			vt_inc_89_shift_click = { set_variable = { vt_d = 0.5 } vt_add_89 = yes }
 			vt_inc_89_control_click = { set_variable = { vt_d = 0.01 } vt_add_89 = yes }
 			vt_edit_89_click = { set_variable = { vt_sel = 89 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -1198,9 +1251,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -1228,10 +1284,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 9 } }
 		}
@@ -1318,7 +1378,6 @@ scripted_gui = {
 			vt_inc_99_shift_click = { set_variable = { vt_d = 0.5 } vt_add_99 = yes }
 			vt_inc_99_control_click = { set_variable = { vt_d = 0.01 } vt_add_99 = yes }
 			vt_edit_99_click = { set_variable = { vt_sel = 99 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -1328,9 +1387,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -1358,10 +1420,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 10 } }
 		}
@@ -1455,7 +1521,6 @@ scripted_gui = {
 			vt_inc_110_shift_click = { set_variable = { vt_d = 0.5 } vt_add_110 = yes }
 			vt_inc_110_control_click = { set_variable = { vt_d = 0.01 } vt_add_110 = yes }
 			vt_edit_110_click = { set_variable = { vt_sel = 110 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 100 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -1465,9 +1530,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -1495,10 +1563,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 11 } }
 		}
@@ -1585,7 +1657,6 @@ scripted_gui = {
 			vt_inc_120_shift_click = { set_variable = { vt_d = 0.5 } vt_add_120 = yes }
 			vt_inc_120_control_click = { set_variable = { vt_d = 0.01 } vt_add_120 = yes }
 			vt_edit_120_click = { set_variable = { vt_sel = 120 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -1595,9 +1666,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -1625,10 +1699,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 12 } }
 		}
@@ -1701,7 +1779,6 @@ scripted_gui = {
 			vt_inc_128_shift_click = { set_variable = { vt_d = 0.5 } vt_add_128 = yes }
 			vt_inc_128_control_click = { set_variable = { vt_d = 0.01 } vt_add_128 = yes }
 			vt_edit_128_click = { set_variable = { vt_sel = 128 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -1711,9 +1788,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -1741,10 +1821,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 13 } }
 		}
@@ -1859,7 +1943,6 @@ scripted_gui = {
 			vt_inc_142_shift_click = { set_variable = { vt_d = 0.5 } vt_add_142 = yes }
 			vt_inc_142_control_click = { set_variable = { vt_d = 0.01 } vt_add_142 = yes }
 			vt_edit_142_click = { set_variable = { vt_sel = 142 } set_variable = { vt_lo = -100 } set_variable = { vt_hi = 50000 } vt_start_edit = yes }
-			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_1_click = { set_variable = { vt_d = 1 } vt_type_digit = yes }
 			vt_key_2_click = { set_variable = { vt_d = 2 } vt_type_digit = yes }
 			vt_key_3_click = { set_variable = { vt_d = 3 } vt_type_digit = yes }
@@ -1869,9 +1952,12 @@ scripted_gui = {
 			vt_key_7_click = { set_variable = { vt_d = 7 } vt_type_digit = yes }
 			vt_key_8_click = { set_variable = { vt_d = 8 } vt_type_digit = yes }
 			vt_key_9_click = { set_variable = { vt_d = 9 } vt_type_digit = yes }
+			vt_key_0_click = { set_variable = { vt_d = 0 } vt_type_digit = yes }
 			vt_key_sign_click = { vt_type_sign = yes }
+			vt_key_sign_1_click = { vt_type_sign = yes }
 			vt_key_back_click = { vt_type_back = yes }
 			vt_key_ok_click = { vt_apply_typed = yes }
+			vt_key_ok_1_click = { vt_apply_typed = yes }
 			vt_key_cancel_click = { vt_stop_edit = yes }
 		}
 		triggers = {
@@ -1899,10 +1985,14 @@ scripted_gui = {
 			vt_key_0_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
 			vt_key_sign_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
 			vt_key_sign_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
+			vt_key_sign_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
+			vt_key_sign_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
 			vt_key_back_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
 			vt_key_back_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
 			vt_key_ok_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
 			vt_key_ok_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
+			vt_key_ok_1_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
+			vt_key_ok_1_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
 			vt_key_cancel_visible = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
 			vt_key_cancel_click_enabled = { has_country_flag = vt_editing check_variable = { vt_tab = 14 } }
 		}

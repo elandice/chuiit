@@ -74,11 +74,13 @@ def check_assets(gui, everything):
     specs = set(re.findall(r"^(specialization_\w+)\s*=", game_scripts("common/special_projects/specialization/*.txt"), re.M))
     for spec in sorted(set(re.findall(r"specialization = (\w+)", everything)) - specs):
         errors.append(f"special project specialization not in the game: {spec}")
-    # shortcut: key names are only known from the ones vanilla windows use; a name outside that list may still work
+    # A key name is real if a vanilla window uses it or the game executable holds it in its key-name table.
     used = set(re.findall(r'shortcut\s*=\s*"([^"]+)"', game_scripts("interface/*.gui"), re.I))
+    exe = (GAME / "hoi4.exe").read_bytes() if (GAME / "hoi4.exe").exists() else b""
     for key in sorted(set(re.findall(r'shortcut = "([^"]+)"', gui)) - used):
-        if not key.isdigit():  # vanilla uses "1" and "2"; the other digits follow the same pattern
-            warnings.append(f"shortcut key name not used by any vanilla window, unconfirmed: {key}")
+        # vanilla uses "1" and "2"; the other digits follow the same pattern
+        if not key.isdigit() and b"\0" + key.encode() + b"\0" not in exe:
+            errors.append(f"shortcut key name is neither used by a vanilla window nor in hoi4.exe: {key}")
 
 
 def fonts():
