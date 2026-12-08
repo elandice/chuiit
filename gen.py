@@ -5,9 +5,11 @@ Then check the result against your game install:          python verify.py
 """
 import pathlib
 import re
+import shutil
 
 HERE = pathlib.Path(__file__).resolve().parent
-# mod name: the launcher entry, the mod folder and the .mod file
+# mod name: the launcher entry, the mod folder and the .mod file.
+# Every file, id, variable and text key starts with chuiit_ so that no other mod can share a name with this one.
 NAME = "chuiit"
 OUT = HERE / NAME
 
@@ -27,6 +29,7 @@ N = ("n", -FLAT, FLAT)
 D = ("d", -FLAT, FLAT)
 
 # One decision and one window per category, in this order.
+# Icons are limited to the ones the big overhaul mods also keep (verify.py lists what an installed mod lacks).
 # (key, decision icon, English, Korean, rows); a row is (modifier, English, Korean, kind, min, max).
 # Names follow the game's own English/Korean modifier names. Where the game has both a plain-number
 # modifier and a percent one, both are listed as (base) and (%). Limits that are not P/M/N/D come from
@@ -54,7 +57,7 @@ CATEGORIES = [
         ("industry_repair_factor", "Factory Repair Speed", "공장 수리 속도", *P),
         ("conversion_cost_civ_to_mil_factor", "Civ. to Mil. Conversion Cost", "군수공장 전환 비용", *M),
     ]),
-    ("resources", "oil", "Resources & Fuel", "자원 · 연료", [
+    ("resources", "generic_industry", "Resources & Fuel", "자원 · 연료", [
         ("local_resources_factor", "Resource Gain Efficiency", "자원 획득 효율", *P),
         ("fuel_gain_factor", "Fuel Gain per Oil", "석유당 연료 획득량", *P),
         ("max_fuel_factor", "Fuel Capacity", "연료 수용량", *P),
@@ -68,7 +71,7 @@ CATEGORIES = [
         ("naval_doctrine_cost_factor", "Naval Doctrine Cost", "해군 교리 비용", *M),
         ("air_doctrine_cost_factor", "Air Doctrine Cost", "공군 교리 비용", *M),
     ]),
-    ("mio", "generic_industry", "Military Industrial Org.", "군수산업체", [
+    ("mio", "generic_fundraising", "Military Industrial Org.", "군수산업체", [
         ("military_industrial_organization_funds_gain", "Funds Gain", "자금 획득", *P),
         ("military_industrial_organization_research_bonus", "Research Bonus", "연구 혜택", *P),
         ("military_industrial_organization_size_up_requirement", "Size-Up Requirement", "규모 확장 요구치", *M),
@@ -76,7 +79,7 @@ CATEGORIES = [
         ("military_industrial_organization_industrial_manufacturer_assign_cost", "Manufacturer Assign Cost", "산업 제조사 배정 비용", *M),
         ("military_industrial_organization_policy_cost", "Policy Cost", "정책 비용", *M),
     ]),
-    ("army", "generic_army_support", "Army", "육군", [
+    ("army", "generic_tank", "Army", "육군", [
         ("army_attack_factor", "Division Attack", "사단 공격", *P),
         ("army_defence_factor", "Division Defense", "사단 방어", *P),
         ("army_org", "Division Org. (base)", "사단 조직력 (기본)", *N),
@@ -95,7 +98,7 @@ CATEGORIES = [
         ("experience_gain_army", "Army XP Gain (base)", "육군 경험치 획득 (기본)", *D),
         ("experience_gain_army_factor", "Army XP Gain (%)", "육군 경험치 획득 (%)", *P),
     ]),
-    ("ops", "generic_tank", "Army Operations & Supply", "육군 작전 · 보급", [
+    ("ops", "generic_trucks", "Army Operations & Supply", "육군 작전 · 보급", [
         ("army_core_attack_factor", "Attack on Core Territory", "핵심 영토 내 사단 공격", *P),
         ("army_core_defence_factor", "Defense on Core Territory", "핵심 영토 내 사단 방어", *P),
         ("breakthrough_factor", "Breakthrough", "돌파", *P),
@@ -110,7 +113,7 @@ CATEGORIES = [
         ("special_forces_cap", "Special Forces Capacity", "특수부대 수용량 배율", *P),
         ("equipment_capture_factor", "Equipment Capture Ratio", "장비 노획률", *P),
     ]),
-    ("navy", "generic_naval", "Navy", "해군", [
+    ("navy", "generic_military", "Navy", "해군", [
         ("naval_damage_factor", "Naval Damage", "해군 피해", *P),
         ("naval_defense_factor", "Naval Defense", "해군 방어", *P),
         ("naval_speed_factor", "Naval Speed", "해군 속도", *P),
@@ -140,7 +143,7 @@ CATEGORIES = [
         ("experience_gain_air", "Air XP Gain (base)", "공군 경험치 획득 (기본)", *D),
         ("experience_gain_air_factor", "Air XP Gain (%)", "공군 경험치 획득 (%)", *P),
     ]),
-    ("command", "generic_military", "Command & Leaders", "지휘 · 지휘관", [
+    ("command", "generic_operation", "Command & Leaders", "지휘 · 지휘관", [
         # BASE_COMMAND_POWER_GAIN = 0.4 a day, BASE_MAX_COMMAND_POWER = 80
         ("command_power_gain", "Command Power Gain (base)", "지휘력 획득 (기본)", *D),
         ("command_power_gain_mult", "Command Power Gain (%)", "지휘력 획득 (%)", *P),
@@ -181,7 +184,7 @@ CATEGORIES = [
         ("surrender_limit", "Surrender Limit", "항복 한계치", "+", -1, 1),
     ]),
     # The first row acts on your subjects; the autonomy and overlord rows act on you while you are a subject.
-    ("subjects", "generic_form_nation", "Subjects", "종속국", [
+    ("subjects", "generic_independence", "Subjects", "종속국", [
         ("subjects_autonomy_gain", "Subjects' Autonomy Gain", "종속국들의 자치도 획득", *D),
         ("autonomy_gain", "Own Autonomy Gain", "매일 자치권 진행도 획득", *D),
         ("autonomy_gain_global_factor", "All Autonomy Gain", "총 자치도 획득", *P),
@@ -237,41 +240,41 @@ BREAKTHROUGH_SHOWN_MAX = 10
 
 # key -> (English, Korean)
 TEXT = {
-    "vt_tuner_category": (NAME, NAME),
-    "vt_tuner_category_desc": ("Pick a field to open its tuning window.", "분야를 고르면 해당 조절 창이 열립니다."),
-    "vt_open_tt": ("Opens this tuning window.", "이 분야의 조절 창을 엽니다."),
-    "vt_prev_tt": ("Previous field", "이전 분야"),
-    "vt_next_tt": ("Next field", "다음 분야"),
-    "vt_reset_text": ("Reset", "초기화"),
-    "vt_reset_tt": (
+    "chuiit_tuner_category": (NAME, NAME),
+    "chuiit_tuner_category_desc": ("Pick a field to open its tuning window.", "분야를 고르면 해당 조절 창이 열립니다."),
+    "chuiit_open_tt": ("Opens this tuning window.", "이 분야의 조절 창을 엽니다."),
+    "chuiit_prev_tt": ("Previous field", "이전 분야"),
+    "chuiit_next_tt": ("Next field", "다음 분야"),
+    "chuiit_reset_text": ("Reset", "초기화"),
+    "chuiit_reset_tt": (
         "Click: reset this window.\\nShift+Click: reset every window.",
         "클릭: 이 분야만 초기화\\nShift+클릭: 모든 분야 초기화",
     ),
-    "vt_hint": ("+/-  Shift: x10 | Ctrl: fine step", "+/-  Shift: 10배 | Ctrl: 미세 조절"),
-    "vt_edit_tt": ("Click, then type a number on the keyboard.", "클릭한 뒤 키보드로 숫자를 입력하세요."),
-    "vt_in_idle": (
+    "chuiit_hint": ("+/-  Shift: x10 | Ctrl: fine step", "+/-  Shift: 10배 | Ctrl: 미세 조절"),
+    "chuiit_edit_tt": ("Click, then type a number on the keyboard.", "클릭한 뒤 키보드로 숫자를 입력하세요."),
+    "chuiit_in_idle": (
         "Click a value box, then type a number.\\nPercent values are typed as %.",
         "값 상자를 클릭한 뒤 숫자를 입력하세요.\\n퍼센트 항목은 % 숫자로 입력합니다.",
     ),
-    "vt_in_edit": (
-        "[GetVtSelName]: §Y[?vt_in|0]§!\\nAllowed: [?vt_lo|0] to [?vt_hi|0]",
-        "[GetVtSelName]: §Y[?vt_in|0]§!\\n허용 범위: [?vt_lo|0] ~ [?vt_hi|0]",
+    "chuiit_in_edit": (
+        "[GetChuiitSelName]: §Y[?chuiit_in|0]§!\\nAllowed: [?chuiit_lo|0] to [?chuiit_hi|0]",
+        "[GetChuiitSelName]: §Y[?chuiit_in|0]§!\\n허용 범위: [?chuiit_lo|0] ~ [?chuiit_hi|0]",
     ),
-    "vt_key_sign": ("+/-", "+/-"),
-    "vt_key_back": ("Erase", "지우기"),
-    "vt_key_ok": ("Apply", "적용"),
-    "vt_key_cancel": ("Cancel", "취소"),
+    "chuiit_key_sign": ("+/-", "+/-"),
+    "chuiit_key_back": ("Erase", "지우기"),
+    "chuiit_key_ok": ("Apply", "적용"),
+    "chuiit_key_cancel": ("Cancel", "취소"),
 }
 
 # (button suffix, keyboard shortcuts, button text, effect). Key names are the engine's own; verify.py checks them.
 # A button takes one shortcut, so every extra key is one more copy of the button in the same spot.
 # The engine's key table has no names for the numpad digits (only KP_RETURN, KP_PLUS, KP_MINUS), so those cannot be bound.
-DIGITS = [(str(d), (str(d),), str(d), f"set_variable = {{ vt_d = {d} }} vt_type_digit = yes") for d in (1, 2, 3, 4, 5, 6, 7, 8, 9, 0)]
+DIGITS = [(str(d), (str(d),), str(d), f"set_variable = {{ chuiit_d = {d} }} chuiit_type_digit = yes") for d in (1, 2, 3, 4, 5, 6, 7, 8, 9, 0)]
 WIDE_KEYS = [
-    ("sign", ("-", "KP_MINUS"), "vt_key_sign", "vt_type_sign = yes"),
-    ("back", ("BACKSPACE",), "vt_key_back", "vt_type_back = yes"),
-    ("ok", ("RETURN", "KP_RETURN"), "vt_key_ok", "vt_apply_typed = yes"),
-    ("cancel", ("ESCAPE",), "vt_key_cancel", "vt_stop_edit = yes"),
+    ("sign", ("-", "KP_MINUS"), "chuiit_key_sign", "chuiit_type_sign = yes"),
+    ("back", ("BACKSPACE",), "chuiit_key_back", "chuiit_type_back = yes"),
+    ("ok", ("RETURN", "KP_RETURN"), "chuiit_key_ok", "chuiit_apply_typed = yes"),
+    ("cancel", ("ESCAPE",), "chuiit_key_cancel", "chuiit_stop_edit = yes"),
 ]
 
 # kind -> how the value is printed, and the step for click, shift+click, ctrl+click
@@ -285,35 +288,35 @@ BODY, SMALL, TITLE = "hoi_20bs", "hoi_18mbs", "hoi_24header"
 BOX, MINUS, PLUS = "GFX_generic_box_125", "GFX_naval_decrease_amount", "GFX_naval_increase_amount"
 SQUARE_KEY, WIDE_KEY, SMALL_KEY = "GFX_generic_square_button", "GFX_button_94x31", "GFX_empty_small_button"
 
-# Shared effects. The buttons pass their number in vt_d.
-# vt_in is what the player sees: the typed digits (vt_mag) with the sign (vt_sgn) applied.
+# Shared effects. The buttons pass their number in chuiit_d.
+# chuiit_in is what the player sees: the typed digits (chuiit_mag) with the sign (chuiit_sgn) applied.
 SHARED_EFFECTS = """\
-vt_show_window = {
-	set_country_flag = vt_open
-	vt_stop_edit = yes
+chuiit_show_window = {
+	set_country_flag = chuiit_open
+	chuiit_stop_edit = yes
 	if = {
-		limit = { NOT = { has_dynamic_modifier = { modifier = vt_tuner } } }
-		add_dynamic_modifier = { modifier = vt_tuner }
+		limit = { NOT = { has_dynamic_modifier = { modifier = chuiit_tuner } } }
+		add_dynamic_modifier = { modifier = chuiit_tuner }
 	}
 }
-vt_start_edit = { set_variable = { vt_mag = 0 } set_variable = { vt_sgn = 1 } set_variable = { vt_in = 0 } set_country_flag = vt_editing }
-vt_stop_edit = { clr_country_flag = vt_editing set_variable = { vt_sel = -1 } }
-vt_sync_input = { set_variable = { vt_in = vt_mag } multiply_variable = { vt_in = vt_sgn } }
-vt_type_digit = {
+chuiit_start_edit = { set_variable = { chuiit_mag = 0 } set_variable = { chuiit_sgn = 1 } set_variable = { chuiit_in = 0 } set_country_flag = chuiit_editing }
+chuiit_stop_edit = { clr_country_flag = chuiit_editing set_variable = { chuiit_sel = -1 } }
+chuiit_sync_input = { set_variable = { chuiit_in = chuiit_mag } multiply_variable = { chuiit_in = chuiit_sgn } }
+chuiit_type_digit = {
 	if = {
-		limit = { check_variable = { vt_mag < 100000 } }
-		multiply_variable = { vt_mag = 10 }
-		add_to_variable = { vt_mag = vt_d }
-		vt_sync_input = yes
+		limit = { check_variable = { chuiit_mag < 100000 } }
+		multiply_variable = { chuiit_mag = 10 }
+		add_to_variable = { chuiit_mag = chuiit_d }
+		chuiit_sync_input = yes
 	}
 }
-vt_type_sign = { multiply_variable = { vt_sgn = -1 } vt_sync_input = yes }
-vt_type_back = {
-	set_temp_variable = { vt_last = vt_mag }
-	modulo_temp_variable = { var = vt_last value = 10 }
-	subtract_from_variable = { vt_mag = vt_last }
-	divide_variable = { vt_mag = 10 }
-	vt_sync_input = yes
+chuiit_type_sign = { multiply_variable = { chuiit_sgn = -1 } chuiit_sync_input = yes }
+chuiit_type_back = {
+	set_temp_variable = { chuiit_last = chuiit_mag }
+	modulo_temp_variable = { var = chuiit_last value = 10 }
+	subtract_from_variable = { chuiit_mag = chuiit_last }
+	divide_variable = { chuiit_mag = 10 }
+	chuiit_sync_input = yes
 }
 """
 
@@ -334,105 +337,105 @@ def build():
     row_effects, apply_typed, resets, sel_names = [], [], [], []
     x, i = MARGIN, 0  # i numbers the values across all windows
     for tab, (cat, icon, cat_en, cat_ko, rows) in enumerate(CATEGORIES):
-        loc[f"vt_cat_{cat}"] = loc[f"vt_open_{cat}"] = (cat_en, cat_ko)
+        loc[f"chuiit_cat_{cat}"] = loc[f"chuiit_open_{cat}"] = (cat_en, cat_ko)
         key_text = f' buttonFont = "{BODY}" buttonText = '
         gui = [
             # kept clear of the buttons left and right of it
-            text("vt_title", 90, 16, TITLE, f"vt_cat_{cat}", WIDTH - 180, 30, "center"),
-            button("vt_prev", 14, 12, SMALL_KEY, key_text + '"<" pdx_tooltip = "vt_prev_tt"'),
-            button("vt_next", 48, 12, SMALL_KEY, key_text + '">" pdx_tooltip = "vt_next_tt"'),
-            button("vt_close", WIDTH - 46, 12, "GFX_closebutton"),
+            text("chuiit_title", 90, 16, TITLE, f"chuiit_cat_{cat}", WIDTH - 180, 30, "center"),
+            button("chuiit_prev", 14, 12, SMALL_KEY, key_text + '"<" pdx_tooltip = "chuiit_prev_tt"'),
+            button("chuiit_next", 48, 12, SMALL_KEY, key_text + '">" pdx_tooltip = "chuiit_next_tt"'),
+            button("chuiit_close", WIDTH - 46, 12, "GFX_closebutton"),
         ]
         clicks = [
-            "vt_close_click = { clr_country_flag = vt_open vt_stop_edit = yes }",
-            f"vt_prev_click = {{ set_variable = {{ vt_tab = {(tab - 1) % len(CATEGORIES)} }} vt_stop_edit = yes }}",
-            f"vt_next_click = {{ set_variable = {{ vt_tab = {(tab + 1) % len(CATEGORIES)} }} vt_stop_edit = yes }}",
-            f"vt_reset_click = {{ vt_reset_{cat} = yes force_update_dynamic_modifier = yes }}",
-            "vt_reset_shift_click = { vt_reset_all = yes force_update_dynamic_modifier = yes }",
+            "chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }",
+            f"chuiit_prev_click = {{ set_variable = {{ chuiit_tab = {(tab - 1) % len(CATEGORIES)} }} chuiit_stop_edit = yes }}",
+            f"chuiit_next_click = {{ set_variable = {{ chuiit_tab = {(tab + 1) % len(CATEGORIES)} }} chuiit_stop_edit = yes }}",
+            f"chuiit_reset_click = {{ chuiit_reset_{cat} = yes force_update_dynamic_modifier = yes }}",
+            "chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }",
         ]
         reset = []
         y = TOP
         for mod, en, ko, kind, lo, hi in rows:
-            loc[f"vt_name_{mod}"] = (en, ko)
-            loc[f"vt_val_{mod}"] = (f"[?vt_{mod}|{FORMAT[kind]}]",) * 2
+            loc[f"chuiit_name_{mod}"] = (en, ko)
+            loc[f"chuiit_val_{mod}"] = (f"[?chuiit_{mod}|{FORMAT[kind]}]",) * 2
             gui += [
-                text(f"vt_name_{i}", x, y + 4, BODY, f"vt_name_{mod}", 290, 24),
+                text(f"chuiit_name_{i}", x, y + 4, BODY, f"chuiit_name_{mod}", 290, 24),
                 # the value box is a button; the number is drawn over it and lets clicks through
-                button(f"vt_edit_{i}", x + 294, y + 3, BOX, ' pdx_tooltip = "vt_edit_tt"'),
-                text(f"vt_val_{i}", x + 294, y + 4, BODY, f"vt_val_{mod}", 116, 24, "right", " alwaystransparent = yes"),
-                button(f"vt_dec_{i}", x + 424, y + 2, MINUS, " scale = 0.85"),
-                button(f"vt_inc_{i}", x + 454, y + 2, PLUS, " scale = 0.85"),
+                button(f"chuiit_edit_{i}", x + 294, y + 3, BOX, ' pdx_tooltip = "chuiit_edit_tt"'),
+                text(f"chuiit_val_{i}", x + 294, y + 4, BODY, f"chuiit_val_{mod}", 116, 24, "right", " alwaystransparent = yes"),
+                button(f"chuiit_dec_{i}", x + 424, y + 2, MINUS, " scale = 0.85"),
+                button(f"chuiit_inc_{i}", x + 454, y + 2, PLUS, " scale = 0.85"),
             ]
             for name, sign in (("dec", -1), ("inc", 1)):
                 for click, step in zip(CLICKS, STEPS[kind]):
-                    clicks.append(f"vt_{name}_{i}_{click} = {{ set_variable = {{ vt_d = {sign * step:g} }} vt_add_{i} = yes }}")
+                    clicks.append(f"chuiit_{name}_{i}_{click} = {{ set_variable = {{ chuiit_d = {sign * step:g} }} chuiit_add_{i} = yes }}")
             # typed numbers are in the unit shown on screen: percent for percent rows
             unit = 100 if kind in "+-" else 1
             clicks.append(
-                f"vt_edit_{i}_click = {{ set_variable = {{ vt_sel = {i} }} set_variable = {{ vt_lo = {lo * unit:g} }} "
-                f"set_variable = {{ vt_hi = {hi * unit:g} }} vt_start_edit = yes }}"
+                f"chuiit_edit_{i}_click = {{ set_variable = {{ chuiit_sel = {i} }} set_variable = {{ chuiit_lo = {lo * unit:g} }} "
+                f"set_variable = {{ chuiit_hi = {hi * unit:g} }} chuiit_start_edit = yes }}"
             )
             row_effects.append(
-                f"vt_add_{i} = {{ add_to_variable = {{ vt_{mod} = vt_d }} "
-                f"clamp_variable = {{ var = vt_{mod} min = {lo:g} max = {hi:g} }} force_update_dynamic_modifier = yes }}"
+                f"chuiit_add_{i} = {{ add_to_variable = {{ chuiit_{mod} = chuiit_d }} "
+                f"clamp_variable = {{ var = chuiit_{mod} min = {lo:g} max = {hi:g} }} force_update_dynamic_modifier = yes }}"
             )
-            to_unit = " divide_variable = { vt_d = 100 }" if unit == 100 else ""
+            to_unit = " divide_variable = { chuiit_d = 100 }" if unit == 100 else ""
             apply_typed.append(
-                f"\tif = {{ limit = {{ check_variable = {{ vt_sel = {i} }} }} "
-                f"set_variable = {{ vt_d = vt_in }}{to_unit} set_variable = {{ vt_{mod} = 0 }} vt_add_{i} = yes }}"
+                f"\tif = {{ limit = {{ check_variable = {{ chuiit_sel = {i} }} }} "
+                f"set_variable = {{ chuiit_d = chuiit_in }}{to_unit} set_variable = {{ chuiit_{mod} = 0 }} chuiit_add_{i} = yes }}"
             )
-            reset.append(f"set_variable = {{ vt_{mod} = 0 }}")
-            sel_names.append(f"\ttext = {{ trigger = {{ check_variable = {{ vt_sel = {i} }} }} localization_key = vt_name_{mod} }}")
-            dyn.append(f"\t{mod} = vt_{mod}")
+            reset.append(f"set_variable = {{ chuiit_{mod} = 0 }}")
+            sel_names.append(f"\ttext = {{ trigger = {{ check_variable = {{ chuiit_sel = {i} }} }} localization_key = chuiit_name_{mod} }}")
+            dyn.append(f"\t{mod} = chuiit_{mod}")
             i += 1
             y += ROW_H
         if cat == BREAKTHROUGH_CATEGORY:
             for spec, en, ko in BREAKTHROUGHS:
-                loc[f"vt_bt_{spec}"] = (f"Breakthrough: {en}", f"돌파구: {ko}")
-                loc[f"vt_bt_val_{spec}"] = (f"[GetVtBreakthrough_{spec}]",) * 2
+                loc[f"chuiit_bt_{spec}"] = (f"Breakthrough: {en}", f"돌파구: {ko}")
+                loc[f"chuiit_bt_val_{spec}"] = (f"[GetChuiitBreakthrough_{spec}]",) * 2
                 gui += [
-                    text(f"vt_bt_name_{spec}", x, y + 4, BODY, f"vt_bt_{spec}", 290, 24),
-                    f'\t\ticonType = {{ name = "vt_bt_box_{spec}" position = {{ x = {x + 294} y = {y + 3} }} spriteType = "{BOX}" }}',
-                    text(f"vt_bt_val_{spec}", x + 294, y + 4, BODY, f"vt_bt_val_{spec}", 116, 24, "right"),
-                    button(f"vt_bt_dec_{spec}", x + 424, y + 2, MINUS, " scale = 0.85"),
-                    button(f"vt_bt_inc_{spec}", x + 454, y + 2, PLUS, " scale = 0.85"),
+                    text(f"chuiit_bt_name_{spec}", x, y + 4, BODY, f"chuiit_bt_{spec}", 290, 24),
+                    f'\t\ticonType = {{ name = "chuiit_bt_box_{spec}" position = {{ x = {x + 294} y = {y + 3} }} spriteType = "{BOX}" }}',
+                    text(f"chuiit_bt_val_{spec}", x + 294, y + 4, BODY, f"chuiit_bt_val_{spec}", 116, 24, "right"),
+                    button(f"chuiit_bt_dec_{spec}", x + 424, y + 2, MINUS, " scale = 0.85"),
+                    button(f"chuiit_bt_inc_{spec}", x + 454, y + 2, PLUS, " scale = 0.85"),
                 ]
                 for name, points in (("dec", -1), ("inc", 1)):
                     clicks.append(
-                        f"vt_bt_{name}_{spec}_click = {{ add_breakthrough_points = "
+                        f"chuiit_bt_{name}_{spec}_click = {{ add_breakthrough_points = "
                         f"{{ specialization = specialization_{spec} value = {points} }} }}"
                     )
                 y += ROW_H
-        resets.append(f"vt_reset_{cat} = {{ {' '.join(reset)} }}")
+        resets.append(f"chuiit_reset_{cat} = {{ {' '.join(reset)} }}")
 
         # under the rows: input text, digit keys, wide keys, then hint and reset on one line
         in_y = y + 12
         digit_y, wide_y = in_y + 58, in_y + 110
         height = wide_y + 92
         gui += [
-            text("vt_in_idle", MARGIN, in_y, BODY, "vt_in_idle", WIDTH - 2 * MARGIN, 52),
-            text("vt_in_edit", MARGIN, in_y, BODY, "vt_in_edit", WIDTH - 2 * MARGIN, 52),
+            text("chuiit_in_idle", MARGIN, in_y, BODY, "chuiit_in_idle", WIDTH - 2 * MARGIN, 52),
+            text("chuiit_in_edit", MARGIN, in_y, BODY, "chuiit_in_edit", WIDTH - 2 * MARGIN, 52),
         ]
         # this window's keys only work while it is the open one and a value is being typed,
         # so the number keys keep their normal game use the rest of the time
-        typing = f"has_country_flag = vt_editing check_variable = {{ vt_tab = {tab} }}"
-        triggers = ["vt_in_edit_visible = { has_country_flag = vt_editing }", "vt_in_idle_visible = { NOT = { has_country_flag = vt_editing } }"]
+        typing = f"has_country_flag = chuiit_editing check_variable = {{ chuiit_tab = {tab} }}"
+        triggers = ["chuiit_in_edit_visible = { has_country_flag = chuiit_editing }", "chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }"]
         for keys, key_y, sprite, font, step in ((DIGITS, digit_y, SQUARE_KEY, BODY, 48), (WIDE_KEYS, wide_y, WIDE_KEY, SMALL, 98)):
             for n, (suffix, shortcuts, label, effect) in enumerate(keys):
                 for copy, shortcut in enumerate(shortcuts):
-                    name = f"vt_key_{suffix}" + (f"_{copy}" if copy else "")
+                    name = f"chuiit_key_{suffix}" + (f"_{copy}" if copy else "")
                     gui.append(button(name, MARGIN + n * step, key_y, sprite,
                                       f' buttonFont = "{font}" buttonText = "{label}" shortcut = "{shortcut}"'))
                     triggers += [f"{name}_visible = {{ {typing} }}", f"{name}_click_enabled = {{ {typing} }}"]
                     clicks.append(f"{name}_click = {{ {effect} }}")
         gui += [
-            text("vt_hint", MARGIN, wide_y + 46, SMALL, "vt_hint", 320, 22),
-            button("vt_reset", WIDTH - MARGIN - 148, wide_y + 40, "GFX_button_148x34",
-                   f' buttonFont = "{SMALL}" buttonText = "vt_reset_text" pdx_tooltip = "vt_reset_tt"'),
+            text("chuiit_hint", MARGIN, wide_y + 46, SMALL, "chuiit_hint", 320, 22),
+            button("chuiit_reset", WIDTH - MARGIN - 148, wide_y + 40, "GFX_button_148x34",
+                   f' buttonFont = "{SMALL}" buttonText = "chuiit_reset_text" pdx_tooltip = "chuiit_reset_tt"'),
         ]
 
         windows.append(f"""	containerWindowType = {{
-		name = "vt_win_{cat}"
+		name = "chuiit_win_{cat}"
 		orientation = center
 		origo = center
 		position = {{ x = 0 y = 0 }}
@@ -442,10 +445,10 @@ def build():
 
 {chr(10).join(gui)}
 	}}""")
-        sguis.append(f"""	vt_gui_{cat} = {{
+        sguis.append(f"""	chuiit_gui_{cat} = {{
 		context_type = player_context
-		window_name = "vt_win_{cat}"
-		visible = {{ has_country_flag = vt_open check_variable = {{ vt_tab = {tab} }} }}
+		window_name = "chuiit_win_{cat}"
+		visible = {{ has_country_flag = chuiit_open check_variable = {{ chuiit_tab = {tab} }} }}
 		effects = {{
 {chr(10).join(chr(9) * 3 + c for c in clicks)}
 		}}
@@ -454,13 +457,13 @@ def build():
 		}}
 		ai_enabled = {{ always = no }}
 	}}""")
-        decisions.append(f"""	vt_open_{cat} = {{
+        decisions.append(f"""	chuiit_open_{cat} = {{
 		icon = {icon}
 		cost = 0
 		fire_only_once = no
 		complete_effect = {{
-			custom_effect_tooltip = vt_open_tt
-			hidden_effect = {{ set_variable = {{ vt_tab = {tab} }} vt_show_window = yes }}
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = {{ set_variable = {{ chuiit_tab = {tab} }} chuiit_show_window = yes }}
 		}}
 		ai_will_do = {{ factor = 0 }}
 	}}""")
@@ -468,50 +471,52 @@ def build():
     # current breakthrough points, read by asking "at least N?" from the top down
     points = []
     for n in range(BREAKTHROUGH_SHOWN_MAX + 1):
-        loc[f"vt_num_{n}"] = (f"{n}+" if n == BREAKTHROUGH_SHOWN_MAX else str(n),) * 2
+        loc[f"chuiit_num_{n}"] = (f"{n}+" if n == BREAKTHROUGH_SHOWN_MAX else str(n),) * 2
     for spec, _, _ in BREAKTHROUGHS:
         tiers = "\n".join(
             f"\ttext = {{ trigger = {{ has_breakthrough_points = {{ specialization = specialization_{spec} value = {n} }} }} "
-            f"localization_key = vt_num_{n} }}" for n in range(BREAKTHROUGH_SHOWN_MAX, 0, -1)
+            f"localization_key = chuiit_num_{n} }}" for n in range(BREAKTHROUGH_SHOWN_MAX, 0, -1)
         )
-        points.append(f"defined_text = {{\n\tname = GetVtBreakthrough_{spec}\n{tiers}\n\ttext = {{ localization_key = vt_num_0 }}\n}}\n")
+        points.append(f"defined_text = {{\n\tname = GetChuiitBreakthrough_{spec}\n{tiers}\n\ttext = {{ localization_key = chuiit_num_0 }}\n}}\n")
 
     descriptor = f'version="1.6.0"\ntags={{\n\t"Utilities"\n}}\nname="{NAME}"\nsupported_version="1.20.*"\n'
     files = {
         "descriptor.mod": descriptor,
-        "interface/vt_value_tuner.gui": "guiTypes = {\n\n" + "\n\n".join(windows) + "\n}\n",
-        "common/scripted_guis/vt_scripted_guis.txt": "scripted_gui = {\n\n" + "\n\n".join(sguis) + "\n}\n",
-        "common/scripted_effects/vt_scripted_effects.txt": (
+        "interface/chuiit_value_tuner.gui": "guiTypes = {\n\n" + "\n\n".join(windows) + "\n}\n",
+        "common/scripted_guis/chuiit_scripted_guis.txt": "scripted_gui = {\n\n" + "\n\n".join(sguis) + "\n}\n",
+        "common/scripted_effects/chuiit_scripted_effects.txt": (
             SHARED_EFFECTS
-            + "\n# one per value: add vt_d, keep the value inside its limits, apply at once\n" + "\n".join(row_effects)
-            + "\n\n# the Apply key: put the typed number into the selected value\nvt_apply_typed = {\n"
-            + "\n".join(apply_typed) + "\n\tvt_stop_edit = yes\n}\n\n"
+            + "\n# one per value: add chuiit_d, keep the value inside its limits, apply at once\n" + "\n".join(row_effects)
+            + "\n\n# the Apply key: put the typed number into the selected value\nchuiit_apply_typed = {\n"
+            + "\n".join(apply_typed) + "\n\tchuiit_stop_edit = yes\n}\n\n"
             + "\n".join(resets) + "\n"
-            + "vt_reset_all = { " + " ".join(f"vt_reset_{c[0]} = yes" for c in CATEGORIES) + " }\n"
+            + "chuiit_reset_all = { " + " ".join(f"chuiit_reset_{c[0]} = yes" for c in CATEGORIES) + " }\n"
         ),
-        "common/dynamic_modifiers/vt_dynamic_modifiers.txt": (
-            "# Every value is read from a country variable that the windows change.\nvt_tuner = {\n"
+        "common/dynamic_modifiers/chuiit_dynamic_modifiers.txt": (
+            "# Every value is read from a country variable that the windows change.\nchuiit_tuner = {\n"
             "\t# players only: a country that passes to the AI stops getting the values\n\tenable = { is_ai = no }\n"
             + "\n".join(dyn) + "\n}\n"
         ),
-        "common/scripted_localisation/vt_scripted_localisation.txt": (
-            "# Name of the value being typed into.\ndefined_text = {\n\tname = GetVtSelName\n" + "\n".join(sel_names) + "\n}\n\n"
+        "common/scripted_localisation/chuiit_scripted_localisation.txt": (
+            "# Name of the value being typed into.\ndefined_text = {\n\tname = GetChuiitSelName\n" + "\n".join(sel_names) + "\n}\n\n"
             + "\n".join(points)
         ),
-        "common/decisions/vt_decisions.txt": (
-            "# Each decision opens one tuning window. Players only.\nvt_tuner_category = {\n\n" + "\n\n".join(decisions) + "\n}\n"
+        "common/decisions/chuiit_decisions.txt": (
+            "# Each decision opens one tuning window. Players only.\nchuiit_tuner_category = {\n\n" + "\n\n".join(decisions) + "\n}\n"
         ),
-        "common/decisions/categories/vt_decision_categories.txt": (
-            "vt_tuner_category = {\n\ticon = generic_industry\n\tvisible = { is_ai = no }\n}\n"
+        "common/decisions/categories/chuiit_decision_categories.txt": (
+            "chuiit_tuner_category = {\n\ticon = generic_industry\n\tvisible = { is_ai = no }\n}\n"
         ),
     }
     for lang, idx in (("english", 0), ("korean", 1)):
-        files[f"localisation/{lang}/vt_l_{lang}.yml"] = f"l_{lang}:\n" + "".join(
+        files[f"localisation/{lang}/chuiit_l_{lang}.yml"] = f"l_{lang}:\n" + "".join(
             f' {key}:0 "{pair[idx]}"\n' for key, pair in loc.items()
         )
 
     check(files, loc)
 
+    # the folder is only ever this script's output; a file left from an older run would load next to the new ones
+    shutil.rmtree(OUT, ignore_errors=True)
     for rel, content in files.items():
         path = OUT / rel
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -525,11 +530,11 @@ def build():
 
 def check(files, loc):
     """Internal consistency only; verify.py checks the result against the game."""
-    gui = files["interface/vt_value_tuner.gui"]
-    sgui = files["common/scripted_guis/vt_scripted_guis.txt"]
-    effects = files["common/scripted_effects/vt_scripted_effects.txt"]
-    sloc = files["common/scripted_localisation/vt_scripted_localisation.txt"]
-    decisions = files["common/decisions/vt_decisions.txt"]
+    gui = files["interface/chuiit_value_tuner.gui"]
+    sgui = files["common/scripted_guis/chuiit_scripted_guis.txt"]
+    effects = files["common/scripted_effects/chuiit_scripted_effects.txt"]
+    sloc = files["common/scripted_localisation/chuiit_scripted_localisation.txt"]
+    decisions = files["common/decisions/chuiit_decisions.txt"]
     for rel, content in files.items():
         assert content.count("{") == content.count("}"), f"unbalanced braces in {rel}"
     mods = [row[0] for cat in CATEGORIES for row in cat[4]]
@@ -552,8 +557,8 @@ def check(files, loc):
         assert target in elements, f"trigger for unknown element: {target}"
     for window in re.findall(r'window_name = "(\w+)"', sgui):
         assert f'name = "{window}"' in gui, f"missing window: {window}"
-    defined = set(re.findall(r"^(vt_\w+) = \{", effects, re.M))
-    for call in set(re.findall(r"(vt_\w+) = yes", sgui + effects + decisions)):
+    defined = set(re.findall(r"^(chuiit_\w+) = \{", effects, re.M))
+    for call in set(re.findall(r"(chuiit_\w+) = yes", sgui + effects + decisions)):
         assert call in defined, f"scripted effect is called but not defined: {call}"
 
 

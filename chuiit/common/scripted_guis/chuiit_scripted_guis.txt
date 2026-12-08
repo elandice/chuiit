@@ -1,0 +1,2001 @@
+scripted_gui = {
+
+	chuiit_gui_production = {
+		context_type = player_context
+		window_name = "chuiit_win_production"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 0 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 14 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_production = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_0_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_0 = yes }
+			chuiit_dec_0_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_0 = yes }
+			chuiit_dec_0_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_0 = yes }
+			chuiit_inc_0_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_0 = yes }
+			chuiit_inc_0_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_0 = yes }
+			chuiit_inc_0_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_0 = yes }
+			chuiit_edit_0_click = { set_variable = { chuiit_sel = 0 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_1_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_1 = yes }
+			chuiit_dec_1_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_1 = yes }
+			chuiit_dec_1_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_1 = yes }
+			chuiit_inc_1_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_1 = yes }
+			chuiit_inc_1_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_1 = yes }
+			chuiit_inc_1_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_1 = yes }
+			chuiit_edit_1_click = { set_variable = { chuiit_sel = 1 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_2_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_2 = yes }
+			chuiit_dec_2_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_2 = yes }
+			chuiit_dec_2_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_2 = yes }
+			chuiit_inc_2_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_2 = yes }
+			chuiit_inc_2_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_2 = yes }
+			chuiit_inc_2_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_2 = yes }
+			chuiit_edit_2_click = { set_variable = { chuiit_sel = 2 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_3_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_3 = yes }
+			chuiit_dec_3_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_3 = yes }
+			chuiit_dec_3_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_3 = yes }
+			chuiit_inc_3_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_3 = yes }
+			chuiit_inc_3_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_3 = yes }
+			chuiit_inc_3_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_3 = yes }
+			chuiit_edit_3_click = { set_variable = { chuiit_sel = 3 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_4_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_4 = yes }
+			chuiit_dec_4_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_4 = yes }
+			chuiit_dec_4_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_4 = yes }
+			chuiit_inc_4_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_4 = yes }
+			chuiit_inc_4_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_4 = yes }
+			chuiit_inc_4_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_4 = yes }
+			chuiit_edit_4_click = { set_variable = { chuiit_sel = 4 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_5_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_5 = yes }
+			chuiit_dec_5_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_5 = yes }
+			chuiit_dec_5_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_5 = yes }
+			chuiit_inc_5_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_5 = yes }
+			chuiit_inc_5_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_5 = yes }
+			chuiit_inc_5_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_5 = yes }
+			chuiit_edit_5_click = { set_variable = { chuiit_sel = 5 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_6_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_6 = yes }
+			chuiit_dec_6_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_6 = yes }
+			chuiit_dec_6_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_6 = yes }
+			chuiit_inc_6_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_6 = yes }
+			chuiit_inc_6_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_6 = yes }
+			chuiit_inc_6_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_6 = yes }
+			chuiit_edit_6_click = { set_variable = { chuiit_sel = 6 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_7_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_7 = yes }
+			chuiit_dec_7_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_7 = yes }
+			chuiit_dec_7_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_7 = yes }
+			chuiit_inc_7_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_7 = yes }
+			chuiit_inc_7_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_7 = yes }
+			chuiit_inc_7_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_7 = yes }
+			chuiit_edit_7_click = { set_variable = { chuiit_sel = 7 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_8_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_8 = yes }
+			chuiit_dec_8_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_8 = yes }
+			chuiit_dec_8_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_8 = yes }
+			chuiit_inc_8_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_8 = yes }
+			chuiit_inc_8_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_8 = yes }
+			chuiit_inc_8_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_8 = yes }
+			chuiit_edit_8_click = { set_variable = { chuiit_sel = 8 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_industry = {
+		context_type = player_context
+		window_name = "chuiit_win_industry"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 1 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_industry = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_9_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_9 = yes }
+			chuiit_dec_9_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_9 = yes }
+			chuiit_dec_9_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_9 = yes }
+			chuiit_inc_9_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_9 = yes }
+			chuiit_inc_9_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_9 = yes }
+			chuiit_inc_9_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_9 = yes }
+			chuiit_edit_9_click = { set_variable = { chuiit_sel = 9 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_10_click = { set_variable = { chuiit_d = -1 } chuiit_add_10 = yes }
+			chuiit_dec_10_shift_click = { set_variable = { chuiit_d = -10 } chuiit_add_10 = yes }
+			chuiit_dec_10_control_click = { set_variable = { chuiit_d = -1 } chuiit_add_10 = yes }
+			chuiit_inc_10_click = { set_variable = { chuiit_d = 1 } chuiit_add_10 = yes }
+			chuiit_inc_10_shift_click = { set_variable = { chuiit_d = 10 } chuiit_add_10 = yes }
+			chuiit_inc_10_control_click = { set_variable = { chuiit_d = 1 } chuiit_add_10 = yes }
+			chuiit_edit_10_click = { set_variable = { chuiit_sel = 10 } set_variable = { chuiit_lo = -25 } set_variable = { chuiit_hi = 25 } chuiit_start_edit = yes }
+			chuiit_dec_11_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_11 = yes }
+			chuiit_dec_11_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_11 = yes }
+			chuiit_dec_11_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_11 = yes }
+			chuiit_inc_11_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_11 = yes }
+			chuiit_inc_11_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_11 = yes }
+			chuiit_inc_11_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_11 = yes }
+			chuiit_edit_11_click = { set_variable = { chuiit_sel = 11 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 2400 } chuiit_start_edit = yes }
+			chuiit_dec_12_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_12 = yes }
+			chuiit_dec_12_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_12 = yes }
+			chuiit_dec_12_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_12 = yes }
+			chuiit_inc_12_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_12 = yes }
+			chuiit_inc_12_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_12 = yes }
+			chuiit_inc_12_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_12 = yes }
+			chuiit_edit_12_click = { set_variable = { chuiit_sel = 12 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_13_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_13 = yes }
+			chuiit_dec_13_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_13 = yes }
+			chuiit_dec_13_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_13 = yes }
+			chuiit_inc_13_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_13 = yes }
+			chuiit_inc_13_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_13 = yes }
+			chuiit_inc_13_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_13 = yes }
+			chuiit_edit_13_click = { set_variable = { chuiit_sel = 13 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_resources = {
+		context_type = player_context
+		window_name = "chuiit_win_resources"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 2 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 3 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_resources = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_14_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_14 = yes }
+			chuiit_dec_14_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_14 = yes }
+			chuiit_dec_14_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_14 = yes }
+			chuiit_inc_14_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_14 = yes }
+			chuiit_inc_14_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_14 = yes }
+			chuiit_inc_14_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_14 = yes }
+			chuiit_edit_14_click = { set_variable = { chuiit_sel = 14 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_15_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_15 = yes }
+			chuiit_dec_15_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_15 = yes }
+			chuiit_dec_15_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_15 = yes }
+			chuiit_inc_15_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_15 = yes }
+			chuiit_inc_15_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_15 = yes }
+			chuiit_inc_15_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_15 = yes }
+			chuiit_edit_15_click = { set_variable = { chuiit_sel = 15 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_16_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_16 = yes }
+			chuiit_dec_16_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_16 = yes }
+			chuiit_dec_16_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_16 = yes }
+			chuiit_inc_16_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_16 = yes }
+			chuiit_inc_16_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_16 = yes }
+			chuiit_inc_16_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_16 = yes }
+			chuiit_edit_16_click = { set_variable = { chuiit_sel = 16 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_17_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_17 = yes }
+			chuiit_dec_17_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_17 = yes }
+			chuiit_dec_17_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_17 = yes }
+			chuiit_inc_17_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_17 = yes }
+			chuiit_inc_17_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_17 = yes }
+			chuiit_inc_17_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_17 = yes }
+			chuiit_edit_17_click = { set_variable = { chuiit_sel = 17 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_research = {
+		context_type = player_context
+		window_name = "chuiit_win_research"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 3 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 4 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_research = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_18_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_18 = yes }
+			chuiit_dec_18_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_18 = yes }
+			chuiit_dec_18_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_18 = yes }
+			chuiit_inc_18_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_18 = yes }
+			chuiit_inc_18_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_18 = yes }
+			chuiit_inc_18_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_18 = yes }
+			chuiit_edit_18_click = { set_variable = { chuiit_sel = 18 } set_variable = { chuiit_lo = -90 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_19_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_19 = yes }
+			chuiit_dec_19_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_19 = yes }
+			chuiit_dec_19_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_19 = yes }
+			chuiit_inc_19_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_19 = yes }
+			chuiit_inc_19_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_19 = yes }
+			chuiit_inc_19_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_19 = yes }
+			chuiit_edit_19_click = { set_variable = { chuiit_sel = 19 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_20_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_20 = yes }
+			chuiit_dec_20_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_20 = yes }
+			chuiit_dec_20_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_20 = yes }
+			chuiit_inc_20_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_20 = yes }
+			chuiit_inc_20_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_20 = yes }
+			chuiit_inc_20_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_20 = yes }
+			chuiit_edit_20_click = { set_variable = { chuiit_sel = 20 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_21_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_21 = yes }
+			chuiit_dec_21_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_21 = yes }
+			chuiit_dec_21_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_21 = yes }
+			chuiit_inc_21_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_21 = yes }
+			chuiit_inc_21_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_21 = yes }
+			chuiit_inc_21_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_21 = yes }
+			chuiit_edit_21_click = { set_variable = { chuiit_sel = 21 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_22_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_22 = yes }
+			chuiit_dec_22_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_22 = yes }
+			chuiit_dec_22_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_22 = yes }
+			chuiit_inc_22_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_22 = yes }
+			chuiit_inc_22_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_22 = yes }
+			chuiit_inc_22_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_22 = yes }
+			chuiit_edit_22_click = { set_variable = { chuiit_sel = 22 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_bt_dec_land_click = { add_breakthrough_points = { specialization = specialization_land value = -1 } }
+			chuiit_bt_inc_land_click = { add_breakthrough_points = { specialization = specialization_land value = 1 } }
+			chuiit_bt_dec_naval_click = { add_breakthrough_points = { specialization = specialization_naval value = -1 } }
+			chuiit_bt_inc_naval_click = { add_breakthrough_points = { specialization = specialization_naval value = 1 } }
+			chuiit_bt_dec_air_click = { add_breakthrough_points = { specialization = specialization_air value = -1 } }
+			chuiit_bt_inc_air_click = { add_breakthrough_points = { specialization = specialization_air value = 1 } }
+			chuiit_bt_dec_nuclear_click = { add_breakthrough_points = { specialization = specialization_nuclear value = -1 } }
+			chuiit_bt_inc_nuclear_click = { add_breakthrough_points = { specialization = specialization_nuclear value = 1 } }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_mio = {
+		context_type = player_context
+		window_name = "chuiit_win_mio"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 4 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 3 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 5 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_mio = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_23_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_23 = yes }
+			chuiit_dec_23_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_23 = yes }
+			chuiit_dec_23_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_23 = yes }
+			chuiit_inc_23_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_23 = yes }
+			chuiit_inc_23_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_23 = yes }
+			chuiit_inc_23_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_23 = yes }
+			chuiit_edit_23_click = { set_variable = { chuiit_sel = 23 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_24_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_24 = yes }
+			chuiit_dec_24_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_24 = yes }
+			chuiit_dec_24_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_24 = yes }
+			chuiit_inc_24_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_24 = yes }
+			chuiit_inc_24_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_24 = yes }
+			chuiit_inc_24_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_24 = yes }
+			chuiit_edit_24_click = { set_variable = { chuiit_sel = 24 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_25_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_25 = yes }
+			chuiit_dec_25_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_25 = yes }
+			chuiit_dec_25_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_25 = yes }
+			chuiit_inc_25_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_25 = yes }
+			chuiit_inc_25_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_25 = yes }
+			chuiit_inc_25_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_25 = yes }
+			chuiit_edit_25_click = { set_variable = { chuiit_sel = 25 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_26_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_26 = yes }
+			chuiit_dec_26_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_26 = yes }
+			chuiit_dec_26_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_26 = yes }
+			chuiit_inc_26_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_26 = yes }
+			chuiit_inc_26_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_26 = yes }
+			chuiit_inc_26_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_26 = yes }
+			chuiit_edit_26_click = { set_variable = { chuiit_sel = 26 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_27_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_27 = yes }
+			chuiit_dec_27_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_27 = yes }
+			chuiit_dec_27_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_27 = yes }
+			chuiit_inc_27_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_27 = yes }
+			chuiit_inc_27_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_27 = yes }
+			chuiit_inc_27_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_27 = yes }
+			chuiit_edit_27_click = { set_variable = { chuiit_sel = 27 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_28_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_28 = yes }
+			chuiit_dec_28_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_28 = yes }
+			chuiit_dec_28_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_28 = yes }
+			chuiit_inc_28_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_28 = yes }
+			chuiit_inc_28_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_28 = yes }
+			chuiit_inc_28_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_28 = yes }
+			chuiit_edit_28_click = { set_variable = { chuiit_sel = 28 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_army = {
+		context_type = player_context
+		window_name = "chuiit_win_army"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 5 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 4 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 6 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_army = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_29_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_29 = yes }
+			chuiit_dec_29_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_29 = yes }
+			chuiit_dec_29_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_29 = yes }
+			chuiit_inc_29_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_29 = yes }
+			chuiit_inc_29_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_29 = yes }
+			chuiit_inc_29_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_29 = yes }
+			chuiit_edit_29_click = { set_variable = { chuiit_sel = 29 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_30_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_30 = yes }
+			chuiit_dec_30_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_30 = yes }
+			chuiit_dec_30_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_30 = yes }
+			chuiit_inc_30_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_30 = yes }
+			chuiit_inc_30_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_30 = yes }
+			chuiit_inc_30_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_30 = yes }
+			chuiit_edit_30_click = { set_variable = { chuiit_sel = 30 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_31_click = { set_variable = { chuiit_d = -1 } chuiit_add_31 = yes }
+			chuiit_dec_31_shift_click = { set_variable = { chuiit_d = -10 } chuiit_add_31 = yes }
+			chuiit_dec_31_control_click = { set_variable = { chuiit_d = -1 } chuiit_add_31 = yes }
+			chuiit_inc_31_click = { set_variable = { chuiit_d = 1 } chuiit_add_31 = yes }
+			chuiit_inc_31_shift_click = { set_variable = { chuiit_d = 10 } chuiit_add_31 = yes }
+			chuiit_inc_31_control_click = { set_variable = { chuiit_d = 1 } chuiit_add_31 = yes }
+			chuiit_edit_31_click = { set_variable = { chuiit_sel = 31 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_32_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_32 = yes }
+			chuiit_dec_32_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_32 = yes }
+			chuiit_dec_32_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_32 = yes }
+			chuiit_inc_32_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_32 = yes }
+			chuiit_inc_32_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_32 = yes }
+			chuiit_inc_32_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_32 = yes }
+			chuiit_edit_32_click = { set_variable = { chuiit_sel = 32 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_33_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_33 = yes }
+			chuiit_dec_33_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_33 = yes }
+			chuiit_dec_33_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_33 = yes }
+			chuiit_inc_33_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_33 = yes }
+			chuiit_inc_33_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_33 = yes }
+			chuiit_inc_33_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_33 = yes }
+			chuiit_edit_33_click = { set_variable = { chuiit_sel = 33 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_34_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_34 = yes }
+			chuiit_dec_34_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_34 = yes }
+			chuiit_dec_34_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_34 = yes }
+			chuiit_inc_34_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_34 = yes }
+			chuiit_inc_34_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_34 = yes }
+			chuiit_inc_34_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_34 = yes }
+			chuiit_edit_34_click = { set_variable = { chuiit_sel = 34 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_35_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_35 = yes }
+			chuiit_dec_35_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_35 = yes }
+			chuiit_dec_35_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_35 = yes }
+			chuiit_inc_35_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_35 = yes }
+			chuiit_inc_35_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_35 = yes }
+			chuiit_inc_35_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_35 = yes }
+			chuiit_edit_35_click = { set_variable = { chuiit_sel = 35 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_36_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_36 = yes }
+			chuiit_dec_36_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_36 = yes }
+			chuiit_dec_36_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_36 = yes }
+			chuiit_inc_36_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_36 = yes }
+			chuiit_inc_36_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_36 = yes }
+			chuiit_inc_36_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_36 = yes }
+			chuiit_edit_36_click = { set_variable = { chuiit_sel = 36 } set_variable = { chuiit_lo = -95 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_37_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_37 = yes }
+			chuiit_dec_37_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_37 = yes }
+			chuiit_dec_37_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_37 = yes }
+			chuiit_inc_37_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_37 = yes }
+			chuiit_inc_37_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_37 = yes }
+			chuiit_inc_37_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_37 = yes }
+			chuiit_edit_37_click = { set_variable = { chuiit_sel = 37 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_dec_38_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_38 = yes }
+			chuiit_dec_38_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_38 = yes }
+			chuiit_dec_38_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_38 = yes }
+			chuiit_inc_38_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_38 = yes }
+			chuiit_inc_38_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_38 = yes }
+			chuiit_inc_38_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_38 = yes }
+			chuiit_edit_38_click = { set_variable = { chuiit_sel = 38 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 9900 } chuiit_start_edit = yes }
+			chuiit_dec_39_click = { set_variable = { chuiit_d = -1 } chuiit_add_39 = yes }
+			chuiit_dec_39_shift_click = { set_variable = { chuiit_d = -10 } chuiit_add_39 = yes }
+			chuiit_dec_39_control_click = { set_variable = { chuiit_d = -1 } chuiit_add_39 = yes }
+			chuiit_inc_39_click = { set_variable = { chuiit_d = 1 } chuiit_add_39 = yes }
+			chuiit_inc_39_shift_click = { set_variable = { chuiit_d = 10 } chuiit_add_39 = yes }
+			chuiit_inc_39_control_click = { set_variable = { chuiit_d = 1 } chuiit_add_39 = yes }
+			chuiit_edit_39_click = { set_variable = { chuiit_sel = 39 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_40_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_40 = yes }
+			chuiit_dec_40_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_40 = yes }
+			chuiit_dec_40_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_40 = yes }
+			chuiit_inc_40_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_40 = yes }
+			chuiit_inc_40_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_40 = yes }
+			chuiit_inc_40_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_40 = yes }
+			chuiit_edit_40_click = { set_variable = { chuiit_sel = 40 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_41_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_41 = yes }
+			chuiit_dec_41_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_41 = yes }
+			chuiit_dec_41_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_41 = yes }
+			chuiit_inc_41_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_41 = yes }
+			chuiit_inc_41_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_41 = yes }
+			chuiit_inc_41_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_41 = yes }
+			chuiit_edit_41_click = { set_variable = { chuiit_sel = 41 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_42_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_42 = yes }
+			chuiit_dec_42_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_42 = yes }
+			chuiit_dec_42_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_42 = yes }
+			chuiit_inc_42_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_42 = yes }
+			chuiit_inc_42_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_42 = yes }
+			chuiit_inc_42_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_42 = yes }
+			chuiit_edit_42_click = { set_variable = { chuiit_sel = 42 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_ops = {
+		context_type = player_context
+		window_name = "chuiit_win_ops"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 6 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 5 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 7 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_ops = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_43_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_43 = yes }
+			chuiit_dec_43_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_43 = yes }
+			chuiit_dec_43_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_43 = yes }
+			chuiit_inc_43_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_43 = yes }
+			chuiit_inc_43_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_43 = yes }
+			chuiit_inc_43_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_43 = yes }
+			chuiit_edit_43_click = { set_variable = { chuiit_sel = 43 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_44_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_44 = yes }
+			chuiit_dec_44_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_44 = yes }
+			chuiit_dec_44_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_44 = yes }
+			chuiit_inc_44_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_44 = yes }
+			chuiit_inc_44_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_44 = yes }
+			chuiit_inc_44_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_44 = yes }
+			chuiit_edit_44_click = { set_variable = { chuiit_sel = 44 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_45_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_45 = yes }
+			chuiit_dec_45_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_45 = yes }
+			chuiit_dec_45_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_45 = yes }
+			chuiit_inc_45_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_45 = yes }
+			chuiit_inc_45_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_45 = yes }
+			chuiit_inc_45_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_45 = yes }
+			chuiit_edit_45_click = { set_variable = { chuiit_sel = 45 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_46_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_46 = yes }
+			chuiit_dec_46_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_46 = yes }
+			chuiit_dec_46_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_46 = yes }
+			chuiit_inc_46_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_46 = yes }
+			chuiit_inc_46_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_46 = yes }
+			chuiit_inc_46_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_46 = yes }
+			chuiit_edit_46_click = { set_variable = { chuiit_sel = 46 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_47_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_47 = yes }
+			chuiit_dec_47_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_47 = yes }
+			chuiit_dec_47_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_47 = yes }
+			chuiit_inc_47_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_47 = yes }
+			chuiit_inc_47_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_47 = yes }
+			chuiit_inc_47_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_47 = yes }
+			chuiit_edit_47_click = { set_variable = { chuiit_sel = 47 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_48_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_48 = yes }
+			chuiit_dec_48_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_48 = yes }
+			chuiit_dec_48_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_48 = yes }
+			chuiit_inc_48_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_48 = yes }
+			chuiit_inc_48_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_48 = yes }
+			chuiit_inc_48_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_48 = yes }
+			chuiit_edit_48_click = { set_variable = { chuiit_sel = 48 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_49_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_49 = yes }
+			chuiit_dec_49_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_49 = yes }
+			chuiit_dec_49_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_49 = yes }
+			chuiit_inc_49_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_49 = yes }
+			chuiit_inc_49_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_49 = yes }
+			chuiit_inc_49_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_49 = yes }
+			chuiit_edit_49_click = { set_variable = { chuiit_sel = 49 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_50_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_50 = yes }
+			chuiit_dec_50_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_50 = yes }
+			chuiit_dec_50_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_50 = yes }
+			chuiit_inc_50_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_50 = yes }
+			chuiit_inc_50_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_50 = yes }
+			chuiit_inc_50_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_50 = yes }
+			chuiit_edit_50_click = { set_variable = { chuiit_sel = 50 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_51_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_51 = yes }
+			chuiit_dec_51_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_51 = yes }
+			chuiit_dec_51_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_51 = yes }
+			chuiit_inc_51_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_51 = yes }
+			chuiit_inc_51_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_51 = yes }
+			chuiit_inc_51_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_51 = yes }
+			chuiit_edit_51_click = { set_variable = { chuiit_sel = 51 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_52_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_52 = yes }
+			chuiit_dec_52_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_52 = yes }
+			chuiit_dec_52_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_52 = yes }
+			chuiit_inc_52_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_52 = yes }
+			chuiit_inc_52_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_52 = yes }
+			chuiit_inc_52_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_52 = yes }
+			chuiit_edit_52_click = { set_variable = { chuiit_sel = 52 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_53_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_53 = yes }
+			chuiit_dec_53_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_53 = yes }
+			chuiit_dec_53_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_53 = yes }
+			chuiit_inc_53_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_53 = yes }
+			chuiit_inc_53_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_53 = yes }
+			chuiit_inc_53_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_53 = yes }
+			chuiit_edit_53_click = { set_variable = { chuiit_sel = 53 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_54_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_54 = yes }
+			chuiit_dec_54_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_54 = yes }
+			chuiit_dec_54_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_54 = yes }
+			chuiit_inc_54_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_54 = yes }
+			chuiit_inc_54_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_54 = yes }
+			chuiit_inc_54_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_54 = yes }
+			chuiit_edit_54_click = { set_variable = { chuiit_sel = 54 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_55_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_55 = yes }
+			chuiit_dec_55_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_55 = yes }
+			chuiit_dec_55_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_55 = yes }
+			chuiit_inc_55_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_55 = yes }
+			chuiit_inc_55_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_55 = yes }
+			chuiit_inc_55_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_55 = yes }
+			chuiit_edit_55_click = { set_variable = { chuiit_sel = 55 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_navy = {
+		context_type = player_context
+		window_name = "chuiit_win_navy"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 7 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 6 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 8 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_navy = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_56_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_56 = yes }
+			chuiit_dec_56_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_56 = yes }
+			chuiit_dec_56_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_56 = yes }
+			chuiit_inc_56_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_56 = yes }
+			chuiit_inc_56_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_56 = yes }
+			chuiit_inc_56_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_56 = yes }
+			chuiit_edit_56_click = { set_variable = { chuiit_sel = 56 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_57_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_57 = yes }
+			chuiit_dec_57_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_57 = yes }
+			chuiit_dec_57_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_57 = yes }
+			chuiit_inc_57_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_57 = yes }
+			chuiit_inc_57_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_57 = yes }
+			chuiit_inc_57_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_57 = yes }
+			chuiit_edit_57_click = { set_variable = { chuiit_sel = 57 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_58_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_58 = yes }
+			chuiit_dec_58_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_58 = yes }
+			chuiit_dec_58_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_58 = yes }
+			chuiit_inc_58_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_58 = yes }
+			chuiit_inc_58_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_58 = yes }
+			chuiit_inc_58_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_58 = yes }
+			chuiit_edit_58_click = { set_variable = { chuiit_sel = 58 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_59_click = { set_variable = { chuiit_d = -1 } chuiit_add_59 = yes }
+			chuiit_dec_59_shift_click = { set_variable = { chuiit_d = -10 } chuiit_add_59 = yes }
+			chuiit_dec_59_control_click = { set_variable = { chuiit_d = -1 } chuiit_add_59 = yes }
+			chuiit_inc_59_click = { set_variable = { chuiit_d = 1 } chuiit_add_59 = yes }
+			chuiit_inc_59_shift_click = { set_variable = { chuiit_d = 10 } chuiit_add_59 = yes }
+			chuiit_inc_59_control_click = { set_variable = { chuiit_d = 1 } chuiit_add_59 = yes }
+			chuiit_edit_59_click = { set_variable = { chuiit_sel = 59 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_60_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_60 = yes }
+			chuiit_dec_60_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_60 = yes }
+			chuiit_dec_60_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_60 = yes }
+			chuiit_inc_60_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_60 = yes }
+			chuiit_inc_60_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_60 = yes }
+			chuiit_inc_60_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_60 = yes }
+			chuiit_edit_60_click = { set_variable = { chuiit_sel = 60 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_61_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_61 = yes }
+			chuiit_dec_61_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_61 = yes }
+			chuiit_dec_61_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_61 = yes }
+			chuiit_inc_61_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_61 = yes }
+			chuiit_inc_61_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_61 = yes }
+			chuiit_inc_61_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_61 = yes }
+			chuiit_edit_61_click = { set_variable = { chuiit_sel = 61 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_62_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_62 = yes }
+			chuiit_dec_62_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_62 = yes }
+			chuiit_dec_62_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_62 = yes }
+			chuiit_inc_62_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_62 = yes }
+			chuiit_inc_62_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_62 = yes }
+			chuiit_inc_62_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_62 = yes }
+			chuiit_edit_62_click = { set_variable = { chuiit_sel = 62 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_63_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_63 = yes }
+			chuiit_dec_63_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_63 = yes }
+			chuiit_dec_63_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_63 = yes }
+			chuiit_inc_63_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_63 = yes }
+			chuiit_inc_63_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_63 = yes }
+			chuiit_inc_63_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_63 = yes }
+			chuiit_edit_63_click = { set_variable = { chuiit_sel = 63 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_64_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_64 = yes }
+			chuiit_dec_64_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_64 = yes }
+			chuiit_dec_64_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_64 = yes }
+			chuiit_inc_64_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_64 = yes }
+			chuiit_inc_64_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_64 = yes }
+			chuiit_inc_64_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_64 = yes }
+			chuiit_edit_64_click = { set_variable = { chuiit_sel = 64 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_65_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_65 = yes }
+			chuiit_dec_65_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_65 = yes }
+			chuiit_dec_65_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_65 = yes }
+			chuiit_inc_65_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_65 = yes }
+			chuiit_inc_65_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_65 = yes }
+			chuiit_inc_65_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_65 = yes }
+			chuiit_edit_65_click = { set_variable = { chuiit_sel = 65 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_66_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_66 = yes }
+			chuiit_dec_66_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_66 = yes }
+			chuiit_dec_66_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_66 = yes }
+			chuiit_inc_66_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_66 = yes }
+			chuiit_inc_66_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_66 = yes }
+			chuiit_inc_66_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_66 = yes }
+			chuiit_edit_66_click = { set_variable = { chuiit_sel = 66 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_67_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_67 = yes }
+			chuiit_dec_67_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_67 = yes }
+			chuiit_dec_67_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_67 = yes }
+			chuiit_inc_67_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_67 = yes }
+			chuiit_inc_67_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_67 = yes }
+			chuiit_inc_67_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_67 = yes }
+			chuiit_edit_67_click = { set_variable = { chuiit_sel = 67 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_68_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_68 = yes }
+			chuiit_dec_68_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_68 = yes }
+			chuiit_dec_68_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_68 = yes }
+			chuiit_inc_68_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_68 = yes }
+			chuiit_inc_68_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_68 = yes }
+			chuiit_inc_68_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_68 = yes }
+			chuiit_edit_68_click = { set_variable = { chuiit_sel = 68 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_air = {
+		context_type = player_context
+		window_name = "chuiit_win_air"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 8 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 7 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 9 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_air = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_69_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_69 = yes }
+			chuiit_dec_69_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_69 = yes }
+			chuiit_dec_69_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_69 = yes }
+			chuiit_inc_69_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_69 = yes }
+			chuiit_inc_69_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_69 = yes }
+			chuiit_inc_69_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_69 = yes }
+			chuiit_edit_69_click = { set_variable = { chuiit_sel = 69 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_70_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_70 = yes }
+			chuiit_dec_70_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_70 = yes }
+			chuiit_dec_70_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_70 = yes }
+			chuiit_inc_70_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_70 = yes }
+			chuiit_inc_70_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_70 = yes }
+			chuiit_inc_70_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_70 = yes }
+			chuiit_edit_70_click = { set_variable = { chuiit_sel = 70 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_71_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_71 = yes }
+			chuiit_dec_71_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_71 = yes }
+			chuiit_dec_71_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_71 = yes }
+			chuiit_inc_71_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_71 = yes }
+			chuiit_inc_71_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_71 = yes }
+			chuiit_inc_71_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_71 = yes }
+			chuiit_edit_71_click = { set_variable = { chuiit_sel = 71 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_72_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_72 = yes }
+			chuiit_dec_72_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_72 = yes }
+			chuiit_dec_72_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_72 = yes }
+			chuiit_inc_72_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_72 = yes }
+			chuiit_inc_72_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_72 = yes }
+			chuiit_inc_72_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_72 = yes }
+			chuiit_edit_72_click = { set_variable = { chuiit_sel = 72 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_73_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_73 = yes }
+			chuiit_dec_73_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_73 = yes }
+			chuiit_dec_73_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_73 = yes }
+			chuiit_inc_73_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_73 = yes }
+			chuiit_inc_73_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_73 = yes }
+			chuiit_inc_73_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_73 = yes }
+			chuiit_edit_73_click = { set_variable = { chuiit_sel = 73 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_74_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_74 = yes }
+			chuiit_dec_74_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_74 = yes }
+			chuiit_dec_74_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_74 = yes }
+			chuiit_inc_74_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_74 = yes }
+			chuiit_inc_74_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_74 = yes }
+			chuiit_inc_74_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_74 = yes }
+			chuiit_edit_74_click = { set_variable = { chuiit_sel = 74 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_75_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_75 = yes }
+			chuiit_dec_75_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_75 = yes }
+			chuiit_dec_75_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_75 = yes }
+			chuiit_inc_75_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_75 = yes }
+			chuiit_inc_75_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_75 = yes }
+			chuiit_inc_75_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_75 = yes }
+			chuiit_edit_75_click = { set_variable = { chuiit_sel = 75 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_76_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_76 = yes }
+			chuiit_dec_76_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_76 = yes }
+			chuiit_dec_76_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_76 = yes }
+			chuiit_inc_76_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_76 = yes }
+			chuiit_inc_76_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_76 = yes }
+			chuiit_inc_76_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_76 = yes }
+			chuiit_edit_76_click = { set_variable = { chuiit_sel = 76 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_77_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_77 = yes }
+			chuiit_dec_77_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_77 = yes }
+			chuiit_dec_77_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_77 = yes }
+			chuiit_inc_77_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_77 = yes }
+			chuiit_inc_77_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_77 = yes }
+			chuiit_inc_77_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_77 = yes }
+			chuiit_edit_77_click = { set_variable = { chuiit_sel = 77 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_78_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_78 = yes }
+			chuiit_dec_78_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_78 = yes }
+			chuiit_dec_78_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_78 = yes }
+			chuiit_inc_78_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_78 = yes }
+			chuiit_inc_78_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_78 = yes }
+			chuiit_inc_78_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_78 = yes }
+			chuiit_edit_78_click = { set_variable = { chuiit_sel = 78 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_79_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_79 = yes }
+			chuiit_dec_79_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_79 = yes }
+			chuiit_dec_79_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_79 = yes }
+			chuiit_inc_79_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_79 = yes }
+			chuiit_inc_79_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_79 = yes }
+			chuiit_inc_79_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_79 = yes }
+			chuiit_edit_79_click = { set_variable = { chuiit_sel = 79 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_80_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_80 = yes }
+			chuiit_dec_80_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_80 = yes }
+			chuiit_dec_80_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_80 = yes }
+			chuiit_inc_80_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_80 = yes }
+			chuiit_inc_80_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_80 = yes }
+			chuiit_inc_80_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_80 = yes }
+			chuiit_edit_80_click = { set_variable = { chuiit_sel = 80 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_81_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_81 = yes }
+			chuiit_dec_81_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_81 = yes }
+			chuiit_dec_81_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_81 = yes }
+			chuiit_inc_81_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_81 = yes }
+			chuiit_inc_81_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_81 = yes }
+			chuiit_inc_81_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_81 = yes }
+			chuiit_edit_81_click = { set_variable = { chuiit_sel = 81 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_command = {
+		context_type = player_context
+		window_name = "chuiit_win_command"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 9 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 8 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 10 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_command = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_82_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_82 = yes }
+			chuiit_dec_82_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_82 = yes }
+			chuiit_dec_82_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_82 = yes }
+			chuiit_inc_82_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_82 = yes }
+			chuiit_inc_82_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_82 = yes }
+			chuiit_inc_82_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_82 = yes }
+			chuiit_edit_82_click = { set_variable = { chuiit_sel = 82 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_83_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_83 = yes }
+			chuiit_dec_83_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_83 = yes }
+			chuiit_dec_83_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_83 = yes }
+			chuiit_inc_83_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_83 = yes }
+			chuiit_inc_83_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_83 = yes }
+			chuiit_inc_83_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_83 = yes }
+			chuiit_edit_83_click = { set_variable = { chuiit_sel = 83 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_84_click = { set_variable = { chuiit_d = -1 } chuiit_add_84 = yes }
+			chuiit_dec_84_shift_click = { set_variable = { chuiit_d = -10 } chuiit_add_84 = yes }
+			chuiit_dec_84_control_click = { set_variable = { chuiit_d = -1 } chuiit_add_84 = yes }
+			chuiit_inc_84_click = { set_variable = { chuiit_d = 1 } chuiit_add_84 = yes }
+			chuiit_inc_84_shift_click = { set_variable = { chuiit_d = 10 } chuiit_add_84 = yes }
+			chuiit_inc_84_control_click = { set_variable = { chuiit_d = 1 } chuiit_add_84 = yes }
+			chuiit_edit_84_click = { set_variable = { chuiit_sel = 84 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_85_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_85 = yes }
+			chuiit_dec_85_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_85 = yes }
+			chuiit_dec_85_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_85 = yes }
+			chuiit_inc_85_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_85 = yes }
+			chuiit_inc_85_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_85 = yes }
+			chuiit_inc_85_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_85 = yes }
+			chuiit_edit_85_click = { set_variable = { chuiit_sel = 85 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_86_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_86 = yes }
+			chuiit_dec_86_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_86 = yes }
+			chuiit_dec_86_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_86 = yes }
+			chuiit_inc_86_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_86 = yes }
+			chuiit_inc_86_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_86 = yes }
+			chuiit_inc_86_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_86 = yes }
+			chuiit_edit_86_click = { set_variable = { chuiit_sel = 86 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_87_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_87 = yes }
+			chuiit_dec_87_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_87 = yes }
+			chuiit_dec_87_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_87 = yes }
+			chuiit_inc_87_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_87 = yes }
+			chuiit_inc_87_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_87 = yes }
+			chuiit_inc_87_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_87 = yes }
+			chuiit_edit_87_click = { set_variable = { chuiit_sel = 87 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_88_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_88 = yes }
+			chuiit_dec_88_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_88 = yes }
+			chuiit_dec_88_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_88 = yes }
+			chuiit_inc_88_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_88 = yes }
+			chuiit_inc_88_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_88 = yes }
+			chuiit_inc_88_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_88 = yes }
+			chuiit_edit_88_click = { set_variable = { chuiit_sel = 88 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_89_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_89 = yes }
+			chuiit_dec_89_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_89 = yes }
+			chuiit_dec_89_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_89 = yes }
+			chuiit_inc_89_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_89 = yes }
+			chuiit_inc_89_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_89 = yes }
+			chuiit_inc_89_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_89 = yes }
+			chuiit_edit_89_click = { set_variable = { chuiit_sel = 89 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_costs = {
+		context_type = player_context
+		window_name = "chuiit_win_costs"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 10 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 9 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 11 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_costs = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_90_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_90 = yes }
+			chuiit_dec_90_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_90 = yes }
+			chuiit_dec_90_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_90 = yes }
+			chuiit_inc_90_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_90 = yes }
+			chuiit_inc_90_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_90 = yes }
+			chuiit_inc_90_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_90 = yes }
+			chuiit_edit_90_click = { set_variable = { chuiit_sel = 90 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_91_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_91 = yes }
+			chuiit_dec_91_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_91 = yes }
+			chuiit_dec_91_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_91 = yes }
+			chuiit_inc_91_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_91 = yes }
+			chuiit_inc_91_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_91 = yes }
+			chuiit_inc_91_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_91 = yes }
+			chuiit_edit_91_click = { set_variable = { chuiit_sel = 91 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_92_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_92 = yes }
+			chuiit_dec_92_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_92 = yes }
+			chuiit_dec_92_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_92 = yes }
+			chuiit_inc_92_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_92 = yes }
+			chuiit_inc_92_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_92 = yes }
+			chuiit_inc_92_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_92 = yes }
+			chuiit_edit_92_click = { set_variable = { chuiit_sel = 92 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_93_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_93 = yes }
+			chuiit_dec_93_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_93 = yes }
+			chuiit_dec_93_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_93 = yes }
+			chuiit_inc_93_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_93 = yes }
+			chuiit_inc_93_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_93 = yes }
+			chuiit_inc_93_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_93 = yes }
+			chuiit_edit_93_click = { set_variable = { chuiit_sel = 93 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_94_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_94 = yes }
+			chuiit_dec_94_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_94 = yes }
+			chuiit_dec_94_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_94 = yes }
+			chuiit_inc_94_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_94 = yes }
+			chuiit_inc_94_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_94 = yes }
+			chuiit_inc_94_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_94 = yes }
+			chuiit_edit_94_click = { set_variable = { chuiit_sel = 94 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_95_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_95 = yes }
+			chuiit_dec_95_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_95 = yes }
+			chuiit_dec_95_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_95 = yes }
+			chuiit_inc_95_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_95 = yes }
+			chuiit_inc_95_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_95 = yes }
+			chuiit_inc_95_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_95 = yes }
+			chuiit_edit_95_click = { set_variable = { chuiit_sel = 95 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_96_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_96 = yes }
+			chuiit_dec_96_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_96 = yes }
+			chuiit_dec_96_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_96 = yes }
+			chuiit_inc_96_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_96 = yes }
+			chuiit_inc_96_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_96 = yes }
+			chuiit_inc_96_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_96 = yes }
+			chuiit_edit_96_click = { set_variable = { chuiit_sel = 96 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_97_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_97 = yes }
+			chuiit_dec_97_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_97 = yes }
+			chuiit_dec_97_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_97 = yes }
+			chuiit_inc_97_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_97 = yes }
+			chuiit_inc_97_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_97 = yes }
+			chuiit_inc_97_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_97 = yes }
+			chuiit_edit_97_click = { set_variable = { chuiit_sel = 97 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_98_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_98 = yes }
+			chuiit_dec_98_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_98 = yes }
+			chuiit_dec_98_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_98 = yes }
+			chuiit_inc_98_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_98 = yes }
+			chuiit_inc_98_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_98 = yes }
+			chuiit_inc_98_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_98 = yes }
+			chuiit_edit_98_click = { set_variable = { chuiit_sel = 98 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_99_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_99 = yes }
+			chuiit_dec_99_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_99 = yes }
+			chuiit_dec_99_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_99 = yes }
+			chuiit_inc_99_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_99 = yes }
+			chuiit_inc_99_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_99 = yes }
+			chuiit_inc_99_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_99 = yes }
+			chuiit_edit_99_click = { set_variable = { chuiit_sel = 99 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_politics = {
+		context_type = player_context
+		window_name = "chuiit_win_politics"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 11 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 10 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 12 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_politics = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_100_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_100 = yes }
+			chuiit_dec_100_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_100 = yes }
+			chuiit_dec_100_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_100 = yes }
+			chuiit_inc_100_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_100 = yes }
+			chuiit_inc_100_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_100 = yes }
+			chuiit_inc_100_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_100 = yes }
+			chuiit_edit_100_click = { set_variable = { chuiit_sel = 100 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_101_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_101 = yes }
+			chuiit_dec_101_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_101 = yes }
+			chuiit_dec_101_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_101 = yes }
+			chuiit_inc_101_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_101 = yes }
+			chuiit_inc_101_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_101 = yes }
+			chuiit_inc_101_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_101 = yes }
+			chuiit_edit_101_click = { set_variable = { chuiit_sel = 101 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_102_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_102 = yes }
+			chuiit_dec_102_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_102 = yes }
+			chuiit_dec_102_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_102 = yes }
+			chuiit_inc_102_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_102 = yes }
+			chuiit_inc_102_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_102 = yes }
+			chuiit_inc_102_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_102 = yes }
+			chuiit_edit_102_click = { set_variable = { chuiit_sel = 102 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_dec_103_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_103 = yes }
+			chuiit_dec_103_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_103 = yes }
+			chuiit_dec_103_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_103 = yes }
+			chuiit_inc_103_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_103 = yes }
+			chuiit_inc_103_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_103 = yes }
+			chuiit_inc_103_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_103 = yes }
+			chuiit_edit_103_click = { set_variable = { chuiit_sel = 103 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_dec_104_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_104 = yes }
+			chuiit_dec_104_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_104 = yes }
+			chuiit_dec_104_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_104 = yes }
+			chuiit_inc_104_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_104 = yes }
+			chuiit_inc_104_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_104 = yes }
+			chuiit_inc_104_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_104 = yes }
+			chuiit_edit_104_click = { set_variable = { chuiit_sel = 104 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_dec_105_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_105 = yes }
+			chuiit_dec_105_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_105 = yes }
+			chuiit_dec_105_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_105 = yes }
+			chuiit_inc_105_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_105 = yes }
+			chuiit_inc_105_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_105 = yes }
+			chuiit_inc_105_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_105 = yes }
+			chuiit_edit_105_click = { set_variable = { chuiit_sel = 105 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_dec_106_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_106 = yes }
+			chuiit_dec_106_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_106 = yes }
+			chuiit_dec_106_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_106 = yes }
+			chuiit_inc_106_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_106 = yes }
+			chuiit_inc_106_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_106 = yes }
+			chuiit_inc_106_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_106 = yes }
+			chuiit_edit_106_click = { set_variable = { chuiit_sel = 106 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_107_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_107 = yes }
+			chuiit_dec_107_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_107 = yes }
+			chuiit_dec_107_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_107 = yes }
+			chuiit_inc_107_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_107 = yes }
+			chuiit_inc_107_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_107 = yes }
+			chuiit_inc_107_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_107 = yes }
+			chuiit_edit_107_click = { set_variable = { chuiit_sel = 107 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_108_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_108 = yes }
+			chuiit_dec_108_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_108 = yes }
+			chuiit_dec_108_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_108 = yes }
+			chuiit_inc_108_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_108 = yes }
+			chuiit_inc_108_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_108 = yes }
+			chuiit_inc_108_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_108 = yes }
+			chuiit_edit_108_click = { set_variable = { chuiit_sel = 108 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_109_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_109 = yes }
+			chuiit_dec_109_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_109 = yes }
+			chuiit_dec_109_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_109 = yes }
+			chuiit_inc_109_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_109 = yes }
+			chuiit_inc_109_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_109 = yes }
+			chuiit_inc_109_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_109 = yes }
+			chuiit_edit_109_click = { set_variable = { chuiit_sel = 109 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_110_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_110 = yes }
+			chuiit_dec_110_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_110 = yes }
+			chuiit_dec_110_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_110 = yes }
+			chuiit_inc_110_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_110 = yes }
+			chuiit_inc_110_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_110 = yes }
+			chuiit_inc_110_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_110 = yes }
+			chuiit_edit_110_click = { set_variable = { chuiit_sel = 110 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_subjects = {
+		context_type = player_context
+		window_name = "chuiit_win_subjects"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 12 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 11 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 13 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_subjects = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_111_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_111 = yes }
+			chuiit_dec_111_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_111 = yes }
+			chuiit_dec_111_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_111 = yes }
+			chuiit_inc_111_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_111 = yes }
+			chuiit_inc_111_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_111 = yes }
+			chuiit_inc_111_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_111 = yes }
+			chuiit_edit_111_click = { set_variable = { chuiit_sel = 111 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_112_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_112 = yes }
+			chuiit_dec_112_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_112 = yes }
+			chuiit_dec_112_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_112 = yes }
+			chuiit_inc_112_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_112 = yes }
+			chuiit_inc_112_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_112 = yes }
+			chuiit_inc_112_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_112 = yes }
+			chuiit_edit_112_click = { set_variable = { chuiit_sel = 112 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_113_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_113 = yes }
+			chuiit_dec_113_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_113 = yes }
+			chuiit_dec_113_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_113 = yes }
+			chuiit_inc_113_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_113 = yes }
+			chuiit_inc_113_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_113 = yes }
+			chuiit_inc_113_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_113 = yes }
+			chuiit_edit_113_click = { set_variable = { chuiit_sel = 113 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_114_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_114 = yes }
+			chuiit_dec_114_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_114 = yes }
+			chuiit_dec_114_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_114 = yes }
+			chuiit_inc_114_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_114 = yes }
+			chuiit_inc_114_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_114 = yes }
+			chuiit_inc_114_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_114 = yes }
+			chuiit_edit_114_click = { set_variable = { chuiit_sel = 114 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_dec_115_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_115 = yes }
+			chuiit_dec_115_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_115 = yes }
+			chuiit_dec_115_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_115 = yes }
+			chuiit_inc_115_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_115 = yes }
+			chuiit_inc_115_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_115 = yes }
+			chuiit_inc_115_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_115 = yes }
+			chuiit_edit_115_click = { set_variable = { chuiit_sel = 115 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_dec_116_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_116 = yes }
+			chuiit_dec_116_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_116 = yes }
+			chuiit_dec_116_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_116 = yes }
+			chuiit_inc_116_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_116 = yes }
+			chuiit_inc_116_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_116 = yes }
+			chuiit_inc_116_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_116 = yes }
+			chuiit_edit_116_click = { set_variable = { chuiit_sel = 116 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_dec_117_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_117 = yes }
+			chuiit_dec_117_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_117 = yes }
+			chuiit_dec_117_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_117 = yes }
+			chuiit_inc_117_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_117 = yes }
+			chuiit_inc_117_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_117 = yes }
+			chuiit_inc_117_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_117 = yes }
+			chuiit_edit_117_click = { set_variable = { chuiit_sel = 117 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_dec_118_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_118 = yes }
+			chuiit_dec_118_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_118 = yes }
+			chuiit_dec_118_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_118 = yes }
+			chuiit_inc_118_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_118 = yes }
+			chuiit_inc_118_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_118 = yes }
+			chuiit_inc_118_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_118 = yes }
+			chuiit_edit_118_click = { set_variable = { chuiit_sel = 118 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_119_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_119 = yes }
+			chuiit_dec_119_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_119 = yes }
+			chuiit_dec_119_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_119 = yes }
+			chuiit_inc_119_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_119 = yes }
+			chuiit_inc_119_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_119 = yes }
+			chuiit_inc_119_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_119 = yes }
+			chuiit_edit_119_click = { set_variable = { chuiit_sel = 119 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_120_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_120 = yes }
+			chuiit_dec_120_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_120 = yes }
+			chuiit_dec_120_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_120 = yes }
+			chuiit_inc_120_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_120 = yes }
+			chuiit_inc_120_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_120 = yes }
+			chuiit_inc_120_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_120 = yes }
+			chuiit_edit_120_click = { set_variable = { chuiit_sel = 120 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_occupation = {
+		context_type = player_context
+		window_name = "chuiit_win_occupation"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 13 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 12 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 14 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_occupation = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_121_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_121 = yes }
+			chuiit_dec_121_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_121 = yes }
+			chuiit_dec_121_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_121 = yes }
+			chuiit_inc_121_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_121 = yes }
+			chuiit_inc_121_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_121 = yes }
+			chuiit_inc_121_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_121 = yes }
+			chuiit_edit_121_click = { set_variable = { chuiit_sel = 121 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_dec_122_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_122 = yes }
+			chuiit_dec_122_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_122 = yes }
+			chuiit_dec_122_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_122 = yes }
+			chuiit_inc_122_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_122 = yes }
+			chuiit_inc_122_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_122 = yes }
+			chuiit_inc_122_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_122 = yes }
+			chuiit_edit_122_click = { set_variable = { chuiit_sel = 122 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_123_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_123 = yes }
+			chuiit_dec_123_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_123 = yes }
+			chuiit_dec_123_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_123 = yes }
+			chuiit_inc_123_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_123 = yes }
+			chuiit_inc_123_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_123 = yes }
+			chuiit_inc_123_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_123 = yes }
+			chuiit_edit_123_click = { set_variable = { chuiit_sel = 123 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_124_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_124 = yes }
+			chuiit_dec_124_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_124 = yes }
+			chuiit_dec_124_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_124 = yes }
+			chuiit_inc_124_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_124 = yes }
+			chuiit_inc_124_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_124 = yes }
+			chuiit_inc_124_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_124 = yes }
+			chuiit_edit_124_click = { set_variable = { chuiit_sel = 124 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_125_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_125 = yes }
+			chuiit_dec_125_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_125 = yes }
+			chuiit_dec_125_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_125 = yes }
+			chuiit_inc_125_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_125 = yes }
+			chuiit_inc_125_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_125 = yes }
+			chuiit_inc_125_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_125 = yes }
+			chuiit_edit_125_click = { set_variable = { chuiit_sel = 125 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_126_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_126 = yes }
+			chuiit_dec_126_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_126 = yes }
+			chuiit_dec_126_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_126 = yes }
+			chuiit_inc_126_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_126 = yes }
+			chuiit_inc_126_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_126 = yes }
+			chuiit_inc_126_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_126 = yes }
+			chuiit_edit_126_click = { set_variable = { chuiit_sel = 126 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_127_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_127 = yes }
+			chuiit_dec_127_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_127 = yes }
+			chuiit_dec_127_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_127 = yes }
+			chuiit_inc_127_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_127 = yes }
+			chuiit_inc_127_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_127 = yes }
+			chuiit_inc_127_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_127 = yes }
+			chuiit_edit_127_click = { set_variable = { chuiit_sel = 127 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 100 } chuiit_start_edit = yes }
+			chuiit_dec_128_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_128 = yes }
+			chuiit_dec_128_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_128 = yes }
+			chuiit_dec_128_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_128 = yes }
+			chuiit_inc_128_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_128 = yes }
+			chuiit_inc_128_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_128 = yes }
+			chuiit_inc_128_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_128 = yes }
+			chuiit_edit_128_click = { set_variable = { chuiit_sel = 128 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
+		}
+		ai_enabled = { always = no }
+	}
+
+	chuiit_gui_intel = {
+		context_type = player_context
+		window_name = "chuiit_win_intel"
+		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 14 } }
+		effects = {
+			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
+			chuiit_prev_click = { set_variable = { chuiit_tab = 13 } chuiit_stop_edit = yes }
+			chuiit_next_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
+			chuiit_reset_click = { chuiit_reset_intel = yes force_update_dynamic_modifier = yes }
+			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
+			chuiit_dec_129_click = { set_variable = { chuiit_d = -1 } chuiit_add_129 = yes }
+			chuiit_dec_129_shift_click = { set_variable = { chuiit_d = -10 } chuiit_add_129 = yes }
+			chuiit_dec_129_control_click = { set_variable = { chuiit_d = -1 } chuiit_add_129 = yes }
+			chuiit_inc_129_click = { set_variable = { chuiit_d = 1 } chuiit_add_129 = yes }
+			chuiit_inc_129_shift_click = { set_variable = { chuiit_d = 10 } chuiit_add_129 = yes }
+			chuiit_inc_129_control_click = { set_variable = { chuiit_d = 1 } chuiit_add_129 = yes }
+			chuiit_edit_129_click = { set_variable = { chuiit_sel = 129 } set_variable = { chuiit_lo = 0 } set_variable = { chuiit_hi = 500 } chuiit_start_edit = yes }
+			chuiit_dec_130_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_130 = yes }
+			chuiit_dec_130_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_130 = yes }
+			chuiit_dec_130_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_130 = yes }
+			chuiit_inc_130_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_130 = yes }
+			chuiit_inc_130_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_130 = yes }
+			chuiit_inc_130_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_130 = yes }
+			chuiit_edit_130_click = { set_variable = { chuiit_sel = 130 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_131_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_131 = yes }
+			chuiit_dec_131_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_131 = yes }
+			chuiit_dec_131_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_131 = yes }
+			chuiit_inc_131_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_131 = yes }
+			chuiit_inc_131_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_131 = yes }
+			chuiit_inc_131_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_131 = yes }
+			chuiit_edit_131_click = { set_variable = { chuiit_sel = 131 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_132_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_132 = yes }
+			chuiit_dec_132_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_132 = yes }
+			chuiit_dec_132_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_132 = yes }
+			chuiit_inc_132_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_132 = yes }
+			chuiit_inc_132_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_132 = yes }
+			chuiit_inc_132_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_132 = yes }
+			chuiit_edit_132_click = { set_variable = { chuiit_sel = 132 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_133_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_133 = yes }
+			chuiit_dec_133_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_133 = yes }
+			chuiit_dec_133_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_133 = yes }
+			chuiit_inc_133_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_133 = yes }
+			chuiit_inc_133_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_133 = yes }
+			chuiit_inc_133_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_133 = yes }
+			chuiit_edit_133_click = { set_variable = { chuiit_sel = 133 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_134_click = { set_variable = { chuiit_d = -0.1 } chuiit_add_134 = yes }
+			chuiit_dec_134_shift_click = { set_variable = { chuiit_d = -1 } chuiit_add_134 = yes }
+			chuiit_dec_134_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_134 = yes }
+			chuiit_inc_134_click = { set_variable = { chuiit_d = 0.1 } chuiit_add_134 = yes }
+			chuiit_inc_134_shift_click = { set_variable = { chuiit_d = 1 } chuiit_add_134 = yes }
+			chuiit_inc_134_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_134 = yes }
+			chuiit_edit_134_click = { set_variable = { chuiit_sel = 134 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_135_click = { set_variable = { chuiit_d = -1 } chuiit_add_135 = yes }
+			chuiit_dec_135_shift_click = { set_variable = { chuiit_d = -10 } chuiit_add_135 = yes }
+			chuiit_dec_135_control_click = { set_variable = { chuiit_d = -1 } chuiit_add_135 = yes }
+			chuiit_inc_135_click = { set_variable = { chuiit_d = 1 } chuiit_add_135 = yes }
+			chuiit_inc_135_shift_click = { set_variable = { chuiit_d = 10 } chuiit_add_135 = yes }
+			chuiit_inc_135_control_click = { set_variable = { chuiit_d = 1 } chuiit_add_135 = yes }
+			chuiit_edit_135_click = { set_variable = { chuiit_sel = 135 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_136_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_136 = yes }
+			chuiit_dec_136_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_136 = yes }
+			chuiit_dec_136_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_136 = yes }
+			chuiit_inc_136_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_136 = yes }
+			chuiit_inc_136_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_136 = yes }
+			chuiit_inc_136_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_136 = yes }
+			chuiit_edit_136_click = { set_variable = { chuiit_sel = 136 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_137_click = { set_variable = { chuiit_d = -1 } chuiit_add_137 = yes }
+			chuiit_dec_137_shift_click = { set_variable = { chuiit_d = -10 } chuiit_add_137 = yes }
+			chuiit_dec_137_control_click = { set_variable = { chuiit_d = -1 } chuiit_add_137 = yes }
+			chuiit_inc_137_click = { set_variable = { chuiit_d = 1 } chuiit_add_137 = yes }
+			chuiit_inc_137_shift_click = { set_variable = { chuiit_d = 10 } chuiit_add_137 = yes }
+			chuiit_inc_137_control_click = { set_variable = { chuiit_d = 1 } chuiit_add_137 = yes }
+			chuiit_edit_137_click = { set_variable = { chuiit_sel = 137 } set_variable = { chuiit_lo = -10000 } set_variable = { chuiit_hi = 10000 } chuiit_start_edit = yes }
+			chuiit_dec_138_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_138 = yes }
+			chuiit_dec_138_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_138 = yes }
+			chuiit_dec_138_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_138 = yes }
+			chuiit_inc_138_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_138 = yes }
+			chuiit_inc_138_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_138 = yes }
+			chuiit_inc_138_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_138 = yes }
+			chuiit_edit_138_click = { set_variable = { chuiit_sel = 138 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_139_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_139 = yes }
+			chuiit_dec_139_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_139 = yes }
+			chuiit_dec_139_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_139 = yes }
+			chuiit_inc_139_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_139 = yes }
+			chuiit_inc_139_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_139 = yes }
+			chuiit_inc_139_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_139 = yes }
+			chuiit_edit_139_click = { set_variable = { chuiit_sel = 139 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_140_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_140 = yes }
+			chuiit_dec_140_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_140 = yes }
+			chuiit_dec_140_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_140 = yes }
+			chuiit_inc_140_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_140 = yes }
+			chuiit_inc_140_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_140 = yes }
+			chuiit_inc_140_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_140 = yes }
+			chuiit_edit_140_click = { set_variable = { chuiit_sel = 140 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_141_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_141 = yes }
+			chuiit_dec_141_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_141 = yes }
+			chuiit_dec_141_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_141 = yes }
+			chuiit_inc_141_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_141 = yes }
+			chuiit_inc_141_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_141 = yes }
+			chuiit_inc_141_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_141 = yes }
+			chuiit_edit_141_click = { set_variable = { chuiit_sel = 141 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_dec_142_click = { set_variable = { chuiit_d = -0.05 } chuiit_add_142 = yes }
+			chuiit_dec_142_shift_click = { set_variable = { chuiit_d = -0.5 } chuiit_add_142 = yes }
+			chuiit_dec_142_control_click = { set_variable = { chuiit_d = -0.01 } chuiit_add_142 = yes }
+			chuiit_inc_142_click = { set_variable = { chuiit_d = 0.05 } chuiit_add_142 = yes }
+			chuiit_inc_142_shift_click = { set_variable = { chuiit_d = 0.5 } chuiit_add_142 = yes }
+			chuiit_inc_142_control_click = { set_variable = { chuiit_d = 0.01 } chuiit_add_142 = yes }
+			chuiit_edit_142_click = { set_variable = { chuiit_sel = 142 } set_variable = { chuiit_lo = -100 } set_variable = { chuiit_hi = 50000 } chuiit_start_edit = yes }
+			chuiit_key_1_click = { set_variable = { chuiit_d = 1 } chuiit_type_digit = yes }
+			chuiit_key_2_click = { set_variable = { chuiit_d = 2 } chuiit_type_digit = yes }
+			chuiit_key_3_click = { set_variable = { chuiit_d = 3 } chuiit_type_digit = yes }
+			chuiit_key_4_click = { set_variable = { chuiit_d = 4 } chuiit_type_digit = yes }
+			chuiit_key_5_click = { set_variable = { chuiit_d = 5 } chuiit_type_digit = yes }
+			chuiit_key_6_click = { set_variable = { chuiit_d = 6 } chuiit_type_digit = yes }
+			chuiit_key_7_click = { set_variable = { chuiit_d = 7 } chuiit_type_digit = yes }
+			chuiit_key_8_click = { set_variable = { chuiit_d = 8 } chuiit_type_digit = yes }
+			chuiit_key_9_click = { set_variable = { chuiit_d = 9 } chuiit_type_digit = yes }
+			chuiit_key_0_click = { set_variable = { chuiit_d = 0 } chuiit_type_digit = yes }
+			chuiit_key_sign_click = { chuiit_type_sign = yes }
+			chuiit_key_sign_1_click = { chuiit_type_sign = yes }
+			chuiit_key_back_click = { chuiit_type_back = yes }
+			chuiit_key_ok_click = { chuiit_apply_typed = yes }
+			chuiit_key_ok_1_click = { chuiit_apply_typed = yes }
+			chuiit_key_cancel_click = { chuiit_stop_edit = yes }
+		}
+		triggers = {
+			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
+			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
+			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_2_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_2_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_3_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_3_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_4_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_4_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_5_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_5_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_6_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_6_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_7_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_7_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_8_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_8_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_9_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_9_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_0_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_0_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_sign_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_sign_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_sign_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_sign_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_back_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_back_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_ok_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_ok_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_ok_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_ok_1_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_cancel_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+			chuiit_key_cancel_click_enabled = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
+		}
+		ai_enabled = { always = no }
+	}
+}

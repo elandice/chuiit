@@ -1,8 +1,12 @@
 """Checks the generated mod against a HoI4 install. The game itself is not started.
 
-python verify.py ["path to Hearts of Iron IV"]
+python verify.py ["path to Hearts of Iron IV" ["path to the mod folder in Documents"]]
 
-Exit code 1 if anything in the mod does not exist in the game. Run gen.py first.
+Exit code 1 if anything in the mod does not exist in the game, or if an installed mod has a file
+or a name that this mod also has. Run gen.py first.
+
+It also repeats the checks with each installed mod loaded on top of the game and prints, as warnings,
+what that mod takes away (a sprite, an idea slot, a font). Those are not failures of this mod.
 """
 import pathlib
 import re
@@ -10,14 +14,17 @@ import sys
 
 MOD = pathlib.Path(__file__).resolve().parent / "chuiit"
 GAME = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV")
+# shortcut: assumes Documents is in the home folder, pass the path if yours was moved (OneDrive)
+MODS = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path.home() / "Documents/Paradox Interactive/Hearts of Iron IV/mod"
+PREFIX = b"chuiit_"  # every name this mod defines starts with it
 
 SCRIPTS = [
-    "common/scripted_guis/vt_scripted_guis.txt",
-    "common/scripted_effects/vt_scripted_effects.txt",
-    "common/scripted_localisation/vt_scripted_localisation.txt",
-    "common/dynamic_modifiers/vt_dynamic_modifiers.txt",
-    "common/decisions/vt_decisions.txt",
-    "common/decisions/categories/vt_decision_categories.txt",
+    "common/scripted_guis/chuiit_scripted_guis.txt",
+    "common/scripted_effects/chuiit_scripted_effects.txt",
+    "common/scripted_localisation/chuiit_scripted_localisation.txt",
+    "common/dynamic_modifiers/chuiit_dynamic_modifiers.txt",
+    "common/decisions/chuiit_decisions.txt",
+    "common/decisions/categories/chuiit_decision_categories.txt",
 ]
 # Words that are file structure or arguments, not effects or triggers, so the game's docs do not list them.
 SYNTAX = set(
@@ -27,6 +34,7 @@ SYNTAX = set(
 )
 
 errors, warnings = [], []
+overlay = None  # (folder, replace_path list) of another mod while the checks are repeated with it loaded
 
 
 def script(path):
@@ -34,8 +42,19 @@ def script(path):
     return re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig", errors="replace"))
 
 
+def game_file(rel):
+    mine = overlay and overlay[0] / rel
+    return mine if mine and mine.exists() else GAME / rel
+
+
 def game_scripts(pattern):
-    return "\n".join(script(p) for p in sorted(GAME.glob(pattern)))
+    """Game files as they load: a mod's file replaces the vanilla file of that name, replace_path drops the vanilla folder."""
+    files = {p.name: p for p in GAME.glob(pattern)}
+    if overlay:
+        if pattern.rsplit("/", 1)[0] in overlay[1]:
+            files = {}
+        files.update((p.name, p) for p in overlay[0].glob(pattern))
+    return "\n".join(script(files[name]) for name in sorted(files))
 
 
 def documented(kind):
@@ -45,7 +64,7 @@ def documented(kind):
 
 def check_modifiers():
     """Every modifier must be one vanilla itself sets somewhere outside the MIO files."""
-    mods = set(re.findall(r"^\t(\w+) = vt_\1$", script(MOD / SCRIPTS[3]), re.M))
+    mods = set(re.findall(r"^\t(\w+) = chuiit_\1$", script(MOD / SCRIPTS[3]), re.M))
     seen = set()
     for path in (GAME / "common").rglob("*.txt"):
         # MIO traits use modifiers that only work inside an organisation, so they prove nothing for a country
@@ -60,7 +79,7 @@ def check_script_words(mods):
     known = documented("effects") | documented("triggers") | SYNTAX | mods
     for rel in SCRIPTS:
         for word in sorted(set(re.findall(r"(\w+) =", script(MOD / rel)))):
-            if not word.startswith("vt_") and word not in known:
+            if not word.startswith("chuiit_") and word not in known:
                 errors.append(f"{rel}: '{word}' is not a documented effect or trigger")
 
 
@@ -74,6 +93,17 @@ def check_assets(gui, everything):
     specs = set(re.findall(r"^(specialization_\w+)\s*=", game_scripts("common/special_projects/specialization/*.txt"), re.M))
     for spec in sorted(set(re.findall(r"specialization = (\w+)", everything)) - specs):
         errors.append(f"special project specialization not in the game: {spec}")
+
+
+def check_slots(undocumented):
+    """<idea slot>_cost_factor exists only while the slot does, and total conversions rename slots."""
+    slots = set(re.findall(r"slot\s*=\s*(\w+)", game_scripts("common/idea_tags/*.txt")))
+    for mod in sorted(undocumented):
+        if mod.removesuffix("_cost_factor") not in slots:
+            errors.append(f"no idea slot behind {mod}, it will do nothing")
+
+
+def check_shortcuts(gui):
     # A key name is real if a vanilla window uses it or the game executable holds it in its key-name table.
     used = set(re.findall(r'shortcut\s*=\s*"([^"]+)"', game_scripts("interface/*.gui"), re.I))
     exe = (GAME / "hoi4.exe").read_bytes() if (GAME / "hoi4.exe").exists() else b""
@@ -83,32 +113,31 @@ def check_assets(gui, everything):
             errors.append(f"shortcut key name is neither used by a vanilla window nor in hoi4.exe: {key}")
 
 
-def fonts():
-    """(font name, language or None for the default) -> {character: width in pixels}"""
+def fonts(wanted):
+    """(font name, "l_korean" or None for the default) -> {character: width in pixels}"""
     table = {}
     for block in re.split(r"\bbitmapfont", game_scripts("interface/*.gfx"))[1:]:
         name = re.search(r'name\s*=\s*"(\w+)"', block)
-        if not name:
+        langs = re.search(r"languages\s*=\s*\{([^}]*)\}", block) if block.startswith("_override") else None
+        if not name or name.group(1) not in wanted or (langs and "l_korean" not in langs.group(1)):
             continue
         glyphs = {}
         for path in re.findall(r'"(gfx/fonts/[^"]+)"', block):
-            fnt = GAME / (path + ".fnt")
+            fnt = game_file(path + ".fnt")
             if fnt.exists():
                 chars = re.findall(r"char id=(\d+) .*?xadvance=(-?\d+)", fnt.read_text(encoding="utf-8", errors="replace"))
                 glyphs.update((chr(int(c)), int(w)) for c, w in chars)
-        langs = re.search(r"languages\s*=\s*\{([^}]*)\}", block) if block.startswith("_override") else None
-        for lang in re.findall(r"l_\w+", langs.group(1)) if langs else [None]:
-            table[name.group(1), lang] = glyphs
+        table[name.group(1), "l_korean" if langs else None] = glyphs
     return table
 
 
 def check_texts(gui):
     """Every character must exist in the font used for that language, and fixed text must fit its box."""
-    table = fonts()
     shown = set(re.findall(r'font = "(\w+)" text = "(\w+)".*?maxWidth = (\d+)', gui))
     shown |= {(font, label, "0") for font, label in re.findall(r'buttonFont = "(\w+)" buttonText = "([^"]+)"', gui)}
+    table = fonts({font for font, _, _ in shown})
     for lang in ("english", "korean"):
-        path = MOD / f"localisation/{lang}/vt_l_{lang}.yml"
+        path = MOD / f"localisation/{lang}/chuiit_l_{lang}.yml"
         if not path.read_bytes().startswith(b"\xef\xbb\xbf"):
             errors.append(f"{path.name}: not UTF-8 with BOM, the game will not read it")
         loc = dict(re.findall(r'^ (\w+):0 "(.*)"$', path.read_text(encoding="utf-8-sig"), re.M))
@@ -128,22 +157,58 @@ def check_texts(gui):
     return len(shown)
 
 
+def check_installed_mods(gui, everything, undocumented):
+    """Shared file paths and names are errors. What a mod removes from the game is a warning."""
+    global overlay
+    ours = [p.relative_to(MOD).as_posix() for p in MOD.rglob("*") if p.is_file() and p.name != "descriptor.mod"]
+    count = 0
+    for entry in sorted(MODS.glob("*.mod")):
+        desc = entry.read_text(encoding="utf-8-sig", errors="replace")
+        name, path = (re.search(rf'^{key}\s*=\s*"(.*)"', desc, re.M) for key in ("name", "path"))
+        root = MODS.parent / path.group(1) if path else None  # an absolute path stays as it is
+        if not root or not root.is_dir() or root.name == MOD.name:
+            continue
+        count += 1
+        label = name.group(1) if name else entry.name
+        for rel in ours:
+            if (root / rel).exists():
+                errors.append(f"{label}: has the same file, one would replace the other: {rel}")
+        for folder in sorted({rel.rsplit("/", 1)[0] for rel in ours}):
+            for file in (root / folder).glob("*.*"):
+                if file.is_file() and PREFIX in file.read_bytes():
+                    errors.append(f"{label}: also uses the name prefix {PREFIX.decode()} in {folder}/{file.name}")
+        overlay = (root, re.findall(r'^replace_path\s*=\s*"(.*)"', desc, re.M))
+        mark = len(errors)
+        check_assets(gui, everything)
+        check_texts(gui)
+        check_slots(undocumented)
+        overlay = None
+        warnings.extend(f"with {label}: {line}" for line in errors[mark:])
+        del errors[mark:]
+    return count
+
+
 def main():
     if not (GAME / "documentation").is_dir():
         sys.exit(f"game folder not found: {GAME}")
     if not MOD.is_dir():
         sys.exit("run gen.py first")
-    gui = script(MOD / "interface/vt_value_tuner.gui")
+    gui = script(MOD / "interface/chuiit_value_tuner.gui")
     everything = gui + "".join(script(MOD / rel) for rel in SCRIPTS)
     mods = check_modifiers()
     check_script_words(mods)
     check_assets(gui, everything)
+    check_shortcuts(gui)
+    undocumented = mods - documented("modifiers")
+    check_slots(undocumented)
     texts = check_texts(gui)
+    others = check_installed_mods(gui, everything, undocumented)
     for line in warnings:
         print("warning:", line)
     for line in errors:
         print("ERROR:", line)
-    print(f"checked {len(mods)} modifiers and {texts} texts in 2 languages: {len(errors)} errors, {len(warnings)} warnings")
+    print(f"checked {len(mods)} modifiers and {texts} texts in 2 languages, and against {others} installed mods: "
+          f"{len(errors)} errors, {len(warnings)} warnings")
     sys.exit(1 if errors else 0)
 
 

@@ -1,0 +1,168 @@
+# Each decision opens one tuning window. Players only.
+chuiit_tuner_category = {
+
+	chuiit_open_production = {
+		icon = generic_factory
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 0 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_industry = {
+		icon = generic_construction
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 1 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_resources = {
+		icon = generic_industry
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 2 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_research = {
+		icon = generic_research
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 3 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_mio = {
+		icon = generic_fundraising
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 4 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_army = {
+		icon = generic_tank
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 5 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_ops = {
+		icon = generic_trucks
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 6 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_navy = {
+		icon = generic_military
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 7 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_air = {
+		icon = generic_air
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 8 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_command = {
+		icon = generic_operation
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 9 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_costs = {
+		icon = generic_civil_support
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 10 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_politics = {
+		icon = generic_political_discourse
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 11 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_subjects = {
+		icon = generic_independence
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 12 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_occupation = {
+		icon = generic_scorched_earth
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 13 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_intel = {
+		icon = generic_intelligence_operation
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 14 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
