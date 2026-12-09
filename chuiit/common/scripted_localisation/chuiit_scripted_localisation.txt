@@ -112,38 +112,60 @@ defined_text = {
 	text = { trigger = { check_variable = { chuiit_sel = 108 } } localization_key = chuiit_name_trade_laws_cost_factor }
 	text = { trigger = { check_variable = { chuiit_sel = 109 } } localization_key = chuiit_name_justify_war_goal_time }
 	text = { trigger = { check_variable = { chuiit_sel = 110 } } localization_key = chuiit_name_surrender_limit }
-	text = { trigger = { check_variable = { chuiit_sel = 111 } } localization_key = chuiit_name_subjects_autonomy_gain }
-	text = { trigger = { check_variable = { chuiit_sel = 112 } } localization_key = chuiit_name_autonomy_gain }
-	text = { trigger = { check_variable = { chuiit_sel = 113 } } localization_key = chuiit_name_autonomy_gain_global_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 114 } } localization_key = chuiit_name_autonomy_manpower_share }
-	text = { trigger = { check_variable = { chuiit_sel = 115 } } localization_key = chuiit_name_cic_to_overlord_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 116 } } localization_key = chuiit_name_mic_to_overlord_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 117 } } localization_key = chuiit_name_extra_trade_to_overlord_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 118 } } localization_key = chuiit_name_master_ideology_drift }
-	text = { trigger = { check_variable = { chuiit_sel = 119 } } localization_key = chuiit_name_annex_subject_cost_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 120 } } localization_key = chuiit_name_puppet_cost_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 121 } } localization_key = chuiit_name_resistance_target }
-	text = { trigger = { check_variable = { chuiit_sel = 122 } } localization_key = chuiit_name_resistance_growth }
-	text = { trigger = { check_variable = { chuiit_sel = 123 } } localization_key = chuiit_name_resistance_decay }
-	text = { trigger = { check_variable = { chuiit_sel = 124 } } localization_key = chuiit_name_resistance_activity }
-	text = { trigger = { check_variable = { chuiit_sel = 125 } } localization_key = chuiit_name_resistance_damage_to_garrison }
-	text = { trigger = { check_variable = { chuiit_sel = 126 } } localization_key = chuiit_name_required_garrison_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 127 } } localization_key = chuiit_name_compliance_gain }
-	text = { trigger = { check_variable = { chuiit_sel = 128 } } localization_key = chuiit_name_compliance_growth }
-	text = { trigger = { check_variable = { chuiit_sel = 129 } } localization_key = chuiit_name_operative_slot }
-	text = { trigger = { check_variable = { chuiit_sel = 130 } } localization_key = chuiit_name_intel_network_gain }
-	text = { trigger = { check_variable = { chuiit_sel = 131 } } localization_key = chuiit_name_intel_network_gain_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 132 } } localization_key = chuiit_name_operation_cost }
-	text = { trigger = { check_variable = { chuiit_sel = 133 } } localization_key = chuiit_name_operation_outcome }
-	text = { trigger = { check_variable = { chuiit_sel = 134 } } localization_key = chuiit_name_intelligence_agency_defense }
-	text = { trigger = { check_variable = { chuiit_sel = 135 } } localization_key = chuiit_name_decryption }
-	text = { trigger = { check_variable = { chuiit_sel = 136 } } localization_key = chuiit_name_decryption_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 137 } } localization_key = chuiit_name_encryption }
-	text = { trigger = { check_variable = { chuiit_sel = 138 } } localization_key = chuiit_name_encryption_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 139 } } localization_key = chuiit_name_civilian_intel_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 140 } } localization_key = chuiit_name_army_intel_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 141 } } localization_key = chuiit_name_navy_intel_factor }
-	text = { trigger = { check_variable = { chuiit_sel = 142 } } localization_key = chuiit_name_airforce_intel_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 111 } } localization_key = chuiit_name_opinion_gain_monthly_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 112 } } localization_key = chuiit_name_opinion_gain_monthly_same_ideology_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 113 } } localization_key = chuiit_name_improve_relations_maintain_cost_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 114 } } localization_key = chuiit_name_trade_opinion_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 115 } } localization_key = chuiit_name_min_export }
+	text = { trigger = { check_variable = { chuiit_sel = 116 } } localization_key = chuiit_name_license_purchase_cost }
+	text = { trigger = { check_variable = { chuiit_sel = 117 } } localization_key = chuiit_name_license_production_speed }
+	text = { trigger = { check_variable = { chuiit_sel = 118 } } localization_key = chuiit_name_drift_defence_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 119 } } localization_key = chuiit_name_foreign_subversive_activites }
+	text = { trigger = { check_variable = { chuiit_sel = 120 } } localization_key = chuiit_name_guarantee_cost }
+	text = { trigger = { check_variable = { chuiit_sel = 121 } } localization_key = chuiit_name_enemy_justify_war_goal_time }
+	text = { trigger = { check_variable = { chuiit_sel = 122 } } localization_key = chuiit_name_generate_wargoal_tension }
+	text = { trigger = { check_variable = { chuiit_sel = 123 } } localization_key = chuiit_name_send_volunteers_tension }
+	text = { trigger = { check_variable = { chuiit_sel = 124 } } localization_key = chuiit_name_send_volunteer_size }
+	text = { trigger = { check_variable = { chuiit_sel = 125 } } localization_key = chuiit_name_subjects_autonomy_gain }
+	text = { trigger = { check_variable = { chuiit_sel = 126 } } localization_key = chuiit_name_autonomy_gain }
+	text = { trigger = { check_variable = { chuiit_sel = 127 } } localization_key = chuiit_name_autonomy_gain_global_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 128 } } localization_key = chuiit_name_autonomy_manpower_share }
+	text = { trigger = { check_variable = { chuiit_sel = 129 } } localization_key = chuiit_name_cic_to_overlord_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 130 } } localization_key = chuiit_name_mic_to_overlord_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 131 } } localization_key = chuiit_name_extra_trade_to_overlord_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 132 } } localization_key = chuiit_name_master_ideology_drift }
+	text = { trigger = { check_variable = { chuiit_sel = 133 } } localization_key = chuiit_name_annex_subject_cost_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 134 } } localization_key = chuiit_name_puppet_cost_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 135 } } localization_key = chuiit_name_resistance_target }
+	text = { trigger = { check_variable = { chuiit_sel = 136 } } localization_key = chuiit_name_resistance_growth }
+	text = { trigger = { check_variable = { chuiit_sel = 137 } } localization_key = chuiit_name_resistance_decay }
+	text = { trigger = { check_variable = { chuiit_sel = 138 } } localization_key = chuiit_name_resistance_activity }
+	text = { trigger = { check_variable = { chuiit_sel = 139 } } localization_key = chuiit_name_resistance_damage_to_garrison }
+	text = { trigger = { check_variable = { chuiit_sel = 140 } } localization_key = chuiit_name_required_garrison_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 141 } } localization_key = chuiit_name_compliance_gain }
+	text = { trigger = { check_variable = { chuiit_sel = 142 } } localization_key = chuiit_name_compliance_growth }
+	text = { trigger = { check_variable = { chuiit_sel = 143 } } localization_key = chuiit_name_operative_slot }
+	text = { trigger = { check_variable = { chuiit_sel = 144 } } localization_key = chuiit_name_intel_network_gain }
+	text = { trigger = { check_variable = { chuiit_sel = 145 } } localization_key = chuiit_name_intel_network_gain_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 146 } } localization_key = chuiit_name_operation_cost }
+	text = { trigger = { check_variable = { chuiit_sel = 147 } } localization_key = chuiit_name_operation_outcome }
+	text = { trigger = { check_variable = { chuiit_sel = 148 } } localization_key = chuiit_name_intelligence_agency_defense }
+	text = { trigger = { check_variable = { chuiit_sel = 149 } } localization_key = chuiit_name_decryption }
+	text = { trigger = { check_variable = { chuiit_sel = 150 } } localization_key = chuiit_name_decryption_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 151 } } localization_key = chuiit_name_encryption }
+	text = { trigger = { check_variable = { chuiit_sel = 152 } } localization_key = chuiit_name_encryption_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 153 } } localization_key = chuiit_name_civilian_intel_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 154 } } localization_key = chuiit_name_army_intel_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 155 } } localization_key = chuiit_name_navy_intel_factor }
+	text = { trigger = { check_variable = { chuiit_sel = 156 } } localization_key = chuiit_name_airforce_intel_factor }
+}
+
+defined_text = {
+	name = GetChuiitTyped
+	text = { trigger = { check_variable = { chuiit_div = 100 } } localization_key = chuiit_typed_2 }
+	text = { trigger = { check_variable = { chuiit_div = 10 } } localization_key = chuiit_typed_1 }
+	text = { trigger = { check_variable = { chuiit_grow = 10 } } localization_key = chuiit_typed_point }
+	text = { localization_key = chuiit_typed_0 }
 }
 
 defined_text = {

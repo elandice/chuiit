@@ -6,24 +6,36 @@ chuiit_show_window = {
 		add_dynamic_modifier = { modifier = chuiit_tuner }
 	}
 }
-chuiit_start_edit = { set_variable = { chuiit_mag = 0 } set_variable = { chuiit_sgn = 1 } set_variable = { chuiit_in = 0 } set_country_flag = chuiit_editing }
+chuiit_start_edit = { set_variable = { chuiit_mag = 0 } set_variable = { chuiit_sgn = 1 } set_variable = { chuiit_div = 1 } set_variable = { chuiit_grow = 1 } set_variable = { chuiit_in = 0 } set_country_flag = chuiit_editing }
 chuiit_stop_edit = { clr_country_flag = chuiit_editing set_variable = { chuiit_sel = -1 } }
-chuiit_sync_input = { set_variable = { chuiit_in = chuiit_mag } multiply_variable = { chuiit_in = chuiit_sgn } }
+chuiit_sync_input = { set_variable = { chuiit_in = chuiit_mag } multiply_variable = { chuiit_in = chuiit_sgn } divide_variable = { chuiit_in = chuiit_div } }
 chuiit_type_digit = {
+	set_temp_variable = { chuiit_next = chuiit_div }
+	multiply_temp_variable = { chuiit_next = chuiit_grow }
 	if = {
-		limit = { check_variable = { chuiit_mag < 100000 } }
+		limit = { check_variable = { chuiit_mag < 100000 } NOT = { check_variable = { chuiit_next > chuiit_dmax } } }
 		multiply_variable = { chuiit_mag = 10 }
 		add_to_variable = { chuiit_mag = chuiit_d }
+		set_variable = { chuiit_div = chuiit_next }
 		chuiit_sync_input = yes
 	}
 }
 chuiit_type_sign = { multiply_variable = { chuiit_sgn = -1 } chuiit_sync_input = yes }
+chuiit_type_point = { if = { limit = { check_variable = { chuiit_dmax > 1 } } set_variable = { chuiit_grow = 10 } } }
 chuiit_type_back = {
-	set_temp_variable = { chuiit_last = chuiit_mag }
-	modulo_temp_variable = { var = chuiit_last value = 10 }
-	subtract_from_variable = { chuiit_mag = chuiit_last }
-	divide_variable = { chuiit_mag = 10 }
-	chuiit_sync_input = yes
+	if = {
+		# a point with nothing after it: only the point goes
+		limit = { check_variable = { chuiit_grow = 10 } check_variable = { chuiit_div = 1 } }
+		set_variable = { chuiit_grow = 1 }
+	}
+	else = {
+		set_temp_variable = { chuiit_last = chuiit_mag }
+		modulo_temp_variable = { var = chuiit_last value = 10 }
+		subtract_from_variable = { chuiit_mag = chuiit_last }
+		divide_variable = { chuiit_mag = 10 }
+		if = { limit = { check_variable = { chuiit_div > 1 } } divide_variable = { chuiit_div = 10 } }
+		chuiit_sync_input = yes
+	}
 }
 
 # one per value: add chuiit_d, keep the value inside its limits, apply at once
@@ -138,38 +150,52 @@ chuiit_add_107 = { add_to_variable = { chuiit_mobilization_laws_cost_factor = ch
 chuiit_add_108 = { add_to_variable = { chuiit_trade_laws_cost_factor = chuiit_d } clamp_variable = { var = chuiit_trade_laws_cost_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
 chuiit_add_109 = { add_to_variable = { chuiit_justify_war_goal_time = chuiit_d } clamp_variable = { var = chuiit_justify_war_goal_time min = -1 max = 500 } force_update_dynamic_modifier = yes }
 chuiit_add_110 = { add_to_variable = { chuiit_surrender_limit = chuiit_d } clamp_variable = { var = chuiit_surrender_limit min = -1 max = 1 } force_update_dynamic_modifier = yes }
-chuiit_add_111 = { add_to_variable = { chuiit_subjects_autonomy_gain = chuiit_d } clamp_variable = { var = chuiit_subjects_autonomy_gain min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
-chuiit_add_112 = { add_to_variable = { chuiit_autonomy_gain = chuiit_d } clamp_variable = { var = chuiit_autonomy_gain min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
-chuiit_add_113 = { add_to_variable = { chuiit_autonomy_gain_global_factor = chuiit_d } clamp_variable = { var = chuiit_autonomy_gain_global_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_114 = { add_to_variable = { chuiit_autonomy_manpower_share = chuiit_d } clamp_variable = { var = chuiit_autonomy_manpower_share min = -1 max = 1 } force_update_dynamic_modifier = yes }
-chuiit_add_115 = { add_to_variable = { chuiit_cic_to_overlord_factor = chuiit_d } clamp_variable = { var = chuiit_cic_to_overlord_factor min = -1 max = 1 } force_update_dynamic_modifier = yes }
-chuiit_add_116 = { add_to_variable = { chuiit_mic_to_overlord_factor = chuiit_d } clamp_variable = { var = chuiit_mic_to_overlord_factor min = -1 max = 1 } force_update_dynamic_modifier = yes }
-chuiit_add_117 = { add_to_variable = { chuiit_extra_trade_to_overlord_factor = chuiit_d } clamp_variable = { var = chuiit_extra_trade_to_overlord_factor min = -1 max = 1 } force_update_dynamic_modifier = yes }
-chuiit_add_118 = { add_to_variable = { chuiit_master_ideology_drift = chuiit_d } clamp_variable = { var = chuiit_master_ideology_drift min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
-chuiit_add_119 = { add_to_variable = { chuiit_annex_subject_cost_factor = chuiit_d } clamp_variable = { var = chuiit_annex_subject_cost_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_120 = { add_to_variable = { chuiit_puppet_cost_factor = chuiit_d } clamp_variable = { var = chuiit_puppet_cost_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_121 = { add_to_variable = { chuiit_resistance_target = chuiit_d } clamp_variable = { var = chuiit_resistance_target min = -1 max = 1 } force_update_dynamic_modifier = yes }
-chuiit_add_122 = { add_to_variable = { chuiit_resistance_growth = chuiit_d } clamp_variable = { var = chuiit_resistance_growth min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_123 = { add_to_variable = { chuiit_resistance_decay = chuiit_d } clamp_variable = { var = chuiit_resistance_decay min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_124 = { add_to_variable = { chuiit_resistance_activity = chuiit_d } clamp_variable = { var = chuiit_resistance_activity min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_125 = { add_to_variable = { chuiit_resistance_damage_to_garrison = chuiit_d } clamp_variable = { var = chuiit_resistance_damage_to_garrison min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_126 = { add_to_variable = { chuiit_required_garrison_factor = chuiit_d } clamp_variable = { var = chuiit_required_garrison_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_127 = { add_to_variable = { chuiit_compliance_gain = chuiit_d } clamp_variable = { var = chuiit_compliance_gain min = -100 max = 100 } force_update_dynamic_modifier = yes }
-chuiit_add_128 = { add_to_variable = { chuiit_compliance_growth = chuiit_d } clamp_variable = { var = chuiit_compliance_growth min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_129 = { add_to_variable = { chuiit_operative_slot = chuiit_d } clamp_variable = { var = chuiit_operative_slot min = 0 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_130 = { add_to_variable = { chuiit_intel_network_gain = chuiit_d } clamp_variable = { var = chuiit_intel_network_gain min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
-chuiit_add_131 = { add_to_variable = { chuiit_intel_network_gain_factor = chuiit_d } clamp_variable = { var = chuiit_intel_network_gain_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_132 = { add_to_variable = { chuiit_operation_cost = chuiit_d } clamp_variable = { var = chuiit_operation_cost min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_133 = { add_to_variable = { chuiit_operation_outcome = chuiit_d } clamp_variable = { var = chuiit_operation_outcome min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_134 = { add_to_variable = { chuiit_intelligence_agency_defense = chuiit_d } clamp_variable = { var = chuiit_intelligence_agency_defense min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
-chuiit_add_135 = { add_to_variable = { chuiit_decryption = chuiit_d } clamp_variable = { var = chuiit_decryption min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
-chuiit_add_136 = { add_to_variable = { chuiit_decryption_factor = chuiit_d } clamp_variable = { var = chuiit_decryption_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_137 = { add_to_variable = { chuiit_encryption = chuiit_d } clamp_variable = { var = chuiit_encryption min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
-chuiit_add_138 = { add_to_variable = { chuiit_encryption_factor = chuiit_d } clamp_variable = { var = chuiit_encryption_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_139 = { add_to_variable = { chuiit_civilian_intel_factor = chuiit_d } clamp_variable = { var = chuiit_civilian_intel_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_140 = { add_to_variable = { chuiit_army_intel_factor = chuiit_d } clamp_variable = { var = chuiit_army_intel_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_141 = { add_to_variable = { chuiit_navy_intel_factor = chuiit_d } clamp_variable = { var = chuiit_navy_intel_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
-chuiit_add_142 = { add_to_variable = { chuiit_airforce_intel_factor = chuiit_d } clamp_variable = { var = chuiit_airforce_intel_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_111 = { add_to_variable = { chuiit_opinion_gain_monthly_factor = chuiit_d } clamp_variable = { var = chuiit_opinion_gain_monthly_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_112 = { add_to_variable = { chuiit_opinion_gain_monthly_same_ideology_factor = chuiit_d } clamp_variable = { var = chuiit_opinion_gain_monthly_same_ideology_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_113 = { add_to_variable = { chuiit_improve_relations_maintain_cost_factor = chuiit_d } clamp_variable = { var = chuiit_improve_relations_maintain_cost_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_114 = { add_to_variable = { chuiit_trade_opinion_factor = chuiit_d } clamp_variable = { var = chuiit_trade_opinion_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_115 = { add_to_variable = { chuiit_min_export = chuiit_d } clamp_variable = { var = chuiit_min_export min = -1 max = 1 } force_update_dynamic_modifier = yes }
+chuiit_add_116 = { add_to_variable = { chuiit_license_purchase_cost = chuiit_d } clamp_variable = { var = chuiit_license_purchase_cost min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_117 = { add_to_variable = { chuiit_license_production_speed = chuiit_d } clamp_variable = { var = chuiit_license_production_speed min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_118 = { add_to_variable = { chuiit_drift_defence_factor = chuiit_d } clamp_variable = { var = chuiit_drift_defence_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_119 = { add_to_variable = { chuiit_foreign_subversive_activites = chuiit_d } clamp_variable = { var = chuiit_foreign_subversive_activites min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_120 = { add_to_variable = { chuiit_guarantee_cost = chuiit_d } clamp_variable = { var = chuiit_guarantee_cost min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_121 = { add_to_variable = { chuiit_enemy_justify_war_goal_time = chuiit_d } clamp_variable = { var = chuiit_enemy_justify_war_goal_time min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_122 = { add_to_variable = { chuiit_generate_wargoal_tension = chuiit_d } clamp_variable = { var = chuiit_generate_wargoal_tension min = -1 max = 1 } force_update_dynamic_modifier = yes }
+chuiit_add_123 = { add_to_variable = { chuiit_send_volunteers_tension = chuiit_d } clamp_variable = { var = chuiit_send_volunteers_tension min = -1 max = 1 } force_update_dynamic_modifier = yes }
+chuiit_add_124 = { add_to_variable = { chuiit_send_volunteer_size = chuiit_d } clamp_variable = { var = chuiit_send_volunteer_size min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
+chuiit_add_125 = { add_to_variable = { chuiit_subjects_autonomy_gain = chuiit_d } clamp_variable = { var = chuiit_subjects_autonomy_gain min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
+chuiit_add_126 = { add_to_variable = { chuiit_autonomy_gain = chuiit_d } clamp_variable = { var = chuiit_autonomy_gain min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
+chuiit_add_127 = { add_to_variable = { chuiit_autonomy_gain_global_factor = chuiit_d } clamp_variable = { var = chuiit_autonomy_gain_global_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_128 = { add_to_variable = { chuiit_autonomy_manpower_share = chuiit_d } clamp_variable = { var = chuiit_autonomy_manpower_share min = -1 max = 1 } force_update_dynamic_modifier = yes }
+chuiit_add_129 = { add_to_variable = { chuiit_cic_to_overlord_factor = chuiit_d } clamp_variable = { var = chuiit_cic_to_overlord_factor min = -1 max = 1 } force_update_dynamic_modifier = yes }
+chuiit_add_130 = { add_to_variable = { chuiit_mic_to_overlord_factor = chuiit_d } clamp_variable = { var = chuiit_mic_to_overlord_factor min = -1 max = 1 } force_update_dynamic_modifier = yes }
+chuiit_add_131 = { add_to_variable = { chuiit_extra_trade_to_overlord_factor = chuiit_d } clamp_variable = { var = chuiit_extra_trade_to_overlord_factor min = -1 max = 1 } force_update_dynamic_modifier = yes }
+chuiit_add_132 = { add_to_variable = { chuiit_master_ideology_drift = chuiit_d } clamp_variable = { var = chuiit_master_ideology_drift min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
+chuiit_add_133 = { add_to_variable = { chuiit_annex_subject_cost_factor = chuiit_d } clamp_variable = { var = chuiit_annex_subject_cost_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_134 = { add_to_variable = { chuiit_puppet_cost_factor = chuiit_d } clamp_variable = { var = chuiit_puppet_cost_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_135 = { add_to_variable = { chuiit_resistance_target = chuiit_d } clamp_variable = { var = chuiit_resistance_target min = -1 max = 1 } force_update_dynamic_modifier = yes }
+chuiit_add_136 = { add_to_variable = { chuiit_resistance_growth = chuiit_d } clamp_variable = { var = chuiit_resistance_growth min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_137 = { add_to_variable = { chuiit_resistance_decay = chuiit_d } clamp_variable = { var = chuiit_resistance_decay min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_138 = { add_to_variable = { chuiit_resistance_activity = chuiit_d } clamp_variable = { var = chuiit_resistance_activity min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_139 = { add_to_variable = { chuiit_resistance_damage_to_garrison = chuiit_d } clamp_variable = { var = chuiit_resistance_damage_to_garrison min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_140 = { add_to_variable = { chuiit_required_garrison_factor = chuiit_d } clamp_variable = { var = chuiit_required_garrison_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_141 = { add_to_variable = { chuiit_compliance_gain = chuiit_d } clamp_variable = { var = chuiit_compliance_gain min = -100 max = 100 } force_update_dynamic_modifier = yes }
+chuiit_add_142 = { add_to_variable = { chuiit_compliance_growth = chuiit_d } clamp_variable = { var = chuiit_compliance_growth min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_143 = { add_to_variable = { chuiit_operative_slot = chuiit_d } clamp_variable = { var = chuiit_operative_slot min = 0 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_144 = { add_to_variable = { chuiit_intel_network_gain = chuiit_d } clamp_variable = { var = chuiit_intel_network_gain min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
+chuiit_add_145 = { add_to_variable = { chuiit_intel_network_gain_factor = chuiit_d } clamp_variable = { var = chuiit_intel_network_gain_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_146 = { add_to_variable = { chuiit_operation_cost = chuiit_d } clamp_variable = { var = chuiit_operation_cost min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_147 = { add_to_variable = { chuiit_operation_outcome = chuiit_d } clamp_variable = { var = chuiit_operation_outcome min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_148 = { add_to_variable = { chuiit_intelligence_agency_defense = chuiit_d } clamp_variable = { var = chuiit_intelligence_agency_defense min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
+chuiit_add_149 = { add_to_variable = { chuiit_decryption = chuiit_d } clamp_variable = { var = chuiit_decryption min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
+chuiit_add_150 = { add_to_variable = { chuiit_decryption_factor = chuiit_d } clamp_variable = { var = chuiit_decryption_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_151 = { add_to_variable = { chuiit_encryption = chuiit_d } clamp_variable = { var = chuiit_encryption min = -10000 max = 10000 } force_update_dynamic_modifier = yes }
+chuiit_add_152 = { add_to_variable = { chuiit_encryption_factor = chuiit_d } clamp_variable = { var = chuiit_encryption_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_153 = { add_to_variable = { chuiit_civilian_intel_factor = chuiit_d } clamp_variable = { var = chuiit_civilian_intel_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_154 = { add_to_variable = { chuiit_army_intel_factor = chuiit_d } clamp_variable = { var = chuiit_army_intel_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_155 = { add_to_variable = { chuiit_navy_intel_factor = chuiit_d } clamp_variable = { var = chuiit_navy_intel_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
+chuiit_add_156 = { add_to_variable = { chuiit_airforce_intel_factor = chuiit_d } clamp_variable = { var = chuiit_airforce_intel_factor min = -1 max = 500 } force_update_dynamic_modifier = yes }
 
 # the Apply key: put the typed number into the selected value
 chuiit_apply_typed = {
@@ -284,38 +310,52 @@ chuiit_apply_typed = {
 	if = { limit = { check_variable = { chuiit_sel = 108 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_trade_laws_cost_factor = 0 } chuiit_add_108 = yes }
 	if = { limit = { check_variable = { chuiit_sel = 109 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_justify_war_goal_time = 0 } chuiit_add_109 = yes }
 	if = { limit = { check_variable = { chuiit_sel = 110 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_surrender_limit = 0 } chuiit_add_110 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 111 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_subjects_autonomy_gain = 0 } chuiit_add_111 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 112 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_autonomy_gain = 0 } chuiit_add_112 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 113 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_autonomy_gain_global_factor = 0 } chuiit_add_113 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 114 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_autonomy_manpower_share = 0 } chuiit_add_114 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 115 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_cic_to_overlord_factor = 0 } chuiit_add_115 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 116 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_mic_to_overlord_factor = 0 } chuiit_add_116 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 117 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_extra_trade_to_overlord_factor = 0 } chuiit_add_117 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 118 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_master_ideology_drift = 0 } chuiit_add_118 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 119 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_annex_subject_cost_factor = 0 } chuiit_add_119 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 120 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_puppet_cost_factor = 0 } chuiit_add_120 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 121 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_resistance_target = 0 } chuiit_add_121 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 122 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_resistance_growth = 0 } chuiit_add_122 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 123 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_resistance_decay = 0 } chuiit_add_123 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 124 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_resistance_activity = 0 } chuiit_add_124 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 125 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_resistance_damage_to_garrison = 0 } chuiit_add_125 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 126 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_required_garrison_factor = 0 } chuiit_add_126 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 127 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_compliance_gain = 0 } chuiit_add_127 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 128 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_compliance_growth = 0 } chuiit_add_128 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 129 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_operative_slot = 0 } chuiit_add_129 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 130 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_intel_network_gain = 0 } chuiit_add_130 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 131 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_intel_network_gain_factor = 0 } chuiit_add_131 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 132 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_operation_cost = 0 } chuiit_add_132 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 133 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_operation_outcome = 0 } chuiit_add_133 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 134 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_intelligence_agency_defense = 0 } chuiit_add_134 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 135 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_decryption = 0 } chuiit_add_135 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 136 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_decryption_factor = 0 } chuiit_add_136 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 137 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_encryption = 0 } chuiit_add_137 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 138 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_encryption_factor = 0 } chuiit_add_138 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 139 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_civilian_intel_factor = 0 } chuiit_add_139 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 140 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_army_intel_factor = 0 } chuiit_add_140 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 141 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_navy_intel_factor = 0 } chuiit_add_141 = yes }
-	if = { limit = { check_variable = { chuiit_sel = 142 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_airforce_intel_factor = 0 } chuiit_add_142 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 111 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_opinion_gain_monthly_factor = 0 } chuiit_add_111 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 112 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_opinion_gain_monthly_same_ideology_factor = 0 } chuiit_add_112 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 113 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_improve_relations_maintain_cost_factor = 0 } chuiit_add_113 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 114 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_trade_opinion_factor = 0 } chuiit_add_114 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 115 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_min_export = 0 } chuiit_add_115 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 116 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_license_purchase_cost = 0 } chuiit_add_116 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 117 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_license_production_speed = 0 } chuiit_add_117 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 118 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_drift_defence_factor = 0 } chuiit_add_118 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 119 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_foreign_subversive_activites = 0 } chuiit_add_119 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 120 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_guarantee_cost = 0 } chuiit_add_120 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 121 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_enemy_justify_war_goal_time = 0 } chuiit_add_121 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 122 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_generate_wargoal_tension = 0 } chuiit_add_122 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 123 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_send_volunteers_tension = 0 } chuiit_add_123 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 124 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_send_volunteer_size = 0 } chuiit_add_124 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 125 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_subjects_autonomy_gain = 0 } chuiit_add_125 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 126 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_autonomy_gain = 0 } chuiit_add_126 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 127 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_autonomy_gain_global_factor = 0 } chuiit_add_127 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 128 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_autonomy_manpower_share = 0 } chuiit_add_128 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 129 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_cic_to_overlord_factor = 0 } chuiit_add_129 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 130 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_mic_to_overlord_factor = 0 } chuiit_add_130 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 131 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_extra_trade_to_overlord_factor = 0 } chuiit_add_131 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 132 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_master_ideology_drift = 0 } chuiit_add_132 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 133 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_annex_subject_cost_factor = 0 } chuiit_add_133 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 134 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_puppet_cost_factor = 0 } chuiit_add_134 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 135 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_resistance_target = 0 } chuiit_add_135 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 136 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_resistance_growth = 0 } chuiit_add_136 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 137 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_resistance_decay = 0 } chuiit_add_137 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 138 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_resistance_activity = 0 } chuiit_add_138 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 139 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_resistance_damage_to_garrison = 0 } chuiit_add_139 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 140 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_required_garrison_factor = 0 } chuiit_add_140 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 141 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_compliance_gain = 0 } chuiit_add_141 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 142 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_compliance_growth = 0 } chuiit_add_142 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 143 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_operative_slot = 0 } chuiit_add_143 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 144 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_intel_network_gain = 0 } chuiit_add_144 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 145 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_intel_network_gain_factor = 0 } chuiit_add_145 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 146 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_operation_cost = 0 } chuiit_add_146 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 147 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_operation_outcome = 0 } chuiit_add_147 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 148 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_intelligence_agency_defense = 0 } chuiit_add_148 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 149 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_decryption = 0 } chuiit_add_149 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 150 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_decryption_factor = 0 } chuiit_add_150 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 151 } } set_variable = { chuiit_d = chuiit_in } set_variable = { chuiit_encryption = 0 } chuiit_add_151 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 152 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_encryption_factor = 0 } chuiit_add_152 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 153 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_civilian_intel_factor = 0 } chuiit_add_153 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 154 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_army_intel_factor = 0 } chuiit_add_154 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 155 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_navy_intel_factor = 0 } chuiit_add_155 = yes }
+	if = { limit = { check_variable = { chuiit_sel = 156 } } set_variable = { chuiit_d = chuiit_in } divide_variable = { chuiit_d = 100 } set_variable = { chuiit_airforce_intel_factor = 0 } chuiit_add_156 = yes }
 	chuiit_stop_edit = yes
 }
 
@@ -331,7 +371,9 @@ chuiit_reset_air = { set_variable = { chuiit_air_attack_factor = 0 } set_variabl
 chuiit_reset_command = { set_variable = { chuiit_command_power_gain = 0 } set_variable = { chuiit_command_power_gain_mult = 0 } set_variable = { chuiit_max_command_power = 0 } set_variable = { chuiit_max_command_power_mult = 0 } set_variable = { chuiit_experience_gain_factor = 0 } set_variable = { chuiit_army_leader_cost_factor = 0 } set_variable = { chuiit_navy_leader_cost_factor = 0 } set_variable = { chuiit_command_abilities_cost_factor = 0 } }
 chuiit_reset_costs = { set_variable = { chuiit_political_advisor_cost_factor = 0 } set_variable = { chuiit_industrial_concern_cost_factor = 0 } set_variable = { chuiit_army_chief_cost_factor = 0 } set_variable = { chuiit_navy_chief_cost_factor = 0 } set_variable = { chuiit_air_chief_cost_factor = 0 } set_variable = { chuiit_high_command_cost_factor = 0 } set_variable = { chuiit_theorist_cost_factor = 0 } set_variable = { chuiit_army_advisor_cost_factor = 0 } set_variable = { chuiit_navy_advisor_cost_factor = 0 } set_variable = { chuiit_air_advisor_cost_factor = 0 } }
 chuiit_reset_politics = { set_variable = { chuiit_political_power_gain = 0 } set_variable = { chuiit_political_power_factor = 0 } set_variable = { chuiit_stability_factor = 0 } set_variable = { chuiit_stability_weekly = 0 } set_variable = { chuiit_war_support_factor = 0 } set_variable = { chuiit_war_support_weekly = 0 } set_variable = { chuiit_economy_cost_factor = 0 } set_variable = { chuiit_mobilization_laws_cost_factor = 0 } set_variable = { chuiit_trade_laws_cost_factor = 0 } set_variable = { chuiit_justify_war_goal_time = 0 } set_variable = { chuiit_surrender_limit = 0 } }
+chuiit_reset_diplomacy = { set_variable = { chuiit_opinion_gain_monthly_factor = 0 } set_variable = { chuiit_opinion_gain_monthly_same_ideology_factor = 0 } set_variable = { chuiit_improve_relations_maintain_cost_factor = 0 } set_variable = { chuiit_trade_opinion_factor = 0 } set_variable = { chuiit_min_export = 0 } set_variable = { chuiit_license_purchase_cost = 0 } set_variable = { chuiit_license_production_speed = 0 } set_variable = { chuiit_drift_defence_factor = 0 } set_variable = { chuiit_foreign_subversive_activites = 0 } set_variable = { chuiit_guarantee_cost = 0 } set_variable = { chuiit_enemy_justify_war_goal_time = 0 } set_variable = { chuiit_generate_wargoal_tension = 0 } set_variable = { chuiit_send_volunteers_tension = 0 } set_variable = { chuiit_send_volunteer_size = 0 } }
 chuiit_reset_subjects = { set_variable = { chuiit_subjects_autonomy_gain = 0 } set_variable = { chuiit_autonomy_gain = 0 } set_variable = { chuiit_autonomy_gain_global_factor = 0 } set_variable = { chuiit_autonomy_manpower_share = 0 } set_variable = { chuiit_cic_to_overlord_factor = 0 } set_variable = { chuiit_mic_to_overlord_factor = 0 } set_variable = { chuiit_extra_trade_to_overlord_factor = 0 } set_variable = { chuiit_master_ideology_drift = 0 } set_variable = { chuiit_annex_subject_cost_factor = 0 } set_variable = { chuiit_puppet_cost_factor = 0 } }
 chuiit_reset_occupation = { set_variable = { chuiit_resistance_target = 0 } set_variable = { chuiit_resistance_growth = 0 } set_variable = { chuiit_resistance_decay = 0 } set_variable = { chuiit_resistance_activity = 0 } set_variable = { chuiit_resistance_damage_to_garrison = 0 } set_variable = { chuiit_required_garrison_factor = 0 } set_variable = { chuiit_compliance_gain = 0 } set_variable = { chuiit_compliance_growth = 0 } }
 chuiit_reset_intel = { set_variable = { chuiit_operative_slot = 0 } set_variable = { chuiit_intel_network_gain = 0 } set_variable = { chuiit_intel_network_gain_factor = 0 } set_variable = { chuiit_operation_cost = 0 } set_variable = { chuiit_operation_outcome = 0 } set_variable = { chuiit_intelligence_agency_defense = 0 } set_variable = { chuiit_decryption = 0 } set_variable = { chuiit_decryption_factor = 0 } set_variable = { chuiit_encryption = 0 } set_variable = { chuiit_encryption_factor = 0 } set_variable = { chuiit_civilian_intel_factor = 0 } set_variable = { chuiit_army_intel_factor = 0 } set_variable = { chuiit_navy_intel_factor = 0 } set_variable = { chuiit_airforce_intel_factor = 0 } }
-chuiit_reset_all = { chuiit_reset_production = yes chuiit_reset_industry = yes chuiit_reset_resources = yes chuiit_reset_research = yes chuiit_reset_mio = yes chuiit_reset_army = yes chuiit_reset_ops = yes chuiit_reset_navy = yes chuiit_reset_air = yes chuiit_reset_command = yes chuiit_reset_costs = yes chuiit_reset_politics = yes chuiit_reset_subjects = yes chuiit_reset_occupation = yes chuiit_reset_intel = yes }
+chuiit_reset_grant = {  }
+chuiit_reset_all = { chuiit_reset_production = yes chuiit_reset_industry = yes chuiit_reset_resources = yes chuiit_reset_research = yes chuiit_reset_mio = yes chuiit_reset_army = yes chuiit_reset_ops = yes chuiit_reset_navy = yes chuiit_reset_air = yes chuiit_reset_command = yes chuiit_reset_costs = yes chuiit_reset_politics = yes chuiit_reset_diplomacy = yes chuiit_reset_subjects = yes chuiit_reset_occupation = yes chuiit_reset_intel = yes chuiit_reset_grant = yes }

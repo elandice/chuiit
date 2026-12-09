@@ -133,13 +133,24 @@ chuiit_tuner_category = {
 		ai_will_do = { factor = 0 }
 	}
 
+	chuiit_open_diplomacy = {
+		icon = generic_break_treaty
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 12 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 	chuiit_open_subjects = {
 		icon = generic_independence
 		cost = 0
 		fire_only_once = no
 		complete_effect = {
 			custom_effect_tooltip = chuiit_open_tt
-			hidden_effect = { set_variable = { chuiit_tab = 12 } chuiit_show_window = yes }
+			hidden_effect = { set_variable = { chuiit_tab = 13 } chuiit_show_window = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -150,7 +161,7 @@ chuiit_tuner_category = {
 		fire_only_once = no
 		complete_effect = {
 			custom_effect_tooltip = chuiit_open_tt
-			hidden_effect = { set_variable = { chuiit_tab = 13 } chuiit_show_window = yes }
+			hidden_effect = { set_variable = { chuiit_tab = 14 } chuiit_show_window = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -161,7 +172,18 @@ chuiit_tuner_category = {
 		fire_only_once = no
 		complete_effect = {
 			custom_effect_tooltip = chuiit_open_tt
-			hidden_effect = { set_variable = { chuiit_tab = 14 } chuiit_show_window = yes }
+			hidden_effect = { set_variable = { chuiit_tab = 15 } chuiit_show_window = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	chuiit_open_grant = {
+		icon = generic_political_rally
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = chuiit_open_tt
+			hidden_effect = { set_variable = { chuiit_tab = 16 } chuiit_show_window = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}

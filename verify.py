@@ -30,7 +30,7 @@ SCRIPTS = [
 SYNTAX = set(
     "limit NOT var value min max modifier specialization name text trigger localization_key defined_text "
     "scripted_gui context_type window_name visible effects triggers ai_enabled icon cost fire_only_once "
-    "complete_effect ai_will_do factor enable".split()
+    "complete_effect ai_will_do factor enable else".split()
 )
 
 errors, warnings = [], []

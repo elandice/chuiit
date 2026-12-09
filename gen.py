@@ -23,6 +23,7 @@ FLAT = 10000
 
 # kind, min, max. kind is how a value is shown and stepped:
 #   "+" percent, higher is better | "-" percent, lower is better | "n" whole number | "d" number with decimals
+#   "f" percent in tenths, higher is better: for values the game itself sets in steps of 0.1% to 1%
 P = ("+", ZERO, NOCAP)
 M = ("-", ZERO, NOCAP)
 N = ("n", -FLAT, FLAT)
@@ -90,7 +91,7 @@ CATEGORIES = [
         # MIN_SUPPLY_CONSUMPTION = 0.05
         ("supply_consumption_factor", "Supply Consumption", "보급 소비량", "-", -0.95, NOCAP),
         # a share of the population: 0% to 100%
-        ("conscription", "Recruitable Pop. (base)", "모병 가능 인구 (기본)", "+", -1, 1),
+        ("conscription", "Recruitable Pop. (base)", "모병 가능 인구 (기본)", "f", -1, 1),
         # +9900% turns the lowest conscription law (1%) into 100% of the population
         ("conscription_factor", "Recruitable Pop. (%)", "모병 가능 인구 (%)", "+", ZERO, 99),
         ("weekly_manpower", "Weekly Manpower", "매주 인력", *N),
@@ -173,15 +174,34 @@ CATEGORIES = [
         ("political_power_factor", "Political Power (%)", "정치력 획득 (%)", *P),
         # MIN_STABILITY = 0, MAX_STABILITY = 1
         ("stability_factor", "Stability", "안정도", "+", -1, 1),
-        ("stability_weekly", "Weekly Stability", "매주 안정도", "+", -1, 1),
+        ("stability_weekly", "Weekly Stability", "매주 안정도", "f", -1, 1),
         # MIN_WAR_SUPPORT = 0, MAX_WAR_SUPPORT = 1
         ("war_support_factor", "War Support", "전쟁 지지도", "+", -1, 1),
-        ("war_support_weekly", "Weekly War Support", "매주 전쟁 지지도", "+", -1, 1),
+        ("war_support_weekly", "Weekly War Support", "매주 전쟁 지지도", "f", -1, 1),
         ("economy_cost_factor", "Economy Laws Cost", "경제법 비용", *M),
         ("mobilization_laws_cost_factor", "Conscription Laws Cost", "징병법 비용", *M),
         ("trade_laws_cost_factor", "Trade Laws Cost", "무역법 비용", *M),
         ("justify_war_goal_time", "Justify War Goal Time", "전쟁 명분 정당화 시간", *M),
         ("surrender_limit", "Surrender Limit", "항복 한계치", "+", -1, 1),
+    ]),
+    # Ideology drift is left out: its modifier names are built from the ideologies, which the big overhaul mods rename.
+    ("diplomacy", "generic_break_treaty", "Diplomacy & Trade", "외교 · 무역", [
+        ("opinion_gain_monthly_factor", "Improve Relations Opinion", "관계 및 의견 개선", *P),
+        ("opinion_gain_monthly_same_ideology_factor", "Same Ideology Relations Opinion", "동일 이념 관계 개선 의견", *P),
+        ("improve_relations_maintain_cost_factor", "Improve Relations Upkeep", "관계 개선 유지 비용", *M),
+        ("trade_opinion_factor", "Trade Deal Opinion Factor", "무역 거래 의견 변동치", *P),
+        # a share of your resources: 0% to 100%
+        ("min_export", "Resources to Market", "시장으로 가는 자원", "-", -1, 1),
+        ("license_purchase_cost", "License Purchase Cost", "면허 구매 비용", *M),
+        ("license_production_speed", "License Production Speed", "면허 생산 속도", *P),
+        ("drift_defence_factor", "Ideology Drift Defense", "이념 변화 방어", *P),
+        ("foreign_subversive_activites", "Foreign Subversive Activities", "외세 전복 활동 효율", *M),
+        ("guarantee_cost", "Guarantee Cost", "독립 보장 비용", *M),
+        ("enemy_justify_war_goal_time", "Justify War Goal Time on Us", "우리에 대한 전쟁 명분 정당화 시간", *P),
+        # world tension runs from 0% to 100%
+        ("generate_wargoal_tension", "Justify War Goal Tension Limit", "전쟁 명분 정당화 긴장도 제한", "-", -1, 1),
+        ("send_volunteers_tension", "Send Volunteers Tension Limit", "의용군 파병 긴장도 제한", "-", -1, 1),
+        ("send_volunteer_size", "Max Volunteer Divisions", "최대 의용군 사단", *N),
     ]),
     # The first row acts on your subjects; the autonomy and overlord rows act on you while you are a subject.
     ("subjects", "generic_independence", "Subjects", "종속국", [
@@ -224,11 +244,11 @@ CATEGORIES = [
         ("navy_intel_factor", "Navy Intelligence", "해군 정보", *P),
         ("airforce_intel_factor", "Air Intelligence", "공군 정보", *P),
     ]),
+    # no modifiers: only the rows of ACTIONS["grant"]
+    ("grant", "generic_political_rally", "Instant Grants", "즉시 지급", []),
 ]
 
-# Special project breakthroughs have no country modifier, only an effect, so these rows give or take
-# one point per click and show the current points. (specialization, English, Korean)
-BREAKTHROUGH_CATEGORY = "research"
+# Special project breakthroughs have no country modifier, only an effect. (specialization, English, Korean)
 BREAKTHROUGHS = [
     ("land", "Land Warfare", "육상전"),
     ("naval", "Naval Engineering", "조선공학"),
@@ -237,6 +257,30 @@ BREAKTHROUGHS = [
 ]
 # shortcut: points can only be read by asking "at least N?", so the display stops counting here.
 BREAKTHROUGH_SHOWN_MAX = 10
+
+# Rows that give or take something at once instead of changing a modifier. They sit under the modifier rows
+# of their window, show the current amount, and Reset leaves them alone.
+# window -> (id, English, Korean, text of the current amount, effect with $ for the amount,
+#            amounts for click, shift+click and ctrl+click)
+ACTIONS = {
+    "research": [
+        (f"bt_{spec}", f"Breakthrough: {en}", f"돌파구: {ko}", f"[GetChuiitBreakthrough_{spec}]",
+         f"add_breakthrough_points = {{ specialization = specialization_{spec} value = $ }}", (1,))
+        for spec, en, ko in BREAKTHROUGHS
+    ],
+    "grant": [
+        ("pp", "Political Power (10 per click)", "정치력 (클릭당 10)", "[?political_power|0]", "add_political_power = $", (10, 100, 1)),
+        ("cp", "Command Power (10 per click)", "지휘력 (클릭당 10)", "[?command_power|0]", "add_command_power = $", (10, 100, 1)),
+        # the game's manpower and fuel variables are in thousands (the plain ones overflow)
+        ("manpower", "Manpower (10K per click)", "인력 (클릭당 1만)", "[?manpower_k|0]K", "add_manpower = $", (10000, 100000, 1000)),
+        ("stability", "Stability (5% per click)", "안정도 (클릭당 5%)", "[?stability|%1]", "add_stability = $", (0.05, 0.5, 0.01)),
+        ("war_support", "War Support (5% per click)", "전쟁 지지도 (클릭당 5%)", "[?has_war_support|%1]", "add_war_support = $", (0.05, 0.5, 0.01)),
+        ("army_xp", "Army Experience (10 per click)", "육군 경험치 (클릭당 10)", "[?army_experience|0]", "army_experience = $", (10, 100, 1)),
+        ("navy_xp", "Navy Experience (10 per click)", "해군 경험치 (클릭당 10)", "[?navy_experience|0]", "navy_experience = $", (10, 100, 1)),
+        ("air_xp", "Air Experience (10 per click)", "공군 경험치 (클릭당 10)", "[?air_experience|0]", "air_experience = $", (10, 100, 1)),
+        ("fuel", "Fuel (1K per click)", "연료 (클릭당 1천)", "[?fuel_k|1]K", "add_fuel = $", (1000, 10000, 100)),
+    ],
+}
 
 # key -> (English, Korean)
 TEXT = {
@@ -251,15 +295,24 @@ TEXT = {
         "클릭: 이 분야만 초기화\\nShift+클릭: 모든 분야 초기화",
     ),
     "chuiit_hint": ("+/-  Shift: x10 | Ctrl: fine step", "+/-  Shift: 10배 | Ctrl: 미세 조절"),
-    "chuiit_edit_tt": ("Click, then type a number on the keyboard.", "클릭한 뒤 키보드로 숫자를 입력하세요."),
+    "chuiit_edit_tt": (
+        "Click, then type a number on the keyboard.\\nRight-click: back to 0.",
+        "클릭한 뒤 키보드로 숫자를 입력하세요.\\n우클릭: 0으로 되돌리기",
+    ),
+    "chuiit_col_added": ("Added", "추가"),
+    "chuiit_col_total": ("Total", "총합"),
     "chuiit_in_idle": (
         "Click a value box, then type a number.\\nPercent values are typed as %.",
         "값 상자를 클릭한 뒤 숫자를 입력하세요.\\n퍼센트 항목은 % 숫자로 입력합니다.",
     ),
     "chuiit_in_edit": (
-        "[GetChuiitSelName]: §Y[?chuiit_in|0]§!\\nAllowed: [?chuiit_lo|0] to [?chuiit_hi|0]",
-        "[GetChuiitSelName]: §Y[?chuiit_in|0]§!\\n허용 범위: [?chuiit_lo|0] ~ [?chuiit_hi|0]",
+        "[GetChuiitSelName]: §Y[GetChuiitTyped]§!\\nAllowed: [?chuiit_lo|0] to [?chuiit_hi|0]",
+        "[GetChuiitSelName]: §Y[GetChuiitTyped]§!\\n허용 범위: [?chuiit_lo|0] ~ [?chuiit_hi|0]",
     ),
+    "chuiit_typed_0": ("[?chuiit_in|0]",) * 2,
+    "chuiit_typed_point": ("[?chuiit_in|0].",) * 2,
+    "chuiit_typed_1": ("[?chuiit_in|1]",) * 2,
+    "chuiit_typed_2": ("[?chuiit_in|2]",) * 2,
     "chuiit_key_sign": ("+/-", "+/-"),
     "chuiit_key_back": ("Erase", "지우기"),
     "chuiit_key_ok": ("Apply", "적용"),
@@ -268,28 +321,36 @@ TEXT = {
 
 # (button suffix, keyboard shortcuts, button text, effect). Key names are the engine's own; verify.py checks them.
 # A button takes one shortcut, so every extra key is one more copy of the button in the same spot.
-# The engine's key table has no names for the numpad digits (only KP_RETURN, KP_PLUS, KP_MINUS), so those cannot be bound.
+# The engine's key table has no names for the numpad digits or its point (only KP_RETURN, KP_PLUS, KP_MINUS), so those cannot be bound.
 DIGITS = [(str(d), (str(d),), str(d), f"set_variable = {{ chuiit_d = {d} }} chuiit_type_digit = yes") for d in (1, 2, 3, 4, 5, 6, 7, 8, 9, 0)]
 WIDE_KEYS = [
     ("sign", ("-", "KP_MINUS"), "chuiit_key_sign", "chuiit_type_sign = yes"),
+    ("point", (".",), ".", "chuiit_type_point = yes"),
     ("back", ("BACKSPACE",), "chuiit_key_back", "chuiit_type_back = yes"),
     ("ok", ("RETURN", "KP_RETURN"), "chuiit_key_ok", "chuiit_apply_typed = yes"),
     ("cancel", ("ESCAPE",), "chuiit_key_cancel", "chuiit_stop_edit = yes"),
 ]
 
 # kind -> how the value is printed, and the step for click, shift+click, ctrl+click
-FORMAT = {"+": "+%0", "-": "-%0", "n": "+0", "d": "+2"}  # "+" colours positive green, "-" negative green
-STEPS = {"+": (0.05, 0.5, 0.01), "-": (0.05, 0.5, 0.01), "d": (0.1, 1, 0.01), "n": (1, 10, 1)}
+# The last character is the number of decimals: shown, and accepted when typing.
+FORMAT = {"+": "+%0", "-": "-%0", "f": "+%1", "n": "+0", "d": "+2"}  # "+" colours positive green, "-" negative green
+STEPS = {"+": (0.05, 0.5, 0.01), "-": (0.05, 0.5, 0.01), "f": (0.005, 0.05, 0.001), "d": (0.1, 1, 0.01), "n": (1, 10, 1)}
 CLICKS = ("click", "shift_click", "control_click")
 
 # Layout, in pixels. Sprites are the game's own; BODY has a Korean version, checked by verify.py.
-ROW_H, MARGIN, TOP, WIDTH = 32, 20, 56, 524
+ROW_H, MARGIN, TOP = 32, 20, 68
+# the list of fields down the left side: one thin button each
+NAV, NAV_W, NAV_H = "GFX_button_211x20", 211, 22
+LEFT = MARGIN + NAV_W + 16  # where the rows start
+WIDTH = LEFT + 570 + MARGIN
 BODY, SMALL, TITLE = "hoi_20bs", "hoi_18mbs", "hoi_24header"
 BOX, MINUS, PLUS = "GFX_generic_box_125", "GFX_naval_decrease_amount", "GFX_naval_increase_amount"
 SQUARE_KEY, WIDE_KEY, SMALL_KEY = "GFX_generic_square_button", "GFX_button_94x31", "GFX_empty_small_button"
 
 # Shared effects. The buttons pass their number in chuiit_d.
-# chuiit_in is what the player sees: the typed digits (chuiit_mag) with the sign (chuiit_sgn) applied.
+# chuiit_in is what the player sees: the typed digits (chuiit_mag, a whole number) with the sign (chuiit_sgn)
+# applied, divided by chuiit_div (1, 10 or 100: one zero per digit typed after the point).
+# chuiit_grow is 1 before the point is typed and 10 after it; chuiit_dmax is the largest chuiit_div the value takes.
 SHARED_EFFECTS = """\
 chuiit_show_window = {
 	set_country_flag = chuiit_open
@@ -299,25 +360,49 @@ chuiit_show_window = {
 		add_dynamic_modifier = { modifier = chuiit_tuner }
 	}
 }
-chuiit_start_edit = { set_variable = { chuiit_mag = 0 } set_variable = { chuiit_sgn = 1 } set_variable = { chuiit_in = 0 } set_country_flag = chuiit_editing }
+chuiit_start_edit = { set_variable = { chuiit_mag = 0 } set_variable = { chuiit_sgn = 1 } set_variable = { chuiit_div = 1 } set_variable = { chuiit_grow = 1 } set_variable = { chuiit_in = 0 } set_country_flag = chuiit_editing }
 chuiit_stop_edit = { clr_country_flag = chuiit_editing set_variable = { chuiit_sel = -1 } }
-chuiit_sync_input = { set_variable = { chuiit_in = chuiit_mag } multiply_variable = { chuiit_in = chuiit_sgn } }
+chuiit_sync_input = { set_variable = { chuiit_in = chuiit_mag } multiply_variable = { chuiit_in = chuiit_sgn } divide_variable = { chuiit_in = chuiit_div } }
 chuiit_type_digit = {
+	set_temp_variable = { chuiit_next = chuiit_div }
+	multiply_temp_variable = { chuiit_next = chuiit_grow }
 	if = {
-		limit = { check_variable = { chuiit_mag < 100000 } }
+		limit = { check_variable = { chuiit_mag < 100000 } NOT = { check_variable = { chuiit_next > chuiit_dmax } } }
 		multiply_variable = { chuiit_mag = 10 }
 		add_to_variable = { chuiit_mag = chuiit_d }
+		set_variable = { chuiit_div = chuiit_next }
 		chuiit_sync_input = yes
 	}
 }
 chuiit_type_sign = { multiply_variable = { chuiit_sgn = -1 } chuiit_sync_input = yes }
+chuiit_type_point = { if = { limit = { check_variable = { chuiit_dmax > 1 } } set_variable = { chuiit_grow = 10 } } }
 chuiit_type_back = {
-	set_temp_variable = { chuiit_last = chuiit_mag }
-	modulo_temp_variable = { var = chuiit_last value = 10 }
-	subtract_from_variable = { chuiit_mag = chuiit_last }
-	divide_variable = { chuiit_mag = 10 }
-	chuiit_sync_input = yes
+	if = {
+		# a point with nothing after it: only the point goes
+		limit = { check_variable = { chuiit_grow = 10 } check_variable = { chuiit_div = 1 } }
+		set_variable = { chuiit_grow = 1 }
+	}
+	else = {
+		set_temp_variable = { chuiit_last = chuiit_mag }
+		modulo_temp_variable = { var = chuiit_last value = 10 }
+		subtract_from_variable = { chuiit_mag = chuiit_last }
+		divide_variable = { chuiit_mag = 10 }
+		if = { limit = { check_variable = { chuiit_div > 1 } } divide_variable = { chuiit_div = 10 } }
+		chuiit_sync_input = yes
+	}
 }
+"""
+
+# The number being typed, with as many decimals as were typed ("2", "2.", "2.5", "2.50").
+TYPED_TEXT = """\
+defined_text = {
+	name = GetChuiitTyped
+	text = { trigger = { check_variable = { chuiit_div = 100 } } localization_key = chuiit_typed_2 }
+	text = { trigger = { check_variable = { chuiit_div = 10 } } localization_key = chuiit_typed_1 }
+	text = { trigger = { check_variable = { chuiit_grow = 10 } } localization_key = chuiit_typed_point }
+	text = { localization_key = chuiit_typed_0 }
+}
+
 """
 
 
@@ -335,7 +420,7 @@ def build():
     loc = dict(TEXT)
     windows, sguis, decisions, dyn = [], [], [], []
     row_effects, apply_typed, resets, sel_names = [], [], [], []
-    x, i = MARGIN, 0  # i numbers the values across all windows
+    x, i = LEFT, 0  # i numbers the values across all windows
     for tab, (cat, icon, cat_en, cat_ko, rows) in enumerate(CATEGORIES):
         loc[f"chuiit_cat_{cat}"] = loc[f"chuiit_open_{cat}"] = (cat_en, cat_ko)
         key_text = f' buttonFont = "{BODY}" buttonText = '
@@ -350,14 +435,24 @@ def build():
             "chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }",
             f"chuiit_prev_click = {{ set_variable = {{ chuiit_tab = {(tab - 1) % len(CATEGORIES)} }} chuiit_stop_edit = yes }}",
             f"chuiit_next_click = {{ set_variable = {{ chuiit_tab = {(tab + 1) % len(CATEGORIES)} }} chuiit_stop_edit = yes }}",
-            f"chuiit_reset_click = {{ chuiit_reset_{cat} = yes force_update_dynamic_modifier = yes }}",
-            "chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }",
         ]
+        # every field, down the left side; the open one is greyed out
+        triggers = [f"chuiit_nav_{tab}_click_enabled = {{ always = no }}"]
+        for n, other in enumerate(CATEGORIES):
+            gui.append(button(f"chuiit_nav_{n}", MARGIN, TOP + n * NAV_H, NAV, f' buttonFont = "{SMALL}" buttonText = "chuiit_cat_{other[0]}"'))
+            clicks.append(f"chuiit_nav_{n}_click = {{ set_variable = {{ chuiit_tab = {n} }} chuiit_stop_edit = yes }}")
+        if rows:
+            gui += [
+                text("chuiit_col_added", x + 294, TOP - 20, SMALL, "chuiit_col_added", 116, 20, "right"),
+                text("chuiit_col_total", x + 486, TOP - 20, SMALL, "chuiit_col_total", 84, 20, "right"),
+            ]
         reset = []
         y = TOP
         for mod, en, ko, kind, lo, hi in rows:
             loc[f"chuiit_name_{mod}"] = (en, ko)
             loc[f"chuiit_val_{mod}"] = (f"[?chuiit_{mod}|{FORMAT[kind]}]",) * 2
+            # what the country has from every source; percent gets a decimal because other sources use fractions
+            loc[f"chuiit_tot_{mod}"] = (f"[?modifier@{mod}|{FORMAT[kind].replace('%0', '%1')}]",) * 2
             gui += [
                 text(f"chuiit_name_{i}", x, y + 4, BODY, f"chuiit_name_{mod}", 290, 24),
                 # the value box is a button; the number is drawn over it and lets clicks through
@@ -365,16 +460,18 @@ def build():
                 text(f"chuiit_val_{i}", x + 294, y + 4, BODY, f"chuiit_val_{mod}", 116, 24, "right", " alwaystransparent = yes"),
                 button(f"chuiit_dec_{i}", x + 424, y + 2, MINUS, " scale = 0.85"),
                 button(f"chuiit_inc_{i}", x + 454, y + 2, PLUS, " scale = 0.85"),
+                text(f"chuiit_tot_{i}", x + 486, y + 4, BODY, f"chuiit_tot_{mod}", 84, 24, "right"),
             ]
             for name, sign in (("dec", -1), ("inc", 1)):
                 for click, step in zip(CLICKS, STEPS[kind]):
                     clicks.append(f"chuiit_{name}_{i}_{click} = {{ set_variable = {{ chuiit_d = {sign * step:g} }} chuiit_add_{i} = yes }}")
             # typed numbers are in the unit shown on screen: percent for percent rows
-            unit = 100 if kind in "+-" else 1
-            clicks.append(
+            unit = 100 if "%" in FORMAT[kind] else 1
+            clicks += [
                 f"chuiit_edit_{i}_click = {{ set_variable = {{ chuiit_sel = {i} }} set_variable = {{ chuiit_lo = {lo * unit:g} }} "
-                f"set_variable = {{ chuiit_hi = {hi * unit:g} }} chuiit_start_edit = yes }}"
-            )
+                f"set_variable = {{ chuiit_hi = {hi * unit:g} }} set_variable = {{ chuiit_dmax = {10 ** int(FORMAT[kind][-1])} }} chuiit_start_edit = yes }}",
+                f"chuiit_edit_{i}_right_click = {{ set_variable = {{ chuiit_{mod} = 0 }} force_update_dynamic_modifier = yes }}",
+            ]
             row_effects.append(
                 f"chuiit_add_{i} = {{ add_to_variable = {{ chuiit_{mod} = chuiit_d }} "
                 f"clamp_variable = {{ var = chuiit_{mod} min = {lo:g} max = {hi:g} }} force_update_dynamic_modifier = yes }}"
@@ -389,50 +486,53 @@ def build():
             dyn.append(f"\t{mod} = chuiit_{mod}")
             i += 1
             y += ROW_H
-        if cat == BREAKTHROUGH_CATEGORY:
-            for spec, en, ko in BREAKTHROUGHS:
-                loc[f"chuiit_bt_{spec}"] = (f"Breakthrough: {en}", f"돌파구: {ko}")
-                loc[f"chuiit_bt_val_{spec}"] = (f"[GetChuiitBreakthrough_{spec}]",) * 2
-                gui += [
-                    text(f"chuiit_bt_name_{spec}", x, y + 4, BODY, f"chuiit_bt_{spec}", 290, 24),
-                    f'\t\ticonType = {{ name = "chuiit_bt_box_{spec}" position = {{ x = {x + 294} y = {y + 3} }} spriteType = "{BOX}" }}',
-                    text(f"chuiit_bt_val_{spec}", x + 294, y + 4, BODY, f"chuiit_bt_val_{spec}", 116, 24, "right"),
-                    button(f"chuiit_bt_dec_{spec}", x + 424, y + 2, MINUS, " scale = 0.85"),
-                    button(f"chuiit_bt_inc_{spec}", x + 454, y + 2, PLUS, " scale = 0.85"),
-                ]
-                for name, points in (("dec", -1), ("inc", 1)):
-                    clicks.append(
-                        f"chuiit_bt_{name}_{spec}_click = {{ add_breakthrough_points = "
-                        f"{{ specialization = specialization_{spec} value = {points} }} }}"
-                    )
-                y += ROW_H
+        for act, en, ko, shown, effect, amounts in ACTIONS.get(cat, []):
+            loc[f"chuiit_act_{act}"] = (en, ko)
+            loc[f"chuiit_act_val_{act}"] = (shown,) * 2
+            gui += [
+                text(f"chuiit_act_name_{act}", x, y + 4, BODY, f"chuiit_act_{act}", 290, 24),
+                f'\t\ticonType = {{ name = "chuiit_act_box_{act}" position = {{ x = {x + 294} y = {y + 3} }} spriteType = "{BOX}" }}',
+                text(f"chuiit_act_val_{act}", x + 294, y + 4, BODY, f"chuiit_act_val_{act}", 116, 24, "right"),
+                button(f"chuiit_act_dec_{act}", x + 424, y + 2, MINUS, " scale = 0.85"),
+                button(f"chuiit_act_inc_{act}", x + 454, y + 2, PLUS, " scale = 0.85"),
+            ]
+            for name, sign in (("dec", -1), ("inc", 1)):
+                for click, amount in zip(CLICKS, amounts):
+                    clicks.append(f"chuiit_act_{name}_{act}_{click} = {{ {effect.replace('$', f'{sign * amount:g}')} }}")
+            y += ROW_H
         resets.append(f"chuiit_reset_{cat} = {{ {' '.join(reset)} }}")
 
-        # under the rows: input text, digit keys, wide keys, then hint and reset on one line
-        in_y = y + 12
-        digit_y, wide_y = in_y + 58, in_y + 110
-        height = wide_y + 92
-        gui += [
-            text("chuiit_in_idle", MARGIN, in_y, BODY, "chuiit_in_idle", WIDTH - 2 * MARGIN, 52),
-            text("chuiit_in_edit", MARGIN, in_y, BODY, "chuiit_in_edit", WIDTH - 2 * MARGIN, 52),
-        ]
-        # this window's keys only work while it is the open one and a value is being typed,
-        # so the number keys keep their normal game use the rest of the time
-        typing = f"has_country_flag = chuiit_editing check_variable = {{ chuiit_tab = {tab} }}"
-        triggers = ["chuiit_in_edit_visible = { has_country_flag = chuiit_editing }", "chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }"]
-        for keys, key_y, sprite, font, step in ((DIGITS, digit_y, SQUARE_KEY, BODY, 48), (WIDE_KEYS, wide_y, WIDE_KEY, SMALL, 98)):
-            for n, (suffix, shortcuts, label, effect) in enumerate(keys):
-                for copy, shortcut in enumerate(shortcuts):
-                    name = f"chuiit_key_{suffix}" + (f"_{copy}" if copy else "")
-                    gui.append(button(name, MARGIN + n * step, key_y, sprite,
-                                      f' buttonFont = "{font}" buttonText = "{label}" shortcut = "{shortcut}"'))
-                    triggers += [f"{name}_visible = {{ {typing} }}", f"{name}_click_enabled = {{ {typing} }}"]
-                    clicks.append(f"{name}_click = {{ {effect} }}")
-        gui += [
-            text("chuiit_hint", MARGIN, wide_y + 46, SMALL, "chuiit_hint", 320, 22),
-            button("chuiit_reset", WIDTH - MARGIN - 148, wide_y + 40, "GFX_button_148x34",
-                   f' buttonFont = "{SMALL}" buttonText = "chuiit_reset_text" pdx_tooltip = "chuiit_reset_tt"'),
-        ]
+        y += 12
+        if rows:
+            # under the rows: input text, digit keys, wide keys, then hint and reset on one line
+            digit_y, wide_y = y + 58, y + 110
+            gui += [
+                text("chuiit_in_idle", x, y, BODY, "chuiit_in_idle", WIDTH - x - MARGIN, 52),
+                text("chuiit_in_edit", x, y, BODY, "chuiit_in_edit", WIDTH - x - MARGIN, 52),
+            ]
+            # this window's keys only work while it is the open one and a value is being typed,
+            # so the number keys keep their normal game use the rest of the time
+            typing = f"has_country_flag = chuiit_editing check_variable = {{ chuiit_tab = {tab} }}"
+            triggers += ["chuiit_in_edit_visible = { has_country_flag = chuiit_editing }", "chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }"]
+            for keys, key_y, sprite, font, step in ((DIGITS, digit_y, SQUARE_KEY, BODY, 48), (WIDE_KEYS, wide_y, WIDE_KEY, SMALL, 98)):
+                for n, (suffix, shortcuts, label, effect) in enumerate(keys):
+                    for copy, shortcut in enumerate(shortcuts):
+                        name = f"chuiit_key_{suffix}" + (f"_{copy}" if copy else "")
+                        gui.append(button(name, x + n * step, key_y, sprite,
+                                          f' buttonFont = "{font}" buttonText = "{label}" shortcut = "{shortcut}"'))
+                        # the point is greyed out on values without decimals
+                        enabled = typing + (" check_variable = { chuiit_dmax > 1 }" if suffix == "point" else "")
+                        triggers += [f"{name}_visible = {{ {typing} }}", f"{name}_click_enabled = {{ {enabled} }}"]
+                        clicks.append(f"{name}_click = {{ {effect} }}")
+            y = wide_y + 40
+            gui.append(button("chuiit_reset", WIDTH - MARGIN - 148, y, "GFX_button_148x34",
+                              f' buttonFont = "{SMALL}" buttonText = "chuiit_reset_text" pdx_tooltip = "chuiit_reset_tt"'))
+            clicks += [
+                f"chuiit_reset_click = {{ chuiit_reset_{cat} = yes force_update_dynamic_modifier = yes }}",
+                "chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }",
+            ]
+        gui.append(text("chuiit_hint", x, y + 6, SMALL, "chuiit_hint", 320, 22))
+        height = max(y + 52, TOP + len(CATEGORIES) * NAV_H + MARGIN)
 
         windows.append(f"""	containerWindowType = {{
 		name = "chuiit_win_{cat}"
@@ -499,6 +599,7 @@ def build():
         ),
         "common/scripted_localisation/chuiit_scripted_localisation.txt": (
             "# Name of the value being typed into.\ndefined_text = {\n\tname = GetChuiitSelName\n" + "\n".join(sel_names) + "\n}\n\n"
+            + TYPED_TEXT
             + "\n".join(points)
         ),
         "common/decisions/chuiit_decisions.txt": (
@@ -542,7 +643,7 @@ def check(files, loc):
     for cat in CATEGORIES:
         for mod, _, _, kind, lo, hi in cat[4]:
             assert kind in STEPS and lo <= 0 <= hi, f"bad kind or range for {mod}"
-    assert BREAKTHROUGH_CATEGORY in [cat[0] for cat in CATEGORIES], "breakthrough rows have no window"
+    assert set(ACTIONS) <= {cat[0] for cat in CATEGORIES}, "action rows have no window"
     used = re.findall(r'(?:text|buttonText|pdx_tooltip) = "(\w+)"', gui)
     used += re.findall(r"localization_key = (\w+)", sloc) + re.findall(r"custom_effect_tooltip = (\w+)", decisions)
     used += re.findall(r"^\t(\w+) = \{$", decisions, re.M)
@@ -551,7 +652,7 @@ def check(files, loc):
     assert all('"' not in t for pair in loc.values() for t in pair), "quote inside a localisation string"
     elements = set(re.findall(r'Type = \{ name = "(\w+)"', gui))
     buttons = set(re.findall(r'buttonType = \{ name = "(\w+)"', gui))
-    clicks = set(re.findall(r"^\t\t\t(\w+?)_(?:shift_|control_)?click = ", sgui, re.M))
+    clicks = set(re.findall(r"^\t\t\t(\w+?)_(?:shift_|control_|right_)?click = ", sgui, re.M))
     assert buttons == clicks, f"buttons and effects differ: {buttons ^ clicks}"
     for target in re.findall(r"^\t\t\t(\w+?)_(?:visible|click_enabled) = ", sgui, re.M):
         assert target in elements, f"trigger for unknown element: {target}"
