@@ -29,9 +29,9 @@ M = ("-", ZERO, NOCAP)
 N = ("n", -FLAT, FLAT)
 D = ("d", -FLAT, FLAT)
 
-# One decision and one window per category, in this order.
-# Icons are limited to the ones the big overhaul mods also keep (verify.py lists what an installed mod lacks).
-# (key, decision icon, English, Korean, rows); a row is (modifier, English, Korean, kind, min, max).
+# One window per category, in this order. The icon is the category's button in the row across the top of every window.
+# Icons are the game's decision icons, limited to the ones the big overhaul mods also keep (verify.py lists what an installed mod lacks).
+# (key, icon, English, Korean, rows); a row is (modifier, English, Korean, kind, min, max).
 # Names follow the game's own English/Korean modifier names. Where the game has both a plain-number
 # modifier and a percent one, both are listed as (base) and (%). Limits that are not P/M/N/D come from
 # common/defines/00_defines.lua (HoI4 1.20); the define is named next to them.
@@ -285,10 +285,9 @@ ACTIONS = {
 # key -> (English, Korean)
 TEXT = {
     "chuiit_tuner_category": (NAME, NAME),
-    "chuiit_tuner_category_desc": ("Pick a field to open its tuning window.", "분야를 고르면 해당 조절 창이 열립니다."),
-    "chuiit_open_tt": ("Opens this tuning window.", "이 분야의 조절 창을 엽니다."),
-    "chuiit_prev_tt": ("Previous field", "이전 분야"),
-    "chuiit_next_tt": ("Next field", "다음 분야"),
+    "chuiit_tuner_category_desc": ("Open the tuning window from here.", "여기서 조절 창을 엽니다."),
+    "chuiit_open_window": ("Open the Tuning Window", "조절 창 열기"),
+    "chuiit_open_tt": ("Opens the tuning window on the field you last looked at.", "마지막으로 보던 분야의 조절 창을 엽니다."),
     "chuiit_reset_text": ("Reset", "초기화"),
     "chuiit_reset_tt": (
         "Click: reset this window.\\nShift+Click: reset every window.",
@@ -338,14 +337,12 @@ STEPS = {"+": (0.05, 0.5, 0.01), "-": (0.05, 0.5, 0.01), "f": (0.005, 0.05, 0.00
 CLICKS = ("click", "shift_click", "control_click")
 
 # Layout, in pixels. Sprites are the game's own; BODY has a Korean version, checked by verify.py.
-ROW_H, MARGIN, TOP = 32, 20, 68
-# the list of fields down the left side: one thin button each
-NAV, NAV_W, NAV_H = "GFX_button_211x20", 211, 22
-LEFT = MARGIN + NAV_W + 16  # where the rows start
-WIDTH = LEFT + 570 + MARGIN
+ROW_H, MARGIN, TOP, WIDTH = 32, 20, 104, 626
+# the fields as a row of icons under the title; the game's decision icons are 33 pixels wide
+NAV_Y, NAV_STEP = 48, 33
 BODY, SMALL, TITLE = "hoi_20bs", "hoi_18mbs", "hoi_24header"
 BOX, MINUS, PLUS = "GFX_generic_box_125", "GFX_naval_decrease_amount", "GFX_naval_increase_amount"
-SQUARE_KEY, WIDE_KEY, SMALL_KEY = "GFX_generic_square_button", "GFX_button_94x31", "GFX_empty_small_button"
+SQUARE_KEY, WIDE_KEY = "GFX_generic_square_button", "GFX_button_94x31"
 
 # Shared effects. The buttons pass their number in chuiit_d.
 # chuiit_in is what the player sees: the typed digits (chuiit_mag, a whole number) with the sign (chuiit_sgn)
@@ -407,6 +404,9 @@ defined_text = {
 
 
 def text(name, x, y, font, key, width, height, align="left", extra=""):
+    if align == "right":
+        # as the game's own right-aligned numbers are (topbar.gui): without it the box follows the text and the number drifts
+        extra += " fixedsize = yes"
     return (f'\t\tinstantTextBoxType = {{ name = "{name}" position = {{ x = {x} y = {y} }} font = "{font}" '
             f'text = "{key}" format = {align} maxWidth = {width} maxHeight = {height}{extra} }}')
 
@@ -418,33 +418,28 @@ def button(name, x, y, sprite, extra=""):
 
 def build():
     loc = dict(TEXT)
-    windows, sguis, decisions, dyn = [], [], [], []
+    windows, sguis, dyn = [], [], []
     row_effects, apply_typed, resets, sel_names = [], [], [], []
-    x, i = LEFT, 0  # i numbers the values across all windows
-    for tab, (cat, icon, cat_en, cat_ko, rows) in enumerate(CATEGORIES):
-        loc[f"chuiit_cat_{cat}"] = loc[f"chuiit_open_{cat}"] = (cat_en, cat_ko)
-        key_text = f' buttonFont = "{BODY}" buttonText = '
+    x, i = MARGIN, 0  # i numbers the values across all windows
+    for tab, (cat, _, cat_en, cat_ko, rows) in enumerate(CATEGORIES):
+        loc[f"chuiit_cat_{cat}"] = (cat_en, cat_ko)
         gui = [
-            # kept clear of the buttons left and right of it
+            # centred, and kept clear of the close button
             text("chuiit_title", 90, 16, TITLE, f"chuiit_cat_{cat}", WIDTH - 180, 30, "center"),
-            button("chuiit_prev", 14, 12, SMALL_KEY, key_text + '"<" pdx_tooltip = "chuiit_prev_tt"'),
-            button("chuiit_next", 48, 12, SMALL_KEY, key_text + '">" pdx_tooltip = "chuiit_next_tt"'),
             button("chuiit_close", WIDTH - 46, 12, "GFX_closebutton"),
         ]
-        clicks = [
-            "chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }",
-            f"chuiit_prev_click = {{ set_variable = {{ chuiit_tab = {(tab - 1) % len(CATEGORIES)} }} chuiit_stop_edit = yes }}",
-            f"chuiit_next_click = {{ set_variable = {{ chuiit_tab = {(tab + 1) % len(CATEGORIES)} }} chuiit_stop_edit = yes }}",
-        ]
-        # every field, down the left side; the open one is greyed out
-        triggers = [f"chuiit_nav_{tab}_click_enabled = {{ always = no }}"]
+        clicks = ["chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }"]
+        # every field as an icon across the top, its name in the tooltip; the open one sits on a frame
+        triggers = []
+        gui.append(f'\t\ticonType = {{ name = "chuiit_nav_here" position = {{ x = {MARGIN + tab * NAV_STEP - 2} y = {NAV_Y - 2} }} '
+                   f'spriteType = "{SQUARE_KEY}" scale = 0.8 }}')
         for n, other in enumerate(CATEGORIES):
-            gui.append(button(f"chuiit_nav_{n}", MARGIN, TOP + n * NAV_H, NAV, f' buttonFont = "{SMALL}" buttonText = "chuiit_cat_{other[0]}"'))
+            gui.append(button(f"chuiit_nav_{n}", MARGIN + n * NAV_STEP, NAV_Y, f"GFX_decision_{other[1]}", f' pdx_tooltip = "chuiit_cat_{other[0]}"'))
             clicks.append(f"chuiit_nav_{n}_click = {{ set_variable = {{ chuiit_tab = {n} }} chuiit_stop_edit = yes }}")
         if rows:
             gui += [
                 text("chuiit_col_added", x + 294, TOP - 20, SMALL, "chuiit_col_added", 116, 20, "right"),
-                text("chuiit_col_total", x + 486, TOP - 20, SMALL, "chuiit_col_total", 84, 20, "right"),
+                text("chuiit_col_total", x + 486, TOP - 20, SMALL, "chuiit_col_total", 100, 20, "right"),
             ]
         reset = []
         y = TOP
@@ -460,7 +455,8 @@ def build():
                 text(f"chuiit_val_{i}", x + 294, y + 4, BODY, f"chuiit_val_{mod}", 116, 24, "right", " alwaystransparent = yes"),
                 button(f"chuiit_dec_{i}", x + 424, y + 2, MINUS, " scale = 0.85"),
                 button(f"chuiit_inc_{i}", x + 454, y + 2, PLUS, " scale = 0.85"),
-                text(f"chuiit_tot_{i}", x + 486, y + 4, BODY, f"chuiit_tot_{mod}", 84, 24, "right"),
+                # wide enough for +50000.0% (80 pixels) with room to spare
+                text(f"chuiit_tot_{i}", x + 486, y + 4, BODY, f"chuiit_tot_{mod}", 100, 24, "right"),
             ]
             for name, sign in (("dec", -1), ("inc", 1)):
                 for click, step in zip(CLICKS, STEPS[kind]):
@@ -532,7 +528,7 @@ def build():
                 "chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }",
             ]
         gui.append(text("chuiit_hint", x, y + 6, SMALL, "chuiit_hint", 320, 22))
-        height = max(y + 52, TOP + len(CATEGORIES) * NAV_H + MARGIN)
+        height = y + 52
 
         windows.append(f"""	containerWindowType = {{
 		name = "chuiit_win_{cat}"
@@ -556,16 +552,6 @@ def build():
 {chr(10).join(chr(9) * 3 + t for t in triggers)}
 		}}
 		ai_enabled = {{ always = no }}
-	}}""")
-        decisions.append(f"""	chuiit_open_{cat} = {{
-		icon = {icon}
-		cost = 0
-		fire_only_once = no
-		complete_effect = {{
-			custom_effect_tooltip = chuiit_open_tt
-			hidden_effect = {{ set_variable = {{ chuiit_tab = {tab} }} chuiit_show_window = yes }}
-		}}
-		ai_will_do = {{ factor = 0 }}
 	}}""")
 
     # current breakthrough points, read by asking "at least N?" from the top down
@@ -603,7 +589,10 @@ def build():
             + "\n".join(points)
         ),
         "common/decisions/chuiit_decisions.txt": (
-            "# Each decision opens one tuning window. Players only.\nchuiit_tuner_category = {\n\n" + "\n\n".join(decisions) + "\n}\n"
+            "# One decision opens the window; the fields are picked inside it. Players only.\nchuiit_tuner_category = {\n"
+            "\tchuiit_open_window = {\n\t\ticon = generic_industry\n\t\tcost = 0\n\t\tfire_only_once = no\n"
+            "\t\tcomplete_effect = {\n\t\t\tcustom_effect_tooltip = chuiit_open_tt\n\t\t\thidden_effect = { chuiit_show_window = yes }\n\t\t}\n"
+            "\t\tai_will_do = { factor = 0 }\n\t}\n}\n"
         ),
         "common/decisions/categories/chuiit_decision_categories.txt": (
             "chuiit_tuner_category = {\n\ticon = generic_industry\n\tvisible = { is_ai = no }\n}\n"
@@ -644,6 +633,7 @@ def check(files, loc):
         for mod, _, _, kind, lo, hi in cat[4]:
             assert kind in STEPS and lo <= 0 <= hi, f"bad kind or range for {mod}"
     assert set(ACTIONS) <= {cat[0] for cat in CATEGORIES}, "action rows have no window"
+    assert len(CATEGORIES) * NAV_STEP <= WIDTH - 2 * MARGIN, "the row of field icons is wider than the window"
     used = re.findall(r'(?:text|buttonText|pdx_tooltip) = "(\w+)"', gui)
     used += re.findall(r"localization_key = (\w+)", sloc) + re.findall(r"custom_effect_tooltip = (\w+)", decisions)
     used += re.findall(r"^\t(\w+) = \{$", decisions, re.M)

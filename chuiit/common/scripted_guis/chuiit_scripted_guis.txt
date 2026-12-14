@@ -6,8 +6,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 0 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 16 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -118,7 +116,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_0_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 0 } }
@@ -165,8 +162,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 1 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -245,7 +240,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_1_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 1 } }
@@ -292,8 +286,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 2 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 3 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -364,7 +356,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_2_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 2 } }
@@ -411,8 +402,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 3 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 4 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -499,7 +488,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_3_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 3 } }
@@ -546,8 +534,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 4 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 3 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 5 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -634,7 +620,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_4_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 4 } }
@@ -681,8 +666,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 5 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 4 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 6 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -833,7 +816,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_5_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 5 } }
@@ -880,8 +862,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 6 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 5 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 7 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -1024,7 +1004,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_6_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 6 } }
@@ -1071,8 +1050,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 7 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 6 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 8 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -1215,7 +1192,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_7_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 7 } }
@@ -1262,8 +1238,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 8 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 7 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 9 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -1406,7 +1380,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_8_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 8 } }
@@ -1453,8 +1426,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 9 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 8 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 10 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -1557,7 +1528,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_9_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 9 } }
@@ -1604,8 +1574,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 10 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 9 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 11 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -1724,7 +1692,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_10_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 10 } }
@@ -1771,8 +1738,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 11 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 10 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 12 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -1899,7 +1864,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_11_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 11 } }
@@ -1946,8 +1910,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 12 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 11 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 13 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -2098,7 +2060,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_12_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 12 } }
@@ -2145,8 +2106,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 13 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 12 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 14 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -2265,7 +2224,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_13_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 13 } }
@@ -2312,8 +2270,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 14 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 13 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 15 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -2416,7 +2372,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_14_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 14 } }
@@ -2463,8 +2418,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 15 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 14 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 16 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -2615,7 +2568,6 @@ scripted_gui = {
 			chuiit_reset_shift_click = { chuiit_reset_all = yes force_update_dynamic_modifier = yes }
 		}
 		triggers = {
-			chuiit_nav_15_click_enabled = { always = no }
 			chuiit_in_edit_visible = { has_country_flag = chuiit_editing }
 			chuiit_in_idle_visible = { NOT = { has_country_flag = chuiit_editing } }
 			chuiit_key_1_visible = { has_country_flag = chuiit_editing check_variable = { chuiit_tab = 15 } }
@@ -2662,8 +2614,6 @@ scripted_gui = {
 		visible = { has_country_flag = chuiit_open check_variable = { chuiit_tab = 16 } }
 		effects = {
 			chuiit_close_click = { clr_country_flag = chuiit_open chuiit_stop_edit = yes }
-			chuiit_prev_click = { set_variable = { chuiit_tab = 15 } chuiit_stop_edit = yes }
-			chuiit_next_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_0_click = { set_variable = { chuiit_tab = 0 } chuiit_stop_edit = yes }
 			chuiit_nav_1_click = { set_variable = { chuiit_tab = 1 } chuiit_stop_edit = yes }
 			chuiit_nav_2_click = { set_variable = { chuiit_tab = 2 } chuiit_stop_edit = yes }
@@ -2737,7 +2687,7 @@ scripted_gui = {
 			chuiit_act_inc_fuel_control_click = { add_fuel = 100 }
 		}
 		triggers = {
-			chuiit_nav_16_click_enabled = { always = no }
+
 		}
 		ai_enabled = { always = no }
 	}
